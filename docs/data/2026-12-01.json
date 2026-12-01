@@ -1,15 +1,15 @@
 {
  "day": "2026-12-01",
- "built": "2026-12-01 09:26 ET",
+ "built": "2026-12-01 09:32 ET",
  "oi": "2026-12-01",
- "spot": 661.23,
- "spot_src": "pre-market 09:26 (updates at the open)",
+ "spot": 661.37,
+ "spot_src": "9:30 open (locked)",
  "nq": {
-  "price": 27189.75,
-  "ratio": 41.12,
-  "at": "09:16"
+  "price": 27197.0,
+  "ratio": 41.1222,
+  "at": "09:22"
  },
- "em": 12.51,
+ "em": 12.52,
  "flip": [
   656.2
  ],
@@ -65,7 +65,7 @@
    "tags": [
     "CHX"
    ],
-   "dens": 20,
+   "dens": 12,
    "star": false
   },
   {
@@ -271,7 +271,7 @@
     "NDX",
     "VOL"
    ],
-   "dens": 12,
+   "dens": 20,
    "star": true
   },
   {
