@@ -17,7 +17,7 @@ At each touch (minute i) only flow up to minute i-1 is used. Features:
   gamma_hold           : dealer gamma at the level's strike didn't fall over the last 30 min
   gamma_pos            : dealer gamma at the strike (morning OI + intraday change) is positive
   wall_shift           : the put wall (support) / call wall (resistance) moved onto this strike in the last 30 min
-  strike_big           : volume at the level's strike in the last 15 min > 3x the average strike
+  strike_big           : volume at the level's strike in the last 15 min > 2x the average strike within $3 of price
   strike_with          : premium at the level's strike in the last 15 min points the bounce way
 Output: research/flow/touches_<first day>.csv.gz
 Usage: python flow_build.py 2024-11-18 2025-03-31
@@ -139,8 +139,10 @@ def features(F, i, L, side, oi_gex):
         g_now, g_30 = F["dgam"][i - 1, j], F["dgam"][i - 31, j]
         f["gamma_hold"] = g_now >= g_30
         f["gamma_pos"] = (oi_gex.get(float(ks[j]), 0.0) + g_now) > 0
-        v15 = F["vol"][i - 15:i, j].sum(); avg = F["vol"][:i].sum() / max(1, i) * 15 / max(1, (F["vol"][:i].sum(axis=0) > 0).sum())
-        f["strike_big"] = v15 > 3 * avg
+        v15 = F["vol"][i - 15:i, j].sum()
+        nb = np.abs(ks - px[i - 1]) <= 3                      # strikes within $3 of price: the busy ones
+        avg = F["vol"][:i, nb].sum() / max(1, i) * 15 / max(1, nb.sum())
+        f["strike_big"] = v15 > 2 * avg
         f["strike_with"] = side * F["sprem"][i - 15:i, j].sum() > 0
         S = px[i - 1]
         def wall(row, below):
