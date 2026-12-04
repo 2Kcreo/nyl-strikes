@@ -1,13 +1,13 @@
 {
  "day": "2026-12-04",
- "built": "2026-12-04 08:32 ET",
+ "built": "2026-12-04 08:45 ET",
  "oi": "2026-12-04",
- "spot": 663.21,
- "spot_src": "pre-market 08:32 (updates at the open)",
+ "spot": 663.24,
+ "spot_src": "pre-market 08:45 (updates at the open)",
  "nq": {
-  "price": 27190.25,
-  "ratio": 40.9979,
-  "at": "08:22"
+  "price": 27224.25,
+  "ratio": 41.0474,
+  "at": "08:35"
  },
  "em": 11.49,
  "flip": [
