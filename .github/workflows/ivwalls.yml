@@ -21,7 +21,8 @@ jobs:
       - env: {THETADATA_API_KEY: "${{ secrets.THETADATA_API_KEY }}"}
         run: python ivwalls.py $(cat ivwalls.txt)
       - run: grep -q -- "--today" ivwalls.txt || python ivtest.py || true
+      - run: python make_stacked.py
       - run: |
           git config user.name "nyl-bot"; git config user.email "nyl-bot@users.noreply.github.com"
-          git add -A research/ivwalls; if [ -d docs/data/ivwalls ]; then git add docs/data/ivwalls; fi; git commit -m "IV walls $(cat ivwalls.txt)" || exit 0
+          git add -A research/ivwalls docs/data/stacked; if [ -d docs/data/ivwalls ]; then git add docs/data/ivwalls; fi; git commit -m "IV walls $(cat ivwalls.txt)" || exit 0
           for i in 1 2 3; do git pull --rebase -X theirs -q && git push && break; sleep 5; done
