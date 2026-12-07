@@ -1,15 +1,15 @@
 {
  "day": "2026-12-07",
- "built": "2026-12-07 08:00 ET",
+ "built": "2026-12-07 08:32 ET",
  "oi": "2026-12-07",
- "spot": 647.97,
- "spot_src": "pre-market 08:00 (updates at the open)",
+ "spot": 647.66,
+ "spot_src": "pre-market 08:32 (updates at the open)",
  "nq": {
-  "price": 26653.0,
-  "ratio": 41.1331,
-  "at": "07:50"
+  "price": 26645.5,
+  "ratio": 41.1412,
+  "at": "08:22"
  },
- "em": 8.84,
+ "em": 8.83,
  "flip": [],
  "strikes": [
   {
@@ -134,9 +134,8 @@
    "star": true
   },
   {
-   "k": 657,
+   "k": 657.0,
    "tags": [
-    "EM",
     "NDX",
     "NEW",
     "VOL"
@@ -145,8 +144,9 @@
    "star": true
   },
   {
-   "k": 656.0,
+   "k": 656,
    "tags": [
+    "EM",
     "NDX",
     "NEW",
     "VOL"
