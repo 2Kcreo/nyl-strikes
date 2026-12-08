@@ -1,6 +1,6 @@
 {
  "day": "2026-12-07",
- "built": "2026-12-07 19:21 ET",
+ "built": "2026-12-07 20:35 ET",
  "oi": "2026-12-07",
  "spot": 646.8,
  "spot_src": "9:30 open (locked)",
@@ -11,6 +11,11 @@
  },
  "em": 8.82,
  "flip": [],
+ "regime": {
+  "state": "short",
+  "net_gex": -2196.3,
+  "flip": null
+ },
  "strikes": [
   {
    "k": 675.0,
