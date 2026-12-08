@@ -89,7 +89,7 @@ def main():
               nq = {"price": round(px, 2), "ratio": round(px / spot, 4), "at": m[0].strftime("%H:%M")}
       except Exception as e: print(f"NQ: {e}")
     cfg = json.load(open(ROOT / "config.json"))
-    rows, em, flip = {}, None, []
+    rows, em, flip, net_gex = {}, None, [], None
     for dens, (n, w) in {"5": (5, .02), "8": (8, .03), "12": (12, .03), "20": (20, .045)}.items():
         r = engine.compute(day, P, oi, eod, poi, spot, prevC, dict(cfg, top_n=n, window_pct=w))
         for fam, xs in r["fam"].items():
@@ -98,9 +98,12 @@ def main():
                 k = round(float(x["k"])) if fam == "em_bands" else round(float(x["k"]), 2)
                 e = rows.setdefault(k, {"k": k, "tags": set(), "dens": int(dens)})
                 e["tags"].add(TAG.get(fam, fam)); e["dens"] = min(e["dens"], int(dens))
-        if dens == "8": em = r["em"]; flip = [round(x["k"], 1) for x in r["fam"].get("gamma_flip", [])]
+        if dens == "8": em = r["em"]; flip = [round(x["k"], 1) for x in r["fam"].get("gamma_flip", [])]; net_gex = r.get("net_gex")
     out = {"day": str(day), "built": now.strftime("%Y-%m-%d %H:%M ET"), "oi": oi_src, "spot": round(spot, 2), "spot_src": spot_src, "nq": nq,
            "em": round(em, 2), "flip": flip,
+           # gamma regime at the spot used (9:30 open once locked): dealers long gamma -> range, short -> trend
+           "regime": None if net_gex is None else {"state": "long" if net_gex > 0 else "short", "net_gex": round(net_gex / 1e6, 1),
+                                                   "flip": flip[0] if flip else None},
            "strikes": [{"k": e["k"], "tags": sorted(e["tags"]), "dens": e["dens"], "star": len(e["tags"] - {"EM"}) >= 2}
                        for e in sorted(rows.values(), key=lambda e: -e["k"])]}
     # ---- NDX / NDXP layer (index options = the exact index NQ follows). Probe what the plan returns.

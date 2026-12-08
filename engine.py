@@ -88,6 +88,7 @@ def compute(day, P, oi, eod, prev_oi, S, prevC, cfg):
     for s_ in grid:
         g_, _, _ = greeks(s_, K, T, iv); net.append(np.sum(g_ * OI * 100 * s_ * s_ * 0.01 * sgn))
     net = np.array(net); cross = np.nonzero(np.diff(np.sign(net)))[0]
+    net_at_spot = float(net[int(np.argmin(np.abs(grid - S)))])          # > 0 = dealers long gamma
     fam["gamma_flip"] = []
     if len(cross):
         j = cross[np.argmin(np.abs(grid[cross] - S))]
@@ -107,7 +108,7 @@ def compute(day, P, oi, eod, prev_oi, S, prevC, cfg):
     profile = [{"k": float(k), "gc": round(float(r.gex_call) / 1e6, 2), "gp": round(float(r.gex_put) / 1e6, 2), "gnet": round(float(r.gnet) / 1e6, 2),
                 "vex": round(float(r.vex) / 1e6, 2), "chex": round(float(r.chex) / 1e6, 2), "oc": int(r.oi_call), "op": int(r.oi_put), "vol": int(r.vol)}
                for k, r in prof.iterrows() if abs(k / S - 1) <= cfg["window_pct"]]
-    return {"fam": fam, "atm_iv": atm_iv, "em": em, "S": S, "prevC": prevC, "profile": profile}
+    return {"fam": fam, "atm_iv": atm_iv, "em": em, "S": S, "prevC": prevC, "profile": profile, "net_gex": net_at_spot}
 
 def stack(fam_nq, pts):
     allv = sorted((x["p"], k) for k, xs in fam_nq.items() if k != "stack" for x in xs)
