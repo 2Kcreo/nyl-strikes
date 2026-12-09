@@ -1,24 +1,32 @@
 {
  "day": "2026-12-09",
- "built": "2026-12-09 06:40 ET",
+ "built": "2026-12-09 08:00 ET",
  "oi": "2026-12-09",
- "spot": 643.8,
- "spot_src": "pre-market 06:40 (updates at the open)",
+ "spot": 645.7,
+ "spot_src": "pre-market 08:00 (updates at the open)",
  "nq": {
-  "price": 26500.25,
-  "ratio": 41.1622,
-  "at": "06:30"
+  "price": 26576.0,
+  "ratio": 41.1584,
+  "at": "07:50"
  },
- "em": 15.04,
+ "em": 15.08,
  "flip": [
-  655.5
+  654.2
  ],
  "regime": {
   "state": "short",
-  "net_gex": -1476.3,
-  "flip": 655.5
+  "net_gex": -1210.1,
+  "flip": 654.2
  },
  "strikes": [
+  {
+   "k": 673.0,
+   "tags": [
+    "VEX"
+   ],
+   "dens": 20,
+   "star": false
+  },
   {
    "k": 672.0,
    "tags": [
@@ -49,6 +57,15 @@
    "star": true
   },
   {
+   "k": 665.0,
+   "tags": [
+    "GEX",
+    "NDX"
+   ],
+   "dens": 20,
+   "star": true
+  },
+  {
    "k": 664.0,
    "tags": [
     "NDX",
@@ -66,18 +83,7 @@
    "star": false
   },
   {
-   "k": 660.0,
-   "tags": [
-    "GEX",
-    "NEW",
-    "OI",
-    "VOL"
-   ],
-   "dens": 8,
-   "star": true
-  },
-  {
-   "k": 659,
+   "k": 661,
    "tags": [
     "EM",
     "NDX"
@@ -86,12 +92,26 @@
    "star": false
   },
   {
+   "k": 660.0,
+   "tags": [
+    "CHX",
+    "GEX",
+    "NEW",
+    "OI",
+    "VEX",
+    "VOL"
+   ],
+   "dens": 8,
+   "star": true
+  },
+  {
    "k": 658.0,
    "tags": [
-    "CHX"
+    "CHX",
+    "VEX"
    ],
-   "dens": 20,
-   "star": false
+   "dens": 8,
+   "star": true
   },
   {
    "k": 657.0,
@@ -100,12 +120,13 @@
     "NEW",
     "VEX"
    ],
-   "dens": 8,
+   "dens": 5,
    "star": true
   },
   {
    "k": 656.0,
    "tags": [
+    "CHX",
     "NDX",
     "NEW",
     "VEX",
@@ -117,6 +138,7 @@
   {
    "k": 655.0,
    "tags": [
+    "CHX",
     "GEX",
     "NDX",
     "VOL"
@@ -129,6 +151,7 @@
    "tags": [
     "CHX",
     "NDX",
+    "VEX",
     "VOL"
    ],
    "dens": 12,
@@ -159,6 +182,7 @@
    "k": 651.0,
    "tags": [
     "GEX",
+    "NEW",
     "VOL"
    ],
    "dens": 8,
@@ -185,7 +209,6 @@
     "GEX",
     "NDX",
     "NEW",
-    "VEX",
     "VOL"
    ],
    "dens": 5,
@@ -194,7 +217,6 @@
   {
    "k": 648.0,
    "tags": [
-    "CHX",
     "GEX",
     "NDX",
     "NEW",
@@ -206,7 +228,6 @@
   {
    "k": 647.0,
    "tags": [
-    "CHX",
     "GEX",
     "NDX",
     "NEW",
@@ -228,12 +249,11 @@
   {
    "k": 645.0,
    "tags": [
-    "CHX",
     "GEX",
     "NDX",
     "NEW",
-    "VEX",
-    "VOL"
+    "VOL",
+    "WALL"
    ],
    "dens": 5,
    "star": true
@@ -261,7 +281,6 @@
   {
    "k": 642.0,
    "tags": [
-    "GEX",
     "NDX",
     "VOL"
    ],
@@ -305,11 +324,18 @@
     "NEW",
     "OI",
     "VEX",
-    "VOL",
-    "WALL"
+    "VOL"
    ],
    "dens": 5,
    "star": true
+  },
+  {
+   "k": 636.0,
+   "tags": [
+    "CHX"
+   ],
+   "dens": 20,
+   "star": false
   },
   {
    "k": 635.0,
@@ -329,8 +355,17 @@
     "CHX",
     "NDX"
    ],
-   "dens": 12,
+   "dens": 20,
    "star": true
+  },
+  {
+   "k": 631,
+   "tags": [
+    "EM",
+    "NDX"
+   ],
+   "dens": 5,
+   "star": false
   },
   {
    "k": 630.0,
@@ -342,14 +377,6 @@
    ],
    "dens": 8,
    "star": true
-  },
-  {
-   "k": 629,
-   "tags": [
-    "EM"
-   ],
-   "dens": 5,
-   "star": false
   },
   {
    "k": 627.0,
@@ -369,7 +396,7 @@
     "NEW",
     "VEX"
    ],
-   "dens": 8,
+   "dens": 20,
    "star": true
   },
   {
@@ -406,16 +433,6 @@
    ],
    "dens": 20,
    "star": false
-  },
-  {
-   "k": 615.0,
-   "tags": [
-    "CHX",
-    "NEW",
-    "VEX"
-   ],
-   "dens": 20,
-   "star": true
   }
  ],
  "ndx_status": {
