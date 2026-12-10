@@ -1,13 +1,13 @@
 {
  "day": "2026-12-10",
- "built": "2026-12-10 08:00 ET",
+ "built": "2026-12-10 08:32 ET",
  "oi": "2026-12-10",
- "spot": 648.44,
- "spot_src": "pre-market 08:00 (updates at the open)",
+ "spot": 648.3,
+ "spot_src": "pre-market 08:32 (updates at the open)",
  "nq": {
-  "price": 26664.5,
-  "ratio": 41.1212,
-  "at": "07:50"
+  "price": 26733.75,
+  "ratio": 41.2367,
+  "at": "08:22"
  },
  "em": 17.02,
  "flip": [
@@ -15,7 +15,7 @@
  ],
  "regime": {
   "state": "short",
-  "net_gex": -1083.4,
+  "net_gex": -1101.8,
   "flip": 656.2
  },
  "strikes": [
