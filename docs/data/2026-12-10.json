@@ -1,22 +1,22 @@
 {
  "day": "2026-12-10",
- "built": "2026-12-10 06:40 ET",
+ "built": "2026-12-10 08:00 ET",
  "oi": "2026-12-10",
- "spot": 648.56,
- "spot_src": "pre-market 06:40 (updates at the open)",
+ "spot": 648.44,
+ "spot_src": "pre-market 08:00 (updates at the open)",
  "nq": {
-  "price": 26716.5,
-  "ratio": 41.1936,
-  "at": "06:30"
+  "price": 26664.5,
+  "ratio": 41.1212,
+  "at": "07:50"
  },
- "em": 17.03,
+ "em": 17.02,
  "flip": [
-  656.0
+  656.2
  ],
  "regime": {
   "state": "short",
-  "net_gex": -1051.1,
-  "flip": 656.0
+  "net_gex": -1083.4,
+  "flip": 656.2
  },
  "strikes": [
   {
@@ -73,23 +73,16 @@
    "star": false
   },
   {
-   "k": 666,
-   "tags": [
-    "EM"
-   ],
-   "dens": 5,
-   "star": false
-  },
-  {
-   "k": 665.0,
+   "k": 665,
    "tags": [
     "CHX",
+    "EM",
     "NDX",
     "NEW",
     "VEX",
     "VOL"
    ],
-   "dens": 8,
+   "dens": 5,
    "star": true
   },
   {
@@ -367,10 +360,17 @@
    "star": true
   },
   {
-   "k": 632,
+   "k": 632.0,
    "tags": [
-    "EM",
     "NEW"
+   ],
+   "dens": 20,
+   "star": false
+  },
+  {
+   "k": 631,
+   "tags": [
+    "EM"
    ],
    "dens": 5,
    "star": false
