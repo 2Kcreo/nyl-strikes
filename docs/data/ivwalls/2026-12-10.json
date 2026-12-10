@@ -1,0 +1,157 @@
+{
+ "day": "2026-12-10",
+ "spot": 648.56,
+ "spot_src": "pre-market 06:40 (updates at the open)",
+ "atm_iv": 0.4167,
+ "iv_from_close_of": "2026-12-09",
+ "pc_all": 1.82,
+ "oi": "2026-12-10",
+ "nq_ratio": 41.1936,
+ "levels": [
+  {
+   "k": 670.0,
+   "nq": 27599.75,
+   "score": 6,
+   "layer": 8,
+   "side": "resistance",
+   "pc": 0.56,
+   "iv_pct": 82,
+   "rich_pct": 1.4,
+   "dist": 21.44
+  },
+  {
+   "k": 665.0,
+   "nq": 27393.75,
+   "score": 23,
+   "layer": 5,
+   "side": "resistance",
+   "pc": 0.88,
+   "iv_pct": 86,
+   "rich_pct": 2.7,
+   "dist": 16.44
+  },
+  {
+   "k": 661.0,
+   "nq": 27229.0,
+   "score": 8,
+   "layer": 5,
+   "side": "resistance",
+   "pc": 0.1,
+   "iv_pct": 87,
+   "rich_pct": 3.0,
+   "dist": 12.44
+  },
+  {
+   "k": 660.0,
+   "nq": 27187.75,
+   "score": 46,
+   "layer": 5,
+   "side": "resistance",
+   "pc": 0.85,
+   "iv_pct": 91,
+   "rich_pct": 0.6,
+   "dist": 11.44
+  },
+  {
+   "k": 659.0,
+   "nq": 27146.5,
+   "score": 1,
+   "layer": 8,
+   "side": "resistance",
+   "pc": 0.45,
+   "iv_pct": 96,
+   "rich_pct": 1.1,
+   "dist": 10.44
+  },
+  {
+   "k": 657.0,
+   "nq": 27064.25,
+   "score": 2,
+   "layer": 8,
+   "side": "resistance",
+   "pc": 0.63,
+   "iv_pct": 92,
+   "rich_pct": 1.6,
+   "dist": 8.44
+  },
+  {
+   "k": 655.0,
+   "nq": 26981.75,
+   "score": 31,
+   "layer": 5,
+   "side": "mixed",
+   "pc": 1.6,
+   "iv_pct": 98,
+   "rich_pct": 4.1,
+   "dist": 6.44
+  },
+  {
+   "k": 650.0,
+   "nq": 26775.75,
+   "score": 100,
+   "layer": 5,
+   "side": "mixed",
+   "pc": 1.86,
+   "iv_pct": 89,
+   "rich_pct": 2.4,
+   "dist": 1.44
+  },
+  {
+   "k": 649.0,
+   "nq": 26734.75,
+   "score": 0,
+   "layer": 12,
+   "side": "mixed",
+   "pc": 1.5,
+   "iv_pct": 83,
+   "rich_pct": 0.3,
+   "dist": 0.44
+  },
+  {
+   "k": 647.0,
+   "nq": 26652.25,
+   "score": 5,
+   "layer": 5,
+   "side": "resistance",
+   "pc": 0.81,
+   "iv_pct": 90,
+   "rich_pct": 4.2,
+   "dist": -1.56
+  },
+  {
+   "k": 643.0,
+   "nq": 26487.5,
+   "score": 8,
+   "layer": 5,
+   "side": "support",
+   "pc": 4.61,
+   "iv_pct": 105,
+   "rich_pct": 1.1,
+   "dist": -5.56
+  },
+  {
+   "k": 635.0,
+   "nq": 26158.0,
+   "score": 8,
+   "layer": 5,
+   "side": "support",
+   "pc": 19.9,
+   "iv_pct": 96,
+   "rich_pct": 5.0,
+   "dist": -13.56
+  },
+  {
+   "k": 632.0,
+   "nq": 26034.25,
+   "score": 0,
+   "layer": 5,
+   "side": "support",
+   "pc": 42.73,
+   "iv_pct": 113,
+   "rich_pct": 1.2,
+   "dist": -16.56
+  }
+ ],
+ "ndx_spot": 26707.05,
+ "ndx_levels": []
+}
