@@ -1,0 +1,22 @@
+set,turns,capture,capture_shifted,precision,precision_shifted,prec_lift,prec_ci,y1,y2,entries_per_day
+ALL (baseline),t30,31.1,31.3,8.94,9.04,0.989,"[np.float64(0.967), np.float64(1.009)]",0.967,1.005,87.1
+ALL inside 1 EM (round-1 noise cut),t30,29.2,29.1,8.98,9.04,0.993,"[np.float64(0.97), np.float64(1.016)]",0.978,1.005,81.4
+Today's earlier 15-pt turns (retest),t30,48.2,46.2,4.7,5.17,0.909,"[np.float64(0.894), np.float64(0.923)]",0.899,0.919,256.6
+Today's earlier 30-pt turns (retest),t30,31.2,31.1,7.69,7.66,1.004,"[np.float64(0.981), np.float64(1.025)]",1.001,1.008,101.4
+Opening range 15 min hi/lo,t30,3.9,3.8,9.71,9.9,0.982,"[np.float64(0.894), np.float64(1.062)]",0.911,1.05,10.0
+Opening range 30 min hi/lo,t30,3.4,3.5,8.7,9.59,0.906,"[np.float64(0.821), np.float64(0.987)]",0.782,1.051,9.8
+Opening range 60 min hi/lo,t30,2.7,2.8,7.5,8.72,0.86,"[np.float64(0.781), np.float64(0.957)]",0.805,0.925,8.9
+ALL that line up with today's earlier turn,t30,14.9,14.5,7.35,8.17,0.899,"[np.float64(0.863), np.float64(0.937)]",0.831,0.954,50.8
+Stacks that line up with today's earlier turn,t30,8.0,7.7,9.02,9.98,0.904,"[np.float64(0.859), np.float64(0.956)]",0.793,0.988,22.1
+ALL that line up with yesterday's turns,t30,9.8,9.7,9.38,9.44,0.993,"[np.float64(0.956), np.float64(1.032)]",0.996,0.993,26.1
+Stacks that line up with yesterday's turns,t30,4.6,4.9,10.84,11.43,0.948,"[np.float64(0.881), np.float64(1.021)]",0.899,0.986,10.7
+ALL that line up with OR30 hi/lo,t30,1.1,1.2,6.79,7.41,0.916,"[np.float64(0.775), np.float64(1.062)]",0.799,1.04,4.2
+"ALL, only when price >= 0.5 EM from open",t30,25.2,25.7,8.22,8.39,0.979,"[np.float64(0.935), np.float64(1.018)]",0.944,1.012,26.3
+"ALL, only when price >= 1 EM from open",t30,16.7,18.2,8.25,9.03,0.913,"[np.float64(0.822), np.float64(1.013)]",0.831,1.003,5.7
+"ALL, only when price < 0.5 EM from open",t30,34.2,34.2,9.19,9.26,0.993,"[np.float64(0.97), np.float64(1.016)]",0.978,1.004,61.2
+"ALL, 9:35-10:30",t30,35.0,34.4,13.54,13.37,1.013,"[np.float64(0.974), np.float64(1.054)]",1.053,0.991,16.1
+"ALL, 10:30-12:00",t30,31.8,32.2,10.0,10.1,0.99,"[np.float64(0.949), np.float64(1.03)]",0.965,1.009,22.1
+"ALL, 12:00-14:00",t30,29.7,29.8,7.45,7.55,0.988,"[np.float64(0.939), np.float64(1.031)]",0.946,1.022,25.6
+"ALL, 14:00-16:00",t30,27.4,28.2,6.28,6.55,0.959,"[np.float64(0.914), np.float64(1.014)]",0.89,1.023,23.8
+"ALL, price >= 20 pts from session average",t30,30.4,30.5,9.44,9.48,0.995,"[np.float64(0.971), np.float64(1.017)]",0.962,1.02,67.3
+"ALL, price >= 40 pts from session average",t30,29.0,29.3,9.93,10.04,0.989,"[np.float64(0.963), np.float64(1.019)]",0.959,1.012,48.9
