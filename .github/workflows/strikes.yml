@@ -36,6 +36,9 @@ jobs:
         env:
           THETADATA_API_KEY: ${{ secrets.THETADATA_API_KEY }}
         run: python ivwalls.py --today ${{ github.event.inputs.day || '' }}
+      - name: Replay file for MotiveWave (docs/data/stacked/<day>.json)
+        continue-on-error: true
+        run: python make_stacked.py
       - name: Post Stacked levels to Discord (once a day, after the 9:30 lock)
         continue-on-error: true
         env:
