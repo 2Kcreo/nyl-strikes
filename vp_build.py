@@ -17,7 +17,9 @@ def one(day):
     vol = pd.Series(v).groupby(k2).sum().to_dict()
     dv = pd.Series(v).groupby(k4).sum().to_dict(); dd = pd.Series(d).groupby(k4).sum().to_dict()
     rth = (sec >= 0) & (sec < 23400)
-    out = dict(day=day, hi=p.max(), lo=p.min(), vol=vol, dvol=dv, dlt=dd, n_rth=int(rth.sum()))
+    rvol = pd.Series(v[rth]).groupby(k2[rth]).sum().to_dict() if rth.any() else {}
+    out = dict(day=day, hi=p.max(), lo=p.min(), vol=vol, rvol=rvol, dvol=dv, dlt=dd, n_rth=int(rth.sum()),
+               rhi=p[rth].max() if rth.any() else None, rlo=p[rth].min() if rth.any() else None)
     if rth.sum() > 20000:
         mi = sec[rth] // 60
         cl = pd.Series(p[rth]).groupby(mi).last().reindex(range(390)).ffill().bfill().to_numpy()

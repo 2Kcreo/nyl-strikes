@@ -1,0 +1,282 @@
+[
+ {
+  "set": "Naked POCs (last 10 days)",
+  "zones": 0.2,
+  "in": 1.493,
+  "out": 0.715,
+  "all": 1.07
+ },
+ {
+  "set": "14-day HVN peaks only",
+  "zones": 0.5,
+  "in": 1.239,
+  "out": 0.848,
+  "all": 1.002
+ },
+ {
+  "set": "Overnight high/low only",
+  "zones": 1.2,
+  "in": 1.219,
+  "out": 1.139,
+  "all": 1.175
+ },
+ {
+  "set": "3-day HVN edges only",
+  "zones": 1.3,
+  "in": 1.156,
+  "out": 1.0,
+  "all": 1.077
+ },
+ {
+  "set": "7-day HVN edges only",
+  "zones": 1.0,
+  "in": 1.14,
+  "out": 1.102,
+  "all": 1.121
+ },
+ {
+  "set": "3-day POC",
+  "zones": 0.4,
+  "in": 1.13,
+  "out": 0.937,
+  "all": 1.039
+ },
+ {
+  "set": "3-day nodes only",
+  "zones": 1.8,
+  "in": 1.116,
+  "out": 1.096,
+  "all": 1.105
+ },
+ {
+  "set": "ON + 3D + 7D + naked POCs",
+  "zones": 4.0,
+  "in": 1.114,
+  "out": 1.087,
+  "all": 1.099
+ },
+ {
+  "set": "ON + 3D + 7D, node window 4",
+  "zones": 3.8,
+  "in": 1.103,
+  "out": 1.107,
+  "all": 1.106
+ },
+ {
+  "set": "ON + 3D + 7D, node window 10",
+  "zones": 3.9,
+  "in": 1.099,
+  "out": 1.114,
+  "all": 1.105
+ },
+ {
+  "set": "ON + 3D + 7D + 20D",
+  "zones": 4.5,
+  "in": 1.099,
+  "out": 1.132,
+  "all": 1.116
+ },
+ {
+  "set": "CURRENT BEST: ON + 3D + 7D nodes",
+  "zones": 3.8,
+  "in": 1.096,
+  "out": 1.106,
+  "all": 1.101
+ },
+ {
+  "set": "ON + 3D + 7D, edge at 40%",
+  "zones": 3.6,
+  "in": 1.089,
+  "out": 1.107,
+  "all": 1.099
+ },
+ {
+  "set": "ON + 3D + 7D, 3 HVN + 3 LVN per profile",
+  "zones": 4.6,
+  "in": 1.089,
+  "out": 1.075,
+  "all": 1.08
+ },
+ {
+  "set": "7-day nodes only",
+  "zones": 1.4,
+  "in": 1.082,
+  "out": 1.155,
+  "all": 1.124
+ },
+ {
+  "set": "7-day POC",
+  "zones": 0.3,
+  "in": 1.082,
+  "out": 1.198,
+  "all": 1.146
+ },
+ {
+  "set": "Prior 5-day high/low",
+  "zones": 0.4,
+  "in": 1.064,
+  "out": 0.87,
+  "all": 0.955
+ },
+ {
+  "set": "2-day nodes only",
+  "zones": 2.0,
+  "in": 1.063,
+  "out": 0.969,
+  "all": 1.01
+ },
+ {
+  "set": "5-day nodes only",
+  "zones": 1.6,
+  "in": 1.054,
+  "out": 1.155,
+  "all": 1.109
+ },
+ {
+  "set": "ON + 3D + 7D, RTH-only profiles",
+  "zones": 3.9,
+  "in": 1.051,
+  "out": 1.042,
+  "all": 1.047
+ },
+ {
+  "set": "ON + 3D + 14D",
+  "zones": 3.8,
+  "in": 1.043,
+  "out": 1.16,
+  "all": 1.1
+ },
+ {
+  "set": "7-day HVN peaks only",
+  "zones": 0.6,
+  "in": 1.041,
+  "out": 1.126,
+  "all": 1.097
+ },
+ {
+  "set": "14-day value area high/low",
+  "zones": 0.5,
+  "in": 1.036,
+  "out": 1.644,
+  "all": 1.328
+ },
+ {
+  "set": "ON + 3D + 7D + 14D",
+  "zones": 4.4,
+  "in": 1.035,
+  "out": 1.128,
+  "all": 1.083
+ },
+ {
+  "set": "3-day HVN peaks only",
+  "zones": 0.8,
+  "in": 1.029,
+  "out": 1.302,
+  "all": 1.136
+ },
+ {
+  "set": "ON + 5D + 10D",
+  "zones": 3.4,
+  "in": 1.029,
+  "out": 1.077,
+  "all": 1.052
+ },
+ {
+  "set": "20-day nodes only",
+  "zones": 1.0,
+  "in": 1.028,
+  "out": 1.301,
+  "all": 1.17
+ },
+ {
+  "set": "Prior RTH high/low",
+  "zones": 0.9,
+  "in": 1.026,
+  "out": 0.82,
+  "all": 0.915
+ },
+ {
+  "set": "ON + 3D + 7D, 1 HVN + 1 LVN per profile",
+  "zones": 2.8,
+  "in": 1.019,
+  "out": 1.113,
+  "all": 1.068
+ },
+ {
+  "set": "ON + 3D + 7D, edge at 70%",
+  "zones": 3.9,
+  "in": 1.016,
+  "out": 1.087,
+  "all": 1.052
+ },
+ {
+  "set": "7-day value area high/low",
+  "zones": 0.6,
+  "in": 1.012,
+  "out": 1.184,
+  "all": 1.09
+ },
+ {
+  "set": "14-day LVNs only",
+  "zones": 0.3,
+  "in": 1.004,
+  "out": 1.513,
+  "all": 1.225
+ },
+ {
+  "set": "Overnight midpoint",
+  "zones": 0.8,
+  "in": 0.958,
+  "out": 1.075,
+  "all": 1.01
+ },
+ {
+  "set": "3-day LVNs only",
+  "zones": 0.5,
+  "in": 0.938,
+  "out": 1.303,
+  "all": 1.158
+ },
+ {
+  "set": "7-day LVNs only",
+  "zones": 0.4,
+  "in": 0.913,
+  "out": 1.307,
+  "all": 1.134
+ },
+ {
+  "set": "10-day nodes only",
+  "zones": 1.2,
+  "in": 0.911,
+  "out": 0.995,
+  "all": 0.948
+ },
+ {
+  "set": "14-day nodes only",
+  "zones": 1.1,
+  "in": 0.905,
+  "out": 1.343,
+  "all": 1.119
+ },
+ {
+  "set": "3-day value area high/low",
+  "zones": 0.7,
+  "in": 0.887,
+  "out": 0.962,
+  "all": 0.921
+ },
+ {
+  "set": "14-day POC",
+  "zones": 0.3,
+  "in": 0.871,
+  "out": 0.91,
+  "all": 0.897
+ },
+ {
+  "set": "14-day HVN edges only",
+  "zones": 0.8,
+  "in": 0.87,
+  "out": 1.3,
+  "all": 1.089
+ }
+]
