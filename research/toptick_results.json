@@ -1,0 +1,42 @@
+{
+ "NDX-led lines|1.0": {
+  "lines": "NDX-led lines",
+  "within": 1.0,
+  "toptick_turns_per_day": 2.38,
+  "random_lines": 2.3,
+  "pct_turns": 4.6,
+  "pct_turns_random": 4.4,
+  "day_hi_lo_pct": 5.2,
+  "day_hi_lo_random": 4.9
+ },
+ "NDX-led lines|2.0": {
+  "lines": "NDX-led lines",
+  "within": 2.0,
+  "toptick_turns_per_day": 4.76,
+  "random_lines": 4.6,
+  "pct_turns": 9.1,
+  "pct_turns_random": 8.8,
+  "day_hi_lo_pct": 11.5,
+  "day_hi_lo_random": 9.7
+ },
+ "All 4 (old setup)|1.0": {
+  "lines": "All 4 (old setup)",
+  "within": 1.0,
+  "toptick_turns_per_day": 7.46,
+  "random_lines": 7.43,
+  "pct_turns": 14.3,
+  "pct_turns_random": 14.2,
+  "day_hi_lo_pct": 15.6,
+  "day_hi_lo_random": 15.1
+ },
+ "All 4 (old setup)|2.0": {
+  "lines": "All 4 (old setup)",
+  "within": 2.0,
+  "toptick_turns_per_day": 14.31,
+  "random_lines": 14.03,
+  "pct_turns": 27.3,
+  "pct_turns_random": 26.8,
+  "day_hi_lo_pct": 28.9,
+  "day_hi_lo_random": 28.2
+ }
+}
