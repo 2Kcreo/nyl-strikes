@@ -95,7 +95,7 @@ public class StackedNq extends Study
       IV_MIN = "ivMin", STACK_PTS = "stackPts", MIN_STACK = "minStack";
   // look
   static final String DRAW_AS = "drawAs", ZONE = "zone", STACK_LINE = "stackLine", SUP_COLOR = "supColor",
-      RES_COLOR = "resColor", MIX_COLOR = "mixColor", PAIR_COLOR = "pairColor", SHOW_WHAT = "showWhat", STACK_LBL = "stackLbl", BORDER_ON = "borderOn", MID_ON = "midOn", MID_LINE = "midLine", MID_ZCOL = "midZoneCol", MID_FADE = "midFade",
+      RES_COLOR = "resColor", MIX_COLOR = "mixColor", PAIR_COLOR = "pairColor", SHOW_WHAT = "showWhat", STACK_LBL = "stackLbl", BORDER_ON = "borderOn", MID_ON = "midOn", MID_LINE = "midLine", MID_ZCOL = "midZoneCol", MID_FADE = "midFade", BRD_ZCOL = "brdZoneCol", BRD_FADE = "brdFade",
       LENGTH = "length", LOOKBACK = "lookback", SHOW_PRICE = "showPrice";
   static final String SINGLE_ON = "singleOn", SINGLE_DRAW = "singleDraw", SINGLE_ZONE = "singleZone",
       SINGLE_LINE = "singleLine", SINGLE_FADE = "singleFade", SINGLE_LBL = "singleLbl", SINGLE_NYL = "singleNyl";
@@ -279,7 +279,12 @@ public class StackedNq extends Study
              new DoubleDescriptor(ZONE, "+/- pts", 5.0, 0, 50, 0.25));
     g.addRow(new DiscreteDescriptor(SINGLE_DRAW, "Singles", "ZONE", List.of(new NVP("Zone", "ZONE"), new NVP("Line", "LINE"), new NVP("Hidden", "HIDE"))),
              new DoubleDescriptor(SINGLE_ZONE, "+/- pts", 2.5, 0, 50, 0.25));
-    g.addRow(new BooleanDescriptor(BORDER_ON, "Zone borders", true));
+    g = tab.addGroup("Zone borders");
+    g.addRow(new BooleanDescriptor(BORDER_ON, "Show zone borders", true));
+    g.addRow(new PathDescriptor(STACK_LINE, "Stack border (colour, width, style)", Color.GRAY, 2.0f, null, true, false, false));
+    g.addRow(new PathDescriptor(SINGLE_LINE, "Single border (colour, width, style)", Color.GRAY, 1.0f, new float[] {2f, 3f}, true, false, false));
+    g.addRow(new BooleanDescriptor(BRD_ZCOL, "Use each zone's colour instead", true),
+             new IntegerDescriptor(BRD_FADE, "Fade", 0, 0, 90, 5));
     g = tab.addGroup("50% line (middle of each zone)");
     g.addRow(new BooleanDescriptor(MID_ON, "Show the 50% line", false));
     g.addRow(new PathDescriptor(MID_LINE, "Line (colour, width, style)", Color.GRAY, 1.0f, new float[] {4f, 4f}, true, false, false));
@@ -295,8 +300,6 @@ public class StackedNq extends Study
              new ColorDescriptor(PAIR_COLOR, "No IV wall", Color.BLACK));
     g.addRow(new ColorDescriptor(SINGLE_NYL, "Singles", Color.GRAY),
              new IntegerDescriptor(SINGLE_FADE, "Singles fade", 55, 0, 90, 5));
-    g.addRow(new PathDescriptor(STACK_LINE, "Stack outline", Color.BLACK, 2.0f, null, true, false, false));
-    g.addRow(new PathDescriptor(SINGLE_LINE, "Single outline", Color.GRAY, 1.0f, new float[] {2f, 3f}, true, false, false));
     g = tab.addGroup("Text");
     g.addRow(new DiscreteDescriptor(STACK_LBL, "Stack labels", "FULL", List.of(
         new NVP("Star + what lines up (★2 NYL 640 · NDX 26300)", "FULL"),
@@ -1659,6 +1662,11 @@ public class StackedNq extends Study
       boolean midZoneCol = s.getBoolean(MID_ZCOL, true);
       Color midCol = mp != null && mp.getColor() != null ? mp.getColor() : Color.GRAY;
       int midFade = s.getInteger(MID_FADE, 0);
+      boolean brdZoneCol = s.getBoolean(BRD_ZCOL, true);
+      int brdFade = s.getInteger(BRD_FADE, 0);
+      PathInfo sp0 = s.getPath(STACK_LINE), op0 = s.getPath(SINGLE_LINE);
+      Color brdStack = sp0 != null && sp0.getColor() != null ? sp0.getColor() : Color.GRAY;
+      Color brdSingle = op0 != null && op0.getColor() != null ? op0.getColor() : Color.GRAY;
       boolean hideStacks = "HIDE".equals(s.getString(DRAW_AS, "ZONE")), hideSingles = "HIDE".equals(s.getString(SINGLE_DRAW, "ZONE"));
 
       // singles first (faded), then stacks on top; labels top to bottom so they don't overlap
@@ -1695,6 +1703,7 @@ public class StackedNq extends Study
           g.setComposite(old);
           g.setColor(col);
           if (border) {
+            g.setColor(withFade(brdZoneCol ? col : (lv.stack ? brdStack : brdSingle), brdFade));
             g.setStroke(st);
             g.drawLine(x1, yt, lineEnd, yt);
             g.drawLine(x1, yb, lineEnd, yb);
