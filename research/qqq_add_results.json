@@ -1,0 +1,254 @@
+[
+ {
+  "set": "NDX-led only (current)",
+  "turns": "t15",
+  "zones_in_play": 8.7,
+  "capture": 16.5,
+  "capture_shifted": 16.3,
+  "cap_lift": 1.013,
+  "cap_lift_ci": [
+   0.987,
+   1.038
+  ],
+  "precision": 20.47,
+  "precision_shifted": 19.72,
+  "prec_lift": 1.038,
+  "prec_lift_ci": [
+   1.01,
+   1.065
+  ],
+  "prec_lift_y1": 1.045,
+  "prec_lift_y2": 1.031
+ },
+ {
+  "set": "NDX-led only (current)",
+  "turns": "t30",
+  "zones_in_play": 8.7,
+  "capture": 16.0,
+  "capture_shifted": 15.5,
+  "cap_lift": 1.03,
+  "cap_lift_ci": [
+   0.988,
+   1.071
+  ],
+  "precision": 9.14,
+  "precision_shifted": 8.66,
+  "prec_lift": 1.055,
+  "prec_lift_ci": [
+   1.01,
+   1.096
+  ],
+  "prec_lift_y1": 1.052,
+  "prec_lift_y2": 1.058
+ },
+ {
+  "set": "+ all NYL QQQ strikes",
+  "turns": "t15",
+  "zones_in_play": 14.7,
+  "capture": 24.3,
+  "capture_shifted": 23.9,
+  "cap_lift": 1.019,
+  "cap_lift_ci": [
+   0.997,
+   1.042
+  ],
+  "precision": 19.69,
+  "precision_shifted": 19.17,
+  "prec_lift": 1.027,
+  "prec_lift_ci": [
+   1.008,
+   1.048
+  ],
+  "prec_lift_y1": 1.018,
+  "prec_lift_y2": 1.036
+ },
+ {
+  "set": "+ all NYL QQQ strikes",
+  "turns": "t30",
+  "zones_in_play": 14.7,
+  "capture": 23.4,
+  "capture_shifted": 23.0,
+  "cap_lift": 1.016,
+  "cap_lift_ci": [
+   0.99,
+   1.049
+  ],
+  "precision": 8.74,
+  "precision_shifted": 8.53,
+  "prec_lift": 1.024,
+  "prec_lift_ci": [
+   0.994,
+   1.057
+  ],
+  "prec_lift_y1": 0.991,
+  "prec_lift_y2": 1.052
+ },
+ {
+  "set": "+ NYL QQQ layer 5 strikes",
+  "turns": "t15",
+  "zones_in_play": 12.7,
+  "capture": 21.9,
+  "capture_shifted": 21.4,
+  "cap_lift": 1.026,
+  "cap_lift_ci": [
+   1.001,
+   1.049
+  ],
+  "precision": 19.8,
+  "precision_shifted": 19.14,
+  "prec_lift": 1.035,
+  "prec_lift_ci": [
+   1.009,
+   1.057
+  ],
+  "prec_lift_y1": 1.027,
+  "prec_lift_y2": 1.042
+ },
+ {
+  "set": "+ NYL QQQ layer 5 strikes",
+  "turns": "t30",
+  "zones_in_play": 12.7,
+  "capture": 21.0,
+  "capture_shifted": 20.5,
+  "cap_lift": 1.024,
+  "cap_lift_ci": [
+   0.992,
+   1.058
+  ],
+  "precision": 8.74,
+  "precision_shifted": 8.46,
+  "prec_lift": 1.033,
+  "prec_lift_ci": [
+   1.002,
+   1.066
+  ],
+  "prec_lift_y1": 1.004,
+  "prec_lift_y2": 1.059
+ },
+ {
+  "set": "+ NYL QQQ layer 5 + 8",
+  "turns": "t15",
+  "zones_in_play": 13.8,
+  "capture": 23.2,
+  "capture_shifted": 22.7,
+  "cap_lift": 1.024,
+  "cap_lift_ci": [
+   1.001,
+   1.046
+  ],
+  "precision": 19.78,
+  "precision_shifted": 19.13,
+  "prec_lift": 1.034,
+  "prec_lift_ci": [
+   1.013,
+   1.055
+  ],
+  "prec_lift_y1": 1.027,
+  "prec_lift_y2": 1.042
+ },
+ {
+  "set": "+ NYL QQQ layer 5 + 8",
+  "turns": "t30",
+  "zones_in_play": 13.8,
+  "capture": 22.2,
+  "capture_shifted": 21.8,
+  "cap_lift": 1.02,
+  "cap_lift_ci": [
+   0.989,
+   1.054
+  ],
+  "precision": 8.74,
+  "precision_shifted": 8.48,
+  "prec_lift": 1.03,
+  "prec_lift_ci": [
+   0.997,
+   1.062
+  ],
+  "prec_lift_y1": 0.997,
+  "prec_lift_y2": 1.06
+ },
+ {
+  "set": "+ NYL QQQ in 3+ families",
+  "turns": "t15",
+  "zones_in_play": 13.7,
+  "capture": 23.1,
+  "capture_shifted": 22.6,
+  "cap_lift": 1.02,
+  "cap_lift_ci": [
+   1.0,
+   1.042
+  ],
+  "precision": 19.67,
+  "precision_shifted": 19.09,
+  "prec_lift": 1.031,
+  "prec_lift_ci": [
+   1.01,
+   1.053
+  ],
+  "prec_lift_y1": 1.024,
+  "prec_lift_y2": 1.037
+ },
+ {
+  "set": "+ NYL QQQ in 3+ families",
+  "turns": "t30",
+  "zones_in_play": 13.7,
+  "capture": 22.0,
+  "capture_shifted": 21.7,
+  "cap_lift": 1.015,
+  "cap_lift_ci": [
+   0.987,
+   1.051
+  ],
+  "precision": 8.67,
+  "precision_shifted": 8.46,
+  "prec_lift": 1.026,
+  "prec_lift_ci": [
+   0.995,
+   1.06
+  ],
+  "prec_lift_y1": 0.997,
+  "prec_lift_y2": 1.051
+ },
+ {
+  "set": "+ NYL QQQ within 10 pts of an NDX round 100",
+  "turns": "t15",
+  "zones_in_play": 9.3,
+  "capture": 17.3,
+  "capture_shifted": 17.0,
+  "cap_lift": 1.018,
+  "cap_lift_ci": [
+   0.993,
+   1.043
+  ],
+  "precision": 20.4,
+  "precision_shifted": 19.58,
+  "prec_lift": 1.042,
+  "prec_lift_ci": [
+   1.019,
+   1.069
+  ],
+  "prec_lift_y1": 1.046,
+  "prec_lift_y2": 1.038
+ },
+ {
+  "set": "+ NYL QQQ within 10 pts of an NDX round 100",
+  "turns": "t30",
+  "zones_in_play": 9.3,
+  "capture": 16.8,
+  "capture_shifted": 16.2,
+  "cap_lift": 1.034,
+  "cap_lift_ci": [
+   1.0,
+   1.074
+  ],
+  "precision": 9.12,
+  "precision_shifted": 8.61,
+  "prec_lift": 1.059,
+  "prec_lift_ci": [
+   1.016,
+   1.104
+  ],
+  "prec_lift_y1": 1.053,
+  "prec_lift_y2": 1.065
+ }
+]
