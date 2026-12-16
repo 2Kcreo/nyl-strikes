@@ -105,7 +105,8 @@ public class StackedNq extends Study
       EM_ON = "emOn", EM_NEAR = "emNear", EM_LINES = "emLines", EM_MANUAL = "emManual",
       FOCUS = "focus", HIDE_IV1 = "hideIvSingles", ADD_Q5 = "addQ5";
   static final String FOCUS_ALL = "ALL", FOCUS_NDX = "NDX";
-  static final String PRESET = "preset", P_BEST = "BEST", P_FEW = "FEW", P_ALL = "ALL", P_CUSTOM = "CUSTOM";
+  static final String PRESET = "preset", P_BEST = "BEST", P_FEW = "FEW", P_ALL = "ALL", P_CUSTOM = "CUSTOM", P_ONVP = "ONVP";
+  static final String ONVP_ADD = "onvpAdd", VP_COLOR = "vpColor", VP_ON = "vpOnHL", VP_3D = "vp3d", VP_7D = "vp7d";
   /** What each preset sets (keys not listed fall back to the Custom settings). */
   static final Map<String, Map<String, Object>> PRESETS = Map.of(
       P_BEST, Map.ofEntries(Map.entry(FOCUS, FOCUS_NDX), Map.entry(ADD_Q5, true), Map.entry(HIDE_IV1, true), Map.entry(SINGLE_ON, true),
@@ -248,7 +249,12 @@ public class StackedNq extends Study
         new NVP("Best (tested): NDX strikes + QQQ layer 5, nearest 3, expected-move filter", P_BEST),
         new NVP("Fewest: NDX strikes only, nearest 2", P_FEW),
         new NVP("Everything: every NYL strike and IV wall, no filters", P_ALL),
+        new NVP("Overnight + VP (tested best on NQ): overnight high/low + 3 & 7-day HVN edges / LVNs", P_ONVP),
         new NVP("Custom: use the settings below", P_CUSTOM))));
+    g.addRow(new BooleanDescriptor(ONVP_ADD, "Also draw the Overnight + VP levels with the other presets", false));
+    g.addRow(new BooleanDescriptor(VP_ON, "Overnight high / low", true),
+             new BooleanDescriptor(VP_3D, "3-day nodes", true),
+             new BooleanDescriptor(VP_7D, "7-day nodes", true));
     g = tab.addGroup("Today's levels (filled automatically)");
     g.addRow(new BooleanDescriptor(AUTO_NYL, "Live: load today's levels automatically", true));
     g.addRow(new BooleanDescriptor(REPLAY_AUTO, "Replay: load that day's 9:30 levels automatically", true));
@@ -298,6 +304,7 @@ public class StackedNq extends Study
              new ColorDescriptor(RES_COLOR, "Resistance", new Color(239, 68, 68)));
     g.addRow(new ColorDescriptor(MIX_COLOR, "Mixed", new Color(128, 128, 128)),
              new ColorDescriptor(PAIR_COLOR, "No IV wall", Color.BLACK));
+    g.addRow(new ColorDescriptor(VP_COLOR, "Overnight + VP levels", new Color(143, 211, 230)));
     g.addRow(new ColorDescriptor(SINGLE_NYL, "Singles", Color.GRAY),
              new IntegerDescriptor(SINGLE_FADE, "Singles fade", 55, 0, 90, 5));
     g = tab.addGroup("Text");
@@ -1327,7 +1334,7 @@ public class StackedNq extends Study
   static String presetName(Settings s)
   {
     String p = s.getString(PRESET, P_BEST);
-    return P_FEW.equals(p) ? "Fewest preset" : P_ALL.equals(p) ? "Everything preset" : P_CUSTOM.equals(p) ? "Custom" : "Best preset";
+    return P_ONVP.equals(p) ? "Overnight + VP preset" : P_FEW.equals(p) ? "Fewest preset" : P_ALL.equals(p) ? "Everything preset" : P_CUSTOM.equals(p) ? "Custom" : "Best preset";
   }
 
   private volatile double emPct = Double.NaN;      // from Box 1 ("EM 1.23%")
@@ -1371,6 +1378,123 @@ public class StackedNq extends Study
     for (Level lv : all)
       if (Math.abs(lv.price - emCentre) <= emPts || (!Double.isNaN(price) && Math.abs(lv.price - price) <= near)) out.add(lv);
     return out;
+  }
+
+  // =====================================================================
+  //  Overnight + VP levels (tested on 436 days of NQ trades: overnight high / low and the 3- and 7-day
+  //  volume profile HVN edges + LVNs beat random levels; 1-day nodes, prior day and delta areas did not).
+  //  Built from the chart's 1-minute bars: each bar's volume spread evenly over its range, 2-pt rows.
+  //  Globex day = 18:00 -> 17:00 ET. Same node rules as the 'VP Levels - HVN / LVN' TradingView script.
+  // =====================================================================
+  private volatile String vpKey = "";
+  private volatile List<Level> vpCache = new ArrayList<>();
+  private volatile String vpStatus = "";
+
+  static LocalDate sessionOf(long t) { return Instant.ofEpochMilli(t).atZone(ET).plusHours(6).toLocalDate(); }
+
+  private List<Level> vpLevels(DataContext ctx, Settings s)
+  {
+    DataSeries ds = pairingSeries(ctx);
+    if (ds == null || ds.size() < 100) { vpStatus = "Overnight + VP: no 1-minute data yet"; return new ArrayList<>(); }
+    long asOf = chartTime(ctx);
+    if (!ctx.isReplayMode()) asOf = Math.min(asOf, System.currentTimeMillis());
+    LocalDate cur = sessionOf(asOf - 1);
+    boolean wOn = s.getBoolean(VP_ON, true), w3 = s.getBoolean(VP_3D, true), w7 = s.getBoolean(VP_7D, true);
+    int end = barAt(ds, asOf);
+    String key = cur + "|" + (end / 15) + "|" + wOn + w3 + w7 + "|" + ds.size();
+    if (key.equals(vpKey)) return vpCache;
+    // walk back: overnight bars of the current session (before 9:30), and 1-min bars of up to 7 earlier sessions
+    TreeMap<LocalDate, Map<Integer, Double>> prof = new TreeMap<>();
+    double onH = -1e18, onL = 1e18;
+    long open930 = ZonedDateTime.of(cur, java.time.LocalTime.of(9, 30), ET).toInstant().toEpochMilli();
+    for (int i = Math.max(0, end); i >= 0; i--) {
+      long t = ds.getStartTime(i);
+      if (t >= asOf) continue;
+      LocalDate sd = sessionOf(t);
+      if (sd.equals(cur)) {
+        if (t < open930) { onH = Math.max(onH, ds.getHigh(i)); onL = Math.min(onL, ds.getLow(i)); }
+        continue;
+      }
+      if (!prof.containsKey(sd) && prof.size() >= 7) break;
+      Map<Integer, Double> m = prof.computeIfAbsent(sd, k -> new HashMap<>());
+      double h = ds.getHigh(i), l = ds.getLow(i); double v = ds.getVolume(i);
+      if (!(v > 0) || !(h >= l)) continue;
+      int k0 = (int) Math.floor(l / 2.0), k1 = (int) Math.floor(h / 2.0);
+      double share = v / (k1 - k0 + 1);
+      for (int k = k0; k <= k1; k++) m.merge(k, share, Double::sum);
+    }
+    List<double[]> pts = new ArrayList<>();   // {price}
+    List<String> names = new ArrayList<>();
+    if (wOn && onH > -1e17) { pts.add(new double[] {onH}); names.add("ON high"); pts.add(new double[] {onL}); names.add("ON low"); }
+    List<Map<Integer, Double>> days = new ArrayList<>(prof.descendingMap().values());   // newest first
+    String miss = "";
+    if (w3) { if (days.size() >= 3) addNodes(sum(days.subList(0, 3)), "3D", pts, names); else miss = " · 3D needs 3 days of 1-min data"; }
+    if (w7) { if (days.size() >= 7) addNodes(sum(days.subList(0, 7)), "7D", pts, names); else miss += " · 7D needs 7 days of 1-min data (" + days.size() + " loaded)"; }
+    // merge within 5 pts -> stack (+/-5) or single (+/-2.5), like the NYL zones and the test
+    Integer[] idx = new Integer[pts.size()];
+    for (int i = 0; i < idx.length; i++) idx[i] = i;
+    java.util.Arrays.sort(idx, (a, b2) -> Double.compare(pts.get(a)[0], pts.get(b2)[0]));
+    List<Level> out = new ArrayList<>();
+    int a = 0;
+    while (a < idx.length) {
+      int b2 = a;
+      while (b2 + 1 < idx.length && pts.get(idx[b2 + 1])[0] - pts.get(idx[b2])[0] <= 5.0) b2++;
+      double sumP = 0; StringBuilder t = new StringBuilder();
+      for (int m = a; m <= b2; m++) { sumP += pts.get(idx[m])[0]; if (t.length() > 0) t.append(" + "); t.append(names.get(idx[m])); }
+      int cnt = b2 - a + 1;
+      Level lv = new Level(sumP / cnt, 8, cnt, (cnt > 1 ? STAR + cnt + " " : "") + t, cnt > 1);
+      out.add(lv);
+      a = b2 + 1;
+    }
+    vpStatus = "Overnight + VP: " + out.size() + " levels" + miss;
+    vpKey = key; vpCache = out;
+    return out;
+  }
+
+  static Map<Integer, Double> sum(List<Map<Integer, Double>> ms)
+  {
+    Map<Integer, Double> r = new HashMap<>();
+    for (Map<Integer, Double> m : ms) for (Map.Entry<Integer, Double> e : m.entrySet()) r.merge(e.getKey(), e.getValue(), Double::sum);
+    return r;
+  }
+
+  /** HVN edges (where a high-volume shelf ends) + LVNs; Pine defaults: smoothing 2, window 6, 2 + 2, 40% / 30%, edge 55%. */
+  static void addNodes(Map<Integer, Double> m, String tag, List<double[]> pts, List<String> names)
+  {
+    if (m.isEmpty()) return;
+    int kmin = java.util.Collections.min(m.keySet()), kmax = java.util.Collections.max(m.keySet()), n = kmax - kmin + 1;
+    if (n > 20000) return;
+    double[] raw = new double[n];
+    for (Map.Entry<Integer, Double> e : m.entrySet()) raw[e.getKey() - kmin] = e.getValue();
+    double[] sm = new double[n];
+    for (int i = 0; i < n; i++) { double ss = 0; int c = 0; for (int j = Math.max(0, i - 2); j <= Math.min(n - 1, i + 2); j++) { ss += raw[j]; c++; } sm[i] = ss / c; }
+    double poc = 0; for (double x : sm) poc = Math.max(poc, x);
+    double[] pre = new double[n], suf = new double[n];
+    double run = 0; for (int i = 0; i < n; i++) { run = Math.max(run, sm[i]); pre[i] = run; }
+    run = 0; for (int i = n - 1; i >= 0; i--) { run = Math.max(run, sm[i]); suf[i] = run; }
+    List<Integer> hI = new ArrayList<>(), lI = new ArrayList<>();
+    final int W = 6;
+    for (int i = 0; i < n; i++) {
+      boolean isMax = true, isMin = true;
+      for (int j = Math.max(0, i - W); j <= Math.min(n - 1, i + W); j++) {
+        if (j == i) continue;
+        if (sm[j] > sm[i] || (sm[j] == sm[i] && j < i)) isMax = false;
+        if (sm[j] < sm[i] || (sm[j] == sm[i] && j < i)) isMin = false;
+      }
+      if (isMax && sm[i] >= poc * 0.40) hI.add(i);
+      boolean inside = i - W >= 0 && i + W <= n - 1 && pre[i] >= poc * 0.40 && suf[i] >= poc * 0.40;
+      if (isMin && inside && sm[i] <= poc * 0.30) lI.add(i);
+    }
+    hI.sort((x, y) -> Double.compare(sm[y], sm[x]));
+    lI.sort((x, y) -> Double.compare(sm[x], sm[y]));
+    for (int t = 0; t < Math.min(2, hI.size()); t++) {
+      int pk = hI.get(t); double thr = sm[pk] * 0.55; int up = pk, dn = pk;
+      while (up + 1 <= n - 1 && sm[up + 1] >= thr) up++;
+      while (dn - 1 >= 0 && sm[dn - 1] >= thr) dn--;
+      pts.add(new double[] {(kmin + up + 1) * 2.0}); names.add(tag + " HVN top");
+      pts.add(new double[] {(kmin + dn) * 2.0}); names.add(tag + " HVN bottom");
+    }
+    for (int t = 0; t < Math.min(2, lI.size()); t++) { pts.add(new double[] {(kmin + lI.get(t)) * 2.0 + 1.0}); names.add(tag + " LVN"); }
   }
 
   /** "Less noise": keep only the N stacks and M singles nearest to price, above and below. */
@@ -1582,7 +1706,9 @@ public class StackedNq extends Study
       double last = hasData ? ds.getClose(ds.size() - 1) : Double.NaN;
 
       updateEm(ctx, last);
-      List<Level> lvls = nearest(emFilter(levels(ins, s), last, s), last, s);
+      boolean onvp = P_ONVP.equals(s.getString(PRESET, P_BEST));
+      List<Level> lvls = onvp ? new ArrayList<>() : new ArrayList<>(nearest(emFilter(levels(ins, s), last, s), last, s));
+      if (onvp || s.getBoolean(ONVP_ADD, false)) lvls.addAll(vpLevels(ctx, s));
       if (s.getBoolean(SHOW_INFO, true)) {
         long stacks = lvls.stream().filter(l -> l.stack).count();
         String info = Double.isNaN(r) ? "Stacked->NQ: no ratio yet"
@@ -1601,11 +1727,15 @@ public class StackedNq extends Study
           y0 += fm.getHeight();
           g.drawString(ns, b.x + b.width - fm.stringWidth(ns) - 8, y0);
         }
+        if ((onvp || s.getBoolean(ONVP_ADD, false)) && !vpStatus.isEmpty()) {
+          y0 += fm.getHeight();
+          g.drawString(vpStatus, b.x + b.width - fm.stringWidth(vpStatus) - 8, y0);
+        }
       }
       if (hasData && false) drawFlowMarks(g, dc, ds, fm);
-      if (Double.isNaN(r) || !hasData) return;
+      if (!hasData || (Double.isNaN(r) && !onvp)) return;
 
-      boolean ladder = s.getBoolean(LADDER, true);
+      boolean ladder = s.getBoolean(LADDER, true) && !Double.isNaN(r);
       double step = Math.max(0.5, 1.0);
       int count = s.getInteger(COUNT, 8);
       String len = s.getString(LENGTH, LEN_MIT);
@@ -1681,7 +1811,8 @@ public class StackedNq extends Study
         double top = lv.price + h, bot = lv.price - h;
         int y = dc.translateValue(lv.price), yt = dc.translateValue(top), yb = dc.translateValue(bot);
         if (yb < b.y - 2 || yt > b.y + b.height + 2) continue;
-        Color base = lv.side == 9 ? (lv.stack ? pair : singleNyl) : lv.side == 1 ? sup : lv.side == -1 ? res : mix;
+        Color vpc = s.getColor(VP_COLOR) != null ? s.getColor(VP_COLOR) : new Color(143, 211, 230);
+        Color base = lv.side == 8 ? vpc : lv.side == 9 ? (lv.stack ? pair : singleNyl) : lv.side == 1 ? sup : lv.side == -1 ? res : mix;
         Color col = lv.stack ? base : withFade(base, fade);
         Stroke st = lv.stack ? stStack : stSingle;
 
