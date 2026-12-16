@@ -1,0 +1,226 @@
+[
+ {
+  "set": "LIVE 0DTE top-3 strikes (all)",
+  "touches": 11448,
+  "touches_per_day": 27.3,
+  "hold": 58.7,
+  "hold_shifted": 58.5,
+  "diff": 0.2,
+  "ci": [
+   -0.7,
+   1.1
+  ],
+  "halves": [
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "set": "LIVE | rank = 1",
+  "touches": 4136,
+  "touches_per_day": 10.2,
+  "hold": 59.5,
+  "hold_shifted": 58.6,
+  "diff": 1.0,
+  "ci": [
+   -0.7,
+   2.5
+  ],
+  "halves": [
+   0.9,
+   0.8
+  ]
+ },
+ {
+  "set": "LIVE | rank = 2",
+  "touches": 3685,
+  "touches_per_day": 9.0,
+  "hold": 58.1,
+  "hold_shifted": 58.4,
+  "diff": -0.3,
+  "ci": [
+   -2.0,
+   1.3
+  ],
+  "halves": [
+   0.2,
+   -0.8
+  ]
+ },
+ {
+  "set": "LIVE | rank = 3",
+  "touches": 3627,
+  "touches_per_day": 9.0,
+  "hold": 58.5,
+  "hold_shifted": 58.7,
+  "diff": -0.1,
+  "ci": [
+   -1.6,
+   1.7
+  ],
+  "halves": [
+   -0.4,
+   0.2
+  ]
+ },
+ {
+  "set": "LIVE | teal (net +) vs red = 0",
+  "touches": 4735,
+  "touches_per_day": 12.6,
+  "hold": 58.9,
+  "hold_shifted": 57.7,
+  "diff": 1.2,
+  "ci": [
+   -0.3,
+   2.7
+  ],
+  "halves": [
+   1.0,
+   1.3
+  ]
+ },
+ {
+  "set": "LIVE | teal (net +) vs red = 1",
+  "touches": 6713,
+  "touches_per_day": 17.8,
+  "hold": 58.6,
+  "hold_shifted": 58.9,
+  "diff": -0.3,
+  "ci": [
+   -1.3,
+   1.1
+  ],
+  "halves": [
+   -0.3,
+   -0.4
+  ]
+ },
+ {
+  "set": "LIVE | building vs fading = 0",
+  "touches": 2024,
+  "touches_per_day": 5.4,
+  "hold": 61.4,
+  "hold_shifted": 59.2,
+  "diff": 2.2,
+  "ci": [
+   -0.2,
+   4.3
+  ],
+  "halves": [
+   0.4,
+   3.8
+  ]
+ },
+ {
+  "set": "LIVE | building vs fading = 1",
+  "touches": 9424,
+  "touches_per_day": 22.5,
+  "hold": 58.2,
+  "hold_shifted": 58.4,
+  "diff": -0.2,
+  "ci": [
+   -1.2,
+   0.8
+  ],
+  "halves": [
+   0.3,
+   -0.7
+  ]
+ },
+ {
+  "set": "LIVE | round 100 = 0",
+  "touches": 6594,
+  "touches_per_day": 16.1,
+  "hold": 59.1,
+  "hold_shifted": 59.3,
+  "diff": -0.2,
+  "ci": [
+   -1.5,
+   1.0
+  ],
+  "halves": [
+   -0.7,
+   0.4
+  ]
+ },
+ {
+  "set": "LIVE | round 100 = 1",
+  "touches": 4854,
+  "touches_per_day": 12.0,
+  "hold": 58.2,
+  "hold_shifted": 57.6,
+  "diff": 0.6,
+  "ci": [
+   -0.7,
+   2.2
+  ],
+  "halves": [
+   1.7,
+   -0.3
+  ]
+ },
+ {
+  "set": "LIVE | also a NYL NDX strike = 0",
+  "touches": 4463,
+  "touches_per_day": 11.6,
+  "hold": 58.3,
+  "hold_shifted": 58.7,
+  "diff": -0.4,
+  "ci": [
+   -1.9,
+   1.1
+  ],
+  "halves": [
+   -0.6,
+   -0.3
+  ]
+ },
+ {
+  "set": "LIVE | also a NYL NDX strike = 1",
+  "touches": 6985,
+  "touches_per_day": 17.2,
+  "hold": 59.0,
+  "hold_shifted": 58.4,
+  "diff": 0.6,
+  "ci": [
+   -0.5,
+   1.7
+  ],
+  "halves": [
+   0.6,
+   0.6
+  ]
+ },
+ {
+  "set": "static NYL NDX",
+  "touches": 22366,
+  "touches_per_day": 51.8,
+  "hold": 58.2,
+  "hold_shifted": 58.5,
+  "diff": -0.3,
+  "ci": [
+   -0.9,
+   0.3
+  ],
+  "halves": [
+   -0.6,
+   -0.0
+  ]
+ },
+ {
+  "set": "static NDX round 100s",
+  "touches": 8433,
+  "touches_per_day": 19.2,
+  "hold": 57.8,
+  "hold_shifted": 57.4,
+  "diff": 0.4,
+  "ci": [
+   -0.6,
+   1.4
+  ],
+  "halves": [
+   0.9,
+   -0.1
+  ]
+ }
+]
