@@ -1,0 +1,142 @@
+[
+ {
+  "signal": "touch",
+  "trades_day": 28.3,
+  "win": 27.3,
+  "win_rand": 27.9,
+  "avgR": -0.162,
+  "avgR_rand": -0.139,
+  "diff": -0.023,
+  "ci": [
+   -0.046,
+   0.001
+  ],
+  "halves": [
+   -0.028,
+   -0.019
+  ],
+  "stacks_avgR": -0.154,
+  "singles_avgR": -0.168,
+  "risk": 5.5
+ },
+ {
+  "signal": "rejection",
+  "trades_day": 7.5,
+  "win": 28.7,
+  "win_rand": 27.5,
+  "avgR": -0.054,
+  "avgR_rand": -0.096,
+  "diff": 0.042,
+  "ci": [
+   -0.001,
+   0.087
+  ],
+  "halves": [
+   0.006,
+   0.096
+  ],
+  "stacks_avgR": -0.085,
+  "singles_avgR": -0.021,
+  "risk": 8.8
+ },
+ {
+  "signal": "delta_div",
+  "trades_day": 5.6,
+  "win": 27.8,
+  "win_rand": 27.5,
+  "avgR": -0.115,
+  "avgR_rand": -0.122,
+  "diff": 0.008,
+  "ci": [
+   -0.051,
+   0.064
+  ],
+  "halves": [
+   -0.045,
+   0.063
+  ],
+  "stacks_avgR": -0.166,
+  "singles_avgR": -0.062,
+  "risk": 7.0
+ },
+ {
+  "signal": "exhaustion",
+  "trades_day": 9.9,
+  "win": 27.4,
+  "win_rand": 27.9,
+  "avgR": -0.17,
+  "avgR_rand": -0.154,
+  "diff": -0.016,
+  "ci": [
+   -0.055,
+   0.024
+  ],
+  "halves": [
+   -0.025,
+   -0.004
+  ],
+  "stacks_avgR": -0.148,
+  "singles_avgR": -0.192,
+  "risk": 4.5
+ },
+ {
+  "signal": "absorption",
+  "trades_day": 2.3,
+  "win": 25.8,
+  "win_rand": 26.6,
+  "avgR": -0.146,
+  "avgR_rand": -0.115,
+  "diff": -0.031,
+  "ci": [
+   -0.097,
+   0.045
+  ],
+  "halves": [
+   -0.077,
+   0.054
+  ],
+  "stacks_avgR": -0.19,
+  "singles_avgR": -0.098,
+  "risk": 9.2
+ },
+ {
+  "signal": "cvd_div",
+  "trades_day": 0.7,
+  "win": 28.1,
+  "win_rand": 28.1,
+  "avgR": -0.132,
+  "avgR_rand": -0.142,
+  "diff": 0.01,
+  "ci": [
+   -0.13,
+   0.147
+  ],
+  "halves": [
+   0.042,
+   -0.06
+  ],
+  "stacks_avgR": -0.182,
+  "singles_avgR": -0.068,
+  "risk": 5.0
+ },
+ {
+  "signal": "combo",
+  "trades_day": 5.0,
+  "win": 28.1,
+  "win_rand": 27.0,
+  "avgR": -0.078,
+  "avgR_rand": -0.114,
+  "diff": 0.036,
+  "ci": [
+   -0.024,
+   0.096
+  ],
+  "halves": [
+   -0.01,
+   0.114
+  ],
+  "stacks_avgR": -0.101,
+  "singles_avgR": -0.052,
+  "risk": 8.5
+ }
+]
