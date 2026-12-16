@@ -1,0 +1,681 @@
+//@version=6
+indicator("Stacked → NQ (NYL + IVW)", "Stacked→NQ", overlay = true, max_lines_count = 500, max_labels_count = 500, max_boxes_count = 500)
+
+// =====================================================================
+//  Stacked → NQ: only the levels where things line up.
+//  Inputs (filled automatically by NYL Sync):
+//    NYL box: QQQ strikes ("706 L8") and NDX strikes ("26300")   -> from "QQQ + NDX → NQ"
+//    IV box : IV walls ("706 IVW support 82 L12", NDX walls 5000+) -> from "IV → NQ"
+//  Every level is put in NQ points (QQQ with NQ ÷ QQQ, NDX with NQ ÷ NDX, same ratio math as v6),
+//  then levels within a few NQ points of each other are one stack.
+//  Single levels are hidden. A level shows only when at least 2 line up: any mix of
+//  NYL QQQ, NYL NDX, QQQ IV wall, NDX IV wall (e.g. QQQ + NDX, QQQ + IV wall, NDX + NDX IV wall).
+//  Colour = side of the strongest IV wall in the stack (black if there is no IV wall in it).
+//  "Level touched" output (bottom of the settings) feeds the separate "Level Triggers" indicator.
+// =====================================================================
+
+// ───────── Levels (filled by NYL Sync)
+grpI    = "Levels (filled by NYL Sync)"
+nylText = input.text_area("706 L8\n26300", "NYL strikes (QQQ + NDX)", group = grpI)
+ivText  = input.text_area("706 IVW support 82 L12\n26300 IVW resistance 60 L8", "IV walls (QQQ + NDX)", group = grpI)
+
+// ───────── What counts
+grpS      = "Stacks"
+nylLayer  = input.int(12, "NYL strikes per layer", options = [5, 8, 12, 20], group = grpS, tooltip = "Same as NYL Strikes per layer. NDX strikes always count.")
+ivLayer   = input.int(12, "IV walls per side", options = [5, 8, 12, 20], group = grpS)
+ivMin     = input.int(0, "IV walls: only strength ≥", minval = 0, maxval = 100, group = grpS)
+stackPts  = input.float(5.0, "Stacked if within (NQ points)", minval = 0, step = 0.5, group = grpS)
+minStack  = input.int(2, "Show only levels with at least this many stacked", minval = 2, maxval = 6, group = grpS, tooltip = "Counts NYL QQQ, NYL NDX, QQQ IV walls and NDX IV walls. 2 = any two that line up.")
+
+// ───────── Conversion (same as v6)
+grpC        = "Conversion"
+etfPick     = input.string("Auto (from chart)", "ETF", options = ["Auto (from chart)", "QQQ", "SPY", "Manual"], group = grpC, tooltip = "Auto = QQQ on NQ/MNQ, SPY on ES/MES.")
+etfManual   = input.symbol("NASDAQ:QQQ", "Manual ETF symbol", group = grpC)
+ratioMode   = input.string("Smoothed", "Ratio mode", options = ["Smoothed", "Locked daily", "Live", "Manual"], group = grpC, tooltip = "Applies to QQQ and NDX.\nLocked daily (9:30) = median NQ ÷ QQQ over 9:00-9:29 pre-market (falls back to the 9:30 open on old replay days). Best for backtests.\nManual = QQQ uses the manual ratio, NDX uses the manual basis.")
+smoothMin   = input.int(60, "Smoothing (minutes)", minval = 1, maxval = 1440, group = grpC)
+lockHour    = input.int(9, "Lock time (New York)", minval = 0, maxval = 23, inline = "lk", group = grpC)
+lockMin     = input.int(30, ":", minval = 0, maxval = 59, inline = "lk", group = grpC)
+manualRatio = input.float(41.30, "Manual ratio (NQ ÷ QQQ)", step = 0.01, group = grpC)
+ndxBasis    = input.float(100, "Manual basis (NQ − NDX points)", step = 0.25, group = grpC)
+useExt      = input.bool(false, "Use pre/post-market prices", group = grpC)
+roundTick   = input.bool(true, "Round levels to tick size", group = grpC)
+
+// ───────── Look
+grpK       = "Look"
+drawStyle  = input.string("Line", "Draw as", options = ["Line", "Zone"], group = grpK)
+zoneHalf   = input.float(3.0, "Zone size (± NQ points)", minval = 0, step = 0.25, group = grpK)
+supColor   = input.color(#22c55e, "Support", inline = "col", group = grpK)
+resColor   = input.color(#ef4444, "Resistance", inline = "col", group = grpK)
+mixColor   = input.color(color.gray, "Mixed", inline = "col", group = grpK)
+pairColor  = input.color(color.black, "Stack with no IV wall (NYL QQQ + NDX)", group = grpK)
+lineWidth  = input.int(2, "Line width", minval = 1, maxval = 4, group = grpK)
+lineStyleS = input.string("Solid", "Line style", options = ["Dotted", "Dashed", "Solid"], group = grpK)
+extMode    = input.string("Mitigated", "Line length", options = ["Mitigated", "Full left", "Whole screen"], group = grpK)
+mitLook    = input.int(1000, "Mitigated lookback (bars)", minval = 10, maxval = 2000, group = grpK)
+showWhat   = input.bool(true, "Show what is stacked (NYL / NDX / IVW)", group = grpK)
+showPrice  = input.bool(false, "Show NQ price on lines", group = grpK)
+doAlerts   = input.bool(true, "Alert when NQ tags a stack", group = grpK, tooltip = "Create the alert with 'Any alert() function call'.")
+showLadder = input.bool(true, "Show QQQ strike numbers", group = grpK)
+ladderCnt  = input.int(8, "Strikes above / below price", minval = 1, maxval = 60, group = grpK)
+ladderCol  = input.color(color.gray, "Ladder color", group = grpK)
+endBars    = input.int(15, "Lines end (bars right of price)", minval = 0, maxval = 300, group = grpK)
+showInfo   = input.bool(true, "Show ratio box", group = grpK)
+
+// ───────── Single levels (added last so the settings above keep their places)
+grpO       = "Single levels"
+showSingle = input.bool(true, "Also show single levels (not stacked)", group = grpO, tooltip = "Drawn thin and faded so the stacks still stand out.")
+singleSty  = input.string("Dotted", "Single line style", options = ["Dotted", "Dashed", "Solid"], group = grpO)
+singleFade = input.int(55, "Fade (0 = full colour, 90 = very faint)", minval = 0, maxval = 90, group = grpO)
+singleLbl  = input.bool(true, "Label single levels", group = grpO)
+singleNyl  = input.color(color.gray, "Single NYL / NDX colour", group = grpO)
+singleDraw = input.string("Line", "Single levels: draw as", options = ["Line", "Zone"], group = grpO)
+singleZone = input.float(2.0, "Single zone size (± NQ points)", minval = 0, step = 0.25, group = grpO)
+singleWhich = input.string("All", "Which single levels", options = ["All", "IV walls only (hide single NYL)", "NYL only (hide single IV walls)"], group = grpO)
+stackLbl   = input.bool(true, "Show stack labels (★ text)", group = grpK, tooltip = "Off = stack lines/zones only, no text. Single labels have their own switch under Single levels.")
+
+// ───────── Less noise (added last so the settings above keep their places)
+grpN        = "Less noise: only the zones nearest to price"
+nearOn      = input.bool(true, "Only show the nearest zones above and below price", group = grpN, tooltip = "Hides zones price can't reach soon. The list moves with price. Tested: hiding by distance loses nothing, while cutting per-layer / per-side loses real turns.")
+nearStacks  = input.int(4, "Stacks to show above, and below", minval = 1, maxval = 50, group = grpN)
+nearSingles = input.int(3, "Single levels to show above, and below", minval = 0, maxval = 50, group = grpN)
+grpE = "Less noise: expected-move filter"
+emOn     = input.bool(true, "Hide zones more than 1 expected move from the 9:30 open", group = grpE, tooltip = "The expected move comes from the 'EM 1.23%' line NYL Sync puts at the end of Box 1. Tested on 501 days: zones beyond 1 expected move did worse than random.")
+emNear   = input.float(50.0, "...but always show zones within this many NQ points of price", minval = 0, step = 5, group = grpE)
+emLines  = input.bool(true, "Draw the +1 / -1 expected move lines", group = grpE)
+emManual = input.float(0.0, "Expected move % if Box 1 has none (0 = filter off then)", minval = 0, maxval = 10, step = 0.05, group = grpE)
+grpF = "Less noise: keep the best-tested levels (2-year test)"
+focusNdx = input.bool(true, "Only levels with a NYL NDX strike (tested best)", group = grpF, tooltip = "2 years / 422 days: NYL NDX strikes were the only levels that beat random lines (about +5 to +10%). Off = all levels.")
+hideIv1  = input.bool(true, "Hide IV-wall singles and IV-wall-only stacks (tested worse than random)", group = grpF)
+addQ5    = input.bool(true, "Also show NYL QQQ layer-5 strikes (about 4 more zones a day, still above random)", group = grpF)
+
+// keep the n levels nearest to px above it and the n nearest below it
+nearKeep(array<float> ys, float px, int n) =>
+    array<bool> keep = array.new<bool>(ys.size(), not nearOn)
+    if nearOn and ys.size() > 0 and n > 0
+        array<float> du = array.new<float>()
+        array<float> dd = array.new<float>()
+        for y in ys
+            if y >= px
+                du.push(y - px)
+            else
+                dd.push(px - y)
+        du.sort()
+        dd.sort()
+        float cu = du.size() > 0 ? du.get(math.min(n, du.size()) - 1) : -1.0
+        float cd = dd.size() > 0 ? dd.get(math.min(n, dd.size()) - 1) : -1.0
+        for [i, y] in ys
+            keep.set(i, y >= px ? (y - px <= cu) : (px - y <= cd))
+    keep
+
+// ───────── Symbols
+root = syminfo.root
+string etfSym = switch etfPick
+    "QQQ"    => "NASDAQ:QQQ"
+    "SPY"    => "AMEX:SPY"
+    "Manual" => etfManual
+    => (root == "ES" or root == "MES") ? "AMEX:SPY" : "NASDAQ:QQQ"
+etfParts = str.split(etfSym, ":")
+etfName  = etfParts.get(etfParts.size() - 1)
+sess     = useExt ? session.extended : session.regular
+
+// ───────── Ratios (same as v6: 1-minute pairing, median, skips 9:31-9:35)
+etf = request.security(ticker.modify(etfSym, sess), timeframe.period, close, gaps = barmerge.gaps_on)
+ndx = request.security(ticker.modify("NASDAQ:NDX", sess), timeframe.period, close, gaps = barmerge.gaps_on)
+var float liveRatio = na
+var float liveNdx   = na
+var int   etfTime   = na
+if not na(etf) and etf > 0
+    liveRatio := close / etf
+    etfTime   := time
+if not na(ndx) and ndx > 0
+    liveNdx := close / ndx
+
+tfSec     = timeframe.in_seconds()
+tfMins    = na(tfSec) or tfSec <= 0 ? 1.0 : tfSec / 60.0
+smoothLen = math.max(1, math.min(5000, math.round(smoothMin / tfMins)))
+ltf    = not na(tfSec) and tfSec >= 60 and chart.is_standard ? "1" : timeframe.period
+use1m  = ltf == "1"
+nqT1 = request.security_lower_tf(syminfo.tickerid, ltf, time_close)
+nqC1 = request.security_lower_tf(syminfo.tickerid, ltf, close)
+qT1  = request.security_lower_tf(ticker.modify(etfSym, sess), ltf, time_close)
+qC1  = request.security_lower_tf(ticker.modify(etfSym, sess), ltf, close)
+xT1  = request.security_lower_tf(ticker.modify("NASDAQ:NDX", sess), ltf, time_close)
+xC1  = request.security_lower_tf(ticker.modify("NASDAQ:NDX", sess), ltf, close)
+
+isOpenMin(int t) =>
+    int hm = hour(t, "America/New_York") * 60 + minute(t, "America/New_York")
+    hm >= 9 * 60 + 31 and hm <= 9 * 60 + 35
+
+pairInto(array<float> buf, array<int> pT, array<float> pC, array<int> nT, array<float> nC, int maxLen) =>
+    int added = 0
+    int np = pT.size()
+    int nn = nT.size()
+    if np > 0 and nn > 0
+        int j = 0
+        for i = 0 to np - 1
+            int t = pT.get(i)
+            while j < nn - 1 and nT.get(j) < t
+                j += 1
+            if nT.get(j) == t and not isOpenMin(t)
+                float p = pC.get(i)
+                float n = nC.get(j)
+                if not na(p) and not na(n) and p > 0 and n > 0
+                    buf.push(n / p)
+                    added += 1
+                    if buf.size() > maxLen
+                        buf.shift()
+    added
+
+tcl     = na(time_close) ? time : time_close
+isOpen5 = isOpenMin(tcl)
+var array<float> rBuf = array.new<float>()
+var array<float> nBuf = array.new<float>()
+if use1m
+    pairInto(rBuf, qT1, qC1, nqT1, nqC1, smoothMin)
+    pairInto(nBuf, xT1, xC1, nqT1, nqC1, smoothMin)
+else
+    if not na(etf) and etf > 0 and not isOpen5
+        rBuf.push(close / etf)
+        if rBuf.size() > smoothLen
+            rBuf.shift()
+    if not na(ndx) and ndx > 0 and not isOpen5
+        nBuf.push(close / ndx)
+        if nBuf.size() > smoothLen
+            nBuf.shift()
+smRatio = rBuf.size() > 0 ? rBuf.median() : liveRatio
+smNdx   = nBuf.size() > 0 ? nBuf.median() : liveNdx
+
+nyH = hour(time, "America/New_York")
+nyM = minute(time, "America/New_York")
+nyD = dayofmonth(time, "America/New_York")
+var float lockRatio   = na
+var float lockNdx     = na
+var bool  lockedToday = false
+if nyD != nyD[1]
+    lockedToday := false
+// Lock at 9:30 on the PRE-MARKET average: median NQ ÷ QQQ over 9:00-9:29 (QQQ pre-market prices).
+// Tested on 38 days: as close as the 9:30 open on normal days, but never thrown off by a bad opening
+// print (worst day 4 pts vs 145). Uses the chart's own bars (1m-15m) or 5-minute data, and falls back to
+// NQ 9:30 open ÷ QQQ official open when there's no pre-market data (older Bar Replay days).
+// NDX = that ratio × QQQ ÷ NDX at yesterday's close. Any other lock time uses the smoothed ratio.
+qOpenD  = request.security(ticker.modify(etfSym, session.regular), "D", open, lookahead = barmerge.lookahead_on)
+qCloseY = request.security(ticker.modify(etfSym, session.regular), "D", close[1], lookahead = barmerge.lookahead_on)
+nCloseY = request.security(ticker.modify("NASDAQ:NDX", session.regular), "D", close[1], lookahead = barmerge.lookahead_on)
+bool lockAtOpen = lockHour == 9 and lockMin == 30
+// pre-market samples (9:00-9:29 NY): chart bars when the chart is 15m or less, plus 5-minute data
+etfPm  = request.security(ticker.modify(etfSym, session.extended), timeframe.period, close, gaps = barmerge.gaps_on)
+etfPm5 = request.security(ticker.modify(etfSym, session.extended), "5", close, gaps = barmerge.gaps_on)
+nqPm5  = request.security(syminfo.tickerid, "5", close, gaps = barmerge.gaps_on)
+var array<float> pmC = array.new<float>()
+var array<float> pm5 = array.new<float>()
+if nyD != nyD[1]
+    pmC.clear()
+    pm5.clear()
+int hmNow = nyH * 60 + nyM
+bool inPm = hmNow >= 9 * 60 and hmNow < 9 * 60 + 30
+if inPm and not na(tfSec) and tfSec <= 900
+    if not na(etfPm) and etfPm > 0
+        pmC.push(close / etfPm)
+    if tfSec < 300 and not na(etfPm5) and etfPm5 > 0 and not na(nqPm5) and nqPm5 > 0
+        pm5.push(nqPm5 / etfPm5)
+var string lockHow = ""
+var float emOpen = na
+if nyD != nyD[1]
+    emOpen := na
+if na(emOpen) and hmNow >= 9 * 60 + 30 and hmNow < 16 * 60
+    emOpen := open
+if not lockedToday and hmNow >= lockHour * 60 + lockMin
+    int needC = na(tfSec) ? 99 : tfSec <= 60 ? 10 : tfSec <= 300 ? 3 : 2
+    float rPm = pmC.size() >= needC ? pmC.median() : pm5.size() >= 3 ? pm5.median() : na
+    bool usePm   = lockAtOpen and not na(rPm)
+    bool useOpen = lockAtOpen and not usePm and not na(qOpenD) and qOpenD > 0
+    float r0 = usePm ? rPm : useOpen ? open / qOpenD : smRatio
+    if not na(r0)
+        lockRatio   := r0
+        lockNdx     := (usePm or useOpen) and not na(qCloseY) and not na(nCloseY) and nCloseY > 0 ? r0 * qCloseY / nCloseY : smNdx
+        lockedToday := true
+        lockHow     := usePm ? "locked pre-market" : useOpen ? "locked 9:30 open" : "locked (smoothed)"
+
+float ratioRaw = switch ratioMode
+    "Manual"       => manualRatio
+    "Live"         => liveRatio
+    "Locked daily" => na(lockRatio) ? smRatio : lockRatio
+    => smRatio
+float ndxRaw = switch ratioMode
+    "Manual"       => na
+    "Live"         => liveNdx
+    "Locked daily" => na(lockNdx) ? smNdx : lockNdx
+    => smNdx
+var float goodRatio = na
+if not na(ratioRaw)
+    goodRatio := ratioRaw
+float ratio = not na(ratioRaw) ? ratioRaw : not na(goodRatio) ? goodRatio : manualRatio
+var float goodNdx = na
+if not na(ndxRaw) and ratioMode != "Manual"
+    goodNdx := ndxRaw
+float ndxRatio = ratioMode == "Manual" ? na : not na(ndxRaw) ? ndxRaw : goodNdx
+
+rnd(float v) => roundTick ? math.round_to_mintick(v) : v
+toFut(float k) => rnd(k * ratio)
+ndxToFut(float k) => rnd(not na(ndxRatio) ? k * ndxRatio : k + ndxBasis)
+
+// ───────── Parsing (read as a stream of words, so line breaks don't matter)
+//  NYL: a number 20-4999 = QQQ strike, 5000+ = NDX strike, "L8" = its NYL layer
+//  IV : a number 101-4999 = QQQ wall, 5000+ = NDX wall, 0-100 = strength, support/resistance/mixed, "L12" = layer
+var array<float> lK  = array.new<float>()   // NYL strikes
+var array<bool>  lN  = array.new<bool>()    // true = NDX
+var array<int>   lL  = array.new<int>()     // layer (0 = none given)
+var array<float> wK  = array.new<float>()   // IV walls
+var array<bool>  wN  = array.new<bool>()
+var array<int>   wSd = array.new<int>()     // 1 support, -1 resistance, 0 mixed
+var array<int>   wSc = array.new<int>()
+var array<int>   wL  = array.new<int>()
+var float emPctBox = na                     // "EM 1.23%" line in Box 1
+
+cleanText(string raw) =>
+    string t = raw
+    for c in array.from("\r", "\n", "\t", ",", "·", "★", " ", ";")
+        t := str.replace_all(t, c, " ")
+    t
+
+layerOf(string t) =>
+    str.startswith(t, "l") and str.length(t) > 1 and not na(str.tonumber(str.substring(t, 1))) ? int(str.tonumber(str.substring(t, 1))) : -1
+
+if barstate.isfirst
+    int cur = -1     // index of the last strike read, -1 = none / repeated
+    // drop a "BACKTEST ..." first line (from the backtest page), so its date isn't read as a strike
+    string nylBody = nylText
+    if str.startswith(str.upper(str.trim(nylBody)), "BACKTEST")
+        int nl = str.pos(nylBody, "\n")
+        nylBody := nl >= 0 ? str.substring(nylBody, nl + 1) : ""
+    bool wantEm = false
+    for t0 in str.split(cleanText(nylBody), " ")
+        string t = str.lower(str.trim(t0))
+        if t == "em" or t == "em:"
+            wantEm := true
+            cur := -1
+            continue
+        if wantEm and t != ""
+            wantEm := false
+            float e = str.tonumber(str.replace_all(t, "%", ""))
+            if not na(e) and str.contains(t, "%")
+                emPctBox := e
+            continue
+        if t != ""
+            float v = str.tonumber(t)
+            if not na(v) and v >= 20
+                bool isN = v >= 5000
+                if isN and v > 200000
+                    cur := -1
+                else if lK.includes(v)
+                    cur := -1
+                else
+                    lK.push(v)
+                    lN.push(isN)
+                    lL.push(0)
+                    cur := lK.size() - 1
+            else if cur >= 0 and layerOf(t) > 0
+                lL.set(cur, layerOf(t))
+    cur := -1
+    for t0 in str.split(cleanText(ivText), " ")
+        string t = str.lower(str.trim(t0))
+        if t != ""
+            float v = str.tonumber(t)
+            if not na(v)
+                if v > 100 and v <= 200000
+                    if wK.includes(v)
+                        cur := -1
+                    else
+                        wK.push(v)
+                        wN.push(v >= 5000)
+                        wSd.push(0)
+                        wSc.push(50)
+                        wL.push(20)
+                        cur := wK.size() - 1
+                else if v >= 0 and v <= 100 and cur >= 0
+                    wSc.set(cur, int(v))
+            else if cur >= 0
+                if str.startswith(t, "sup")
+                    wSd.set(cur, 1)
+                else if str.startswith(t, "res")
+                    wSd.set(cur, -1)
+                else if str.startswith(t, "mix")
+                    wSd.set(cur, 0)
+                else if layerOf(t) > 0
+                    wL.set(cur, layerOf(t))
+
+styleOf(string s) => s == "Dotted" ? line.style_dotted : s == "Dashed" ? line.style_dashed : line.style_solid
+lStyle = styleOf(lineStyleS)
+isZone = drawStyle == "Zone"
+max_bars_back(high, 2000)
+max_bars_back(low, 2000)
+
+mitStart(float top, float bot) =>
+    int look = math.min(bar_index, mitLook)
+    int x1 = bar_index - look
+    if look > 0
+        for b = 1 to look
+            if high[b] >= bot and low[b] <= top
+                x1 := bar_index - b
+                break
+    x1
+
+fmtK(float k) => str.tostring(k)
+
+var array<line>  drawnLines  = array.new<line>()
+var array<box>   drawnBoxes  = array.new<box>()
+var array<label> drawnLabels = array.new<label>()
+var table info = table.new(position.top_right, 1, 1)
+
+if barstate.islast and not na(ratio)
+    // every level that counts, in NQ points. type: 0 NYL QQQ, 1 NYL NDX, 2 IVW QQQ, 3 IVW NDX
+    array<float> P  = array.new<float>()
+    array<int>   T  = array.new<int>()
+    array<float> K  = array.new<float>()
+    array<int>   Sd = array.new<int>()
+    array<int>   Sc = array.new<int>()
+    for [i, k] in lK
+        bool isN = lN.get(i)
+        if isN or lL.get(i) <= nylLayer
+            P.push(isN ? ndxToFut(k) : toFut(k))
+            T.push(isN ? 1 : 0)
+            K.push(k)
+            Sd.push(0)
+            Sc.push(0)
+    for [i, k] in wK
+        if wL.get(i) <= ivLayer and wSc.get(i) >= ivMin
+            bool isN = wN.get(i)
+            P.push(isN ? ndxToFut(k) : toFut(k))
+            T.push(isN ? 3 : 2)
+            K.push(k)
+            Sd.push(wSd.get(i))
+            Sc.push(wSc.get(i))
+
+    // group levels that sit within stackPts of each other (sorted by price, chained)
+    array<float> sY   = array.new<float>()     // stack price
+    array<int>   sSd  = array.new<int>()       // side of strongest IV wall, 9 = no IV wall
+    array<int>   sCnt = array.new<int>()
+    array<string> sTx = array.new<string>()
+    array<bool>   sNd = array.new<bool>()      // has a NYL NDX strike
+    array<bool>   sIv = array.new<bool>()      // IV walls only
+    // single levels (not part of a stack)
+    array<float>  oY  = array.new<float>()
+    array<int>    oSd = array.new<int>()       // 9 = NYL / NDX strike, else IV wall side
+    array<string> oTx = array.new<string>()
+    array<bool>   oNd = array.new<bool>()
+    array<bool>   oIv = array.new<bool>()
+    array<bool>   oQ5 = array.new<bool>()      // single NYL QQQ strike in layer 5
+    int n = P.size()
+    if n > 0
+        idx = P.sort_indices(order.ascending)
+        int a = 0
+        while a < n
+            int b = a
+            while b + 1 < n and P.get(idx.get(b + 1)) - P.get(idx.get(b)) <= stackPts
+                b += 1
+            // stack = idx[a..b]
+            bool hasQ = false
+            bool hasN = false
+            bool hasIV = false
+            int bestSc = -1
+            int side = 9
+            float yQ = na
+            float yN = na
+            float yI = na
+            string tq = ""
+            string tn = ""
+            string tw = ""
+            for m = a to b
+                int j = idx.get(m)
+                int ty = T.get(j)
+                if ty == 0
+                    hasQ := true
+                    yQ := P.get(j)
+                    tq := tq + (tq != "" ? "/" : "") + fmtK(K.get(j))
+                else if ty == 1
+                    hasN := true
+                    yN := P.get(j)
+                    tn := tn + (tn != "" ? "/" : "") + fmtK(K.get(j))
+                else
+                    hasIV := true
+                    int sd = Sd.get(j)
+                    tw := tw + (tw != "" ? " · " : "") + "IVW " + (ty == 3 ? "NDX " : "") + fmtK(K.get(j)) + " " + (sd == 1 ? "S" : sd == -1 ? "R" : "M") + str.tostring(Sc.get(j))
+                    if Sc.get(j) > bestSc
+                        bestSc := Sc.get(j)
+                        side := sd
+                        yI := P.get(j)
+            bool ok = b - a + 1 >= minStack
+            if ok
+                sY.push(focusNdx and not na(yN) ? yN : not na(yQ) ? yQ : not na(yN) ? yN : yI)
+                sSd.push(hasIV ? side : 9)
+                sCnt.push(b - a + 1)
+                string t = "★" + str.tostring(b - a + 1)
+                string body = tq != "" ? "NYL " + tq : ""
+                if tn != ""
+                    body := body + (body != "" ? " · " : "") + "NDX " + tn
+                if tw != ""
+                    body := body + (body != "" ? " · " : "") + tw
+                t := t + " " + body
+                sTx.push(t)
+                sNd.push(hasN)
+                sIv.push(not hasQ and not hasN)
+            else if showSingle
+                for m = a to b
+                    int j = idx.get(m)
+                    int ty = T.get(j)
+                    int sd = Sd.get(j)
+                    bool keep = singleWhich == "All" or (ty >= 2 and str.startswith(singleWhich, "IV")) or (ty <= 1 and str.startswith(singleWhich, "NYL"))
+                    if not keep
+                        continue
+                    oY.push(P.get(j))
+                    oSd.push(ty <= 1 ? 9 : sd)
+                    oNd.push(ty == 1)
+                    oIv.push(ty >= 2)
+                    int li = ty == 0 ? lK.indexof(K.get(j)) : -1
+                    oQ5.push(li >= 0 and lL.get(li) <= 5)
+                    oTx.push(ty == 0 ? "NYL " + fmtK(K.get(j)) : ty == 1 ? "NDX " + fmtK(K.get(j)) : "IVW " + (ty == 3 ? "NDX " : "") + fmtK(K.get(j)) + " " + (sd == 1 ? "S" : sd == -1 ? "R" : "M") + str.tostring(Sc.get(j)))
+            a := b + 1
+
+    // best-tested filter: keep levels with a NYL NDX strike; drop IV-wall singles / IV-only stacks
+    if focusNdx or hideIv1
+        for i = sY.size() - 1 to 0
+            if sY.size() == 0
+                break
+            if (focusNdx and not sNd.get(i)) or (hideIv1 and sIv.get(i))
+                sY.remove(i)
+                sSd.remove(i)
+                sCnt.remove(i)
+                sTx.remove(i)
+                sNd.remove(i)
+                sIv.remove(i)
+        for i = oY.size() - 1 to 0
+            if oY.size() == 0
+                break
+            if (focusNdx and not oNd.get(i) and not (addQ5 and oQ5.get(i))) or (hideIv1 and oIv.get(i))
+                oY.remove(i)
+                oSd.remove(i)
+                oTx.remove(i)
+                oNd.remove(i)
+                oIv.remove(i)
+                oQ5.remove(i)
+
+    // expected-move filter: drop zones more than 1 EM from the 9:30 open, unless price is near them
+    float emPct = not na(emPctBox) and emPctBox > 0 ? emPctBox : emManual > 0 ? emManual : na
+    bool  emPre = na(emOpen)
+    float emC   = emPre ? close : emOpen
+    float emPts = na(emPct) ? na : emC * emPct / 100
+    if emOn and not na(emPts)
+        for i = sY.size() - 1 to 0
+            if sY.size() == 0
+                break
+            float y = sY.get(i)
+            if math.abs(y - emC) > emPts and math.abs(y - close) > emNear
+                sY.remove(i)
+                sSd.remove(i)
+                sCnt.remove(i)
+                sTx.remove(i)
+                sNd.remove(i)
+                sIv.remove(i)
+        for i = oY.size() - 1 to 0
+            if oY.size() == 0
+                break
+            float y = oY.get(i)
+            if math.abs(y - emC) > emPts and math.abs(y - close) > emNear
+                oY.remove(i)
+                oSd.remove(i)
+                oTx.remove(i)
+                oNd.remove(i)
+                oIv.remove(i)
+                oQ5.remove(i)
+
+    array<bool> sKeep = nearKeep(sY, close, nearStacks)
+    array<bool> oKeep = nearKeep(oY, close, nearSingles)
+
+    // alerts
+    if doAlerts and barstate.isrealtime
+        for [i, y] in sY
+            if not sKeep.get(i)
+                continue
+            top = isZone ? y + zoneHalf : y
+            bot = isZone ? y - zoneHalf : y
+            if high >= bot and low <= top and not (high[1] >= bot and low[1] <= top)
+                alert(syminfo.ticker + " tagged stack " + sTx.get(i) + " @ " + str.tostring(y, format.mintick), alert.freq_once_per_bar)
+
+    for x in drawnLines
+        x.delete()
+    drawnLines.clear()
+    for x in drawnBoxes
+        x.delete()
+    drawnBoxes.clear()
+    for x in drawnLabels
+        x.delete()
+    drawnLabels.clear()
+
+    rightX  = bar_index + endBars
+    ladderX = rightX + 4
+    keyLblX = showLadder ? rightX + 8 : rightX + 1
+    ext0 = extMode == "Whole screen" ? extend.both : extMode == "Mitigated" ? extend.none : extend.left
+
+    if showLadder
+        centre = math.round(close / ratio)
+        for j = -ladderCnt to ladderCnt
+            k = centre + j
+            drawnLabels.push(label.new(ladderX, toFut(k), str.tostring(k), style = label.style_none, textcolor = ladderCol, size = size.small))
+
+    if emLines and not na(emPts)
+        color emCol = color.new(color.purple, 35)
+        for sg in array.from(1.0, -1.0)
+            float v = rnd(emC + sg * emPts)
+            drawnLines.push(line.new(math.max(0, bar_index - 300), v, rightX, v, color = emCol, style = line.style_dashed, width = 1, extend = extend.left))
+            drawnLabels.push(label.new(bar_index, v, (sg > 0 ? "+1 EM " : "-1 EM ") + str.tostring(v, format.mintick), style = sg > 0 ? label.style_label_lower_left : label.style_label_upper_left, color = color.new(color.white, 100), textcolor = emCol, size = size.tiny))
+
+    // single levels first (thin, faded), so the stacks draw on top
+    oStyle = styleOf(singleSty)
+    for [i, y] in oY
+        if not oKeep.get(i)
+            continue
+        int sd = oSd.get(i)
+        base = sd == 9 ? singleNyl : sd == 1 ? supColor : sd == -1 ? resColor : mixColor
+        col = color.new(base, singleFade)
+        bool oZone = singleDraw == "Zone"
+        top = oZone ? y + singleZone : y
+        bot = oZone ? y - singleZone : y
+        int x1 = extMode == "Mitigated" ? mitStart(top, bot) : bar_index
+        if oZone
+            drawnBoxes.push(box.new(x1, top, rightX, bot, border_color = col, border_width = 1, border_style = oStyle, bgcolor = color.new(base, math.min(95, 85 + singleFade / 6)), extend = ext0))
+        else
+            drawnLines.push(line.new(x1, y, rightX, y, color = col, style = oStyle, width = 1, extend = ext0))
+        if singleLbl
+            drawnLabels.push(label.new(keyLblX, y, oTx.get(i), style = label.style_label_left, color = color.new(color.white, 100), textcolor = col, size = size.tiny))
+
+    for [i, y] in sY
+        if not sKeep.get(i)
+            continue
+        int sd = sSd.get(i)
+        col = sd == 9 ? pairColor : sd == 1 ? supColor : sd == -1 ? resColor : mixColor
+        int cnt = sCnt.get(i)
+        wid = lineWidth
+        top = isZone ? y + zoneHalf : y
+        bot = isZone ? y - zoneHalf : y
+        int x1 = extMode == "Mitigated" ? mitStart(top, bot) : bar_index
+        if isZone
+            drawnBoxes.push(box.new(x1, top, rightX, bot, border_color = col, border_width = wid, border_style = lStyle, bgcolor = color.new(col, 85), extend = ext0))
+        else
+            drawnLines.push(line.new(x1, y, rightX, y, color = col, style = lStyle, width = wid, extend = ext0))
+        string t = showWhat ? sTx.get(i) : "★"
+        if showPrice
+            t := t + "  " + str.tostring(y, format.mintick)
+        if stackLbl
+            drawnLabels.push(label.new(keyLblX, y, t, style = label.style_label_left, color = color.new(color.white, 100), textcolor = col, size = size.small))
+
+    if showInfo
+        string nr = na(ndxRatio) ? "NDX basis +" + str.tostring(ndxBasis) : "NQ/NDX " + str.tostring(ndxRatio, "#.####")
+        table.cell(info, 0, 0, "Stacked · NQ/" + etfName + " " + str.tostring(ratio, "#.###") + "  ·  " + (ratioMode == "Locked daily" and lockedToday ? lockHow : ratioMode == "Manual" ? "manual" : na(etfTime) ? "no " + etfName + " data → manual " + str.tostring(manualRatio) + " (use Locked daily)" : str.lower(ratioMode)) + "  ·  " + nr + "  ·  " + str.tostring(sY.size()) + " stacks + " + str.tostring(oY.size()) + " single from " + str.tostring(lK.size()) + " NYL + " + str.tostring(wK.size()) + " IV walls" + (focusNdx ? "  ·  NDX-led only" : "") + (na(emPts) ? (emOn ? "  ·  no EM in Box 1" : "") : "  ·  EM ±" + str.tostring(math.round(emPts)) + (emPre ? " (pre-market)" : "") + (emOn ? "" : " (filter off)")), text_size = size.small, text_color = color.gray, bgcolor = color.new(color.white, 100))
+
+// =====================================================================
+//  Output for the separate "Level Triggers" indicator: the level this bar touched (NQ price),
+//  or nothing. In Level Triggers, set "Level touched from" to "Stacked→NQ: Level touched".
+// =====================================================================
+grpT      = "Level touched (for Level Triggers)"
+trigWhich = input.string("Stacks only", "Which levels count", options = ["Stacks only", "Stacks + strong singles", "Stacks + all singles"], group = grpT, tooltip = "Strong singles = NYL layer 5/8 or IV walls with strength 40+.")
+trigTouch = input.float(3.0, "Touched = bar comes within (NQ pts)", minval = 0, step = 0.25, group = grpT)
+
+// levels in NQ points (same rules as the drawing), rebuilt only when the ratio moves
+trigLevels(float r, float nr) =>
+    array<float> P  = array.new<float>()
+    array<int>   T  = array.new<int>()
+    array<int>   Sc = array.new<int>()
+    array<int>   Ly = array.new<int>()
+    for [i, k] in lK
+        bool isN = lN.get(i)
+        if isN or lL.get(i) <= nylLayer
+            P.push(rnd(isN ? (not na(nr) ? k * nr : k + ndxBasis) : k * r))
+            T.push(isN ? 1 : 0)
+            Sc.push(0)
+            Ly.push(isN ? 5 : lL.get(i))
+    for [i, k] in wK
+        if wL.get(i) <= ivLayer and wSc.get(i) >= ivMin
+            bool isN = wN.get(i)
+            P.push(rnd(isN ? (not na(nr) ? k * nr : k + ndxBasis) : k * r))
+            T.push(isN ? 3 : 2)
+            Sc.push(wSc.get(i))
+            Ly.push(wL.get(i))
+    array<float> out = array.new<float>()
+    int n = P.size()
+    if n > 0
+        idx = P.sort_indices(order.ascending)
+        int a = 0
+        while a < n
+            int b = a
+            while b + 1 < n and P.get(idx.get(b + 1)) - P.get(idx.get(b)) <= stackPts
+                b += 1
+            if b - a + 1 >= minStack
+                float s = 0.0
+                for m = a to b
+                    s += P.get(idx.get(m))
+                out.push(rnd(s / (b - a + 1)))
+            else if trigWhich != "Stacks only"
+                for m = a to b
+                    int j = idx.get(m)
+                    bool strong = (T.get(j) <= 1 and Ly.get(j) <= 8) or (T.get(j) >= 2 and Sc.get(j) >= 40)
+                    if trigWhich == "Stacks + all singles" or strong
+                        out.push(P.get(j))
+            a := b + 1
+    out
+
+var array<float> trigY = array.new<float>()
+var float trR = na
+var float trN = na
+if not na(ratio)
+    bool nChg = not na(ndxRatio) and (na(trN) or math.abs(ndxRatio / trN - 1) > 0.0001)
+    if na(trR) or math.abs(ratio / trR - 1) > 0.0001 or nChg
+        trigY := trigLevels(ratio, ndxRatio)
+        trR := ratio
+        trN := ndxRatio
+
+float touched = na
+for L in trigY
+    if low <= L + trigTouch and high >= L - trigTouch
+        if na(touched) or math.abs(close - L) < math.abs(close - touched)
+            touched := L
+plot(touched, "Level touched", display = display.data_window, editable = false)
