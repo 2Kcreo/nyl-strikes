@@ -1,0 +1,366 @@
+{
+ "ALL": {
+  "per_day": 36.2,
+  "hold": 70.3,
+  "hold_random": 70.2,
+  "diff": 0.1,
+  "ci": [
+   -0.5,
+   0.7
+  ],
+  "halves": [
+   0.7,
+   -0.5
+  ]
+ },
+ "tn = 1": {
+  "per_day": 7.9,
+  "hold": 74.0,
+  "hold_random": 72.9,
+  "diff": 1.1,
+  "ci": [
+   -0.3,
+   2.3
+  ],
+  "halves": [
+   3.3,
+   -1.0
+  ]
+ },
+ "tn = 2": {
+  "per_day": 6.4,
+  "hold": 70.5,
+  "hold_random": 70.5,
+  "diff": 0.0,
+  "ci": [
+   -1.3,
+   1.3
+  ],
+  "halves": [
+   -0.4,
+   0.2
+  ]
+ },
+ "tn = 3rd+": {
+  "per_day": 21.9,
+  "hold": 68.9,
+  "hold_random": 69.2,
+  "diff": -0.3,
+  "ci": [
+   -1.1,
+   0.5
+  ],
+  "halves": [
+   0.0,
+   -0.5
+  ]
+ },
+ "speed = fast": {
+  "per_day": 12.0,
+  "hold": 72.0,
+  "hold_random": 71.2,
+  "diff": 0.8,
+  "ci": [
+   -0.3,
+   1.9
+  ],
+  "halves": [
+   2.8,
+   -0.4
+  ]
+ },
+ "speed = medium": {
+  "per_day": 12.0,
+  "hold": 70.4,
+  "hold_random": 69.7,
+  "diff": 0.7,
+  "ci": [
+   -0.4,
+   1.5
+  ],
+  "halves": [
+   1.3,
+   0.0
+  ]
+ },
+ "speed = slow": {
+  "per_day": 12.1,
+  "hold": 68.5,
+  "hold_random": 69.7,
+  "diff": -1.2,
+  "ci": [
+   -2.4,
+   -0.2
+  ],
+  "halves": [
+   -1.4,
+   -1.2
+  ]
+ },
+ "push = medium push": {
+  "per_day": 12.1,
+  "hold": 69.7,
+  "hold_random": 69.9,
+  "diff": -0.2,
+  "ci": [
+   -1.2,
+   1.0
+  ],
+  "halves": [
+   0.4,
+   -0.6
+  ]
+ },
+ "push = strong push": {
+  "per_day": 12.0,
+  "hold": 72.1,
+  "hold_random": 71.5,
+  "diff": 0.6,
+  "ci": [
+   -0.3,
+   1.7
+  ],
+  "halves": [
+   1.5,
+   -0.2
+  ]
+ },
+ "push = weak push": {
+  "per_day": 12.1,
+  "hold": 69.0,
+  "hold_random": 69.3,
+  "diff": -0.3,
+  "ci": [
+   -1.5,
+   0.7
+  ],
+  "halves": [
+   0.2,
+   -0.6
+  ]
+ },
+ "regime = long": {
+  "per_day": 19.9,
+  "hold": 70.7,
+  "hold_random": 70.6,
+  "diff": 0.1,
+  "ci": [
+   -0.6,
+   0.8
+  ],
+  "halves": [
+   0.2,
+   0.2
+  ]
+ },
+ "regime = na": {
+  "per_day": 3.4,
+  "hold": 70.7,
+  "hold_random": 70.5,
+  "diff": 0.2,
+  "ci": [
+   -2.3,
+   2.8
+  ],
+  "halves": [
+   0.3,
+   0.1
+  ]
+ },
+ "regime = short": {
+  "per_day": 12.8,
+  "hold": 69.5,
+  "hold_random": 69.6,
+  "diff": -0.1,
+  "ci": [
+   -1.1,
+   1.0
+  ],
+  "halves": [
+   1.7,
+   -1.6
+  ]
+ },
+ "tod = 10:30-12:00": {
+  "per_day": 9.9,
+  "hold": 69.9,
+  "hold_random": 69.6,
+  "diff": 0.3,
+  "ci": [
+   -0.8,
+   1.5
+  ],
+  "halves": [
+   0.6,
+   0.0
+  ]
+ },
+ "tod = 12:00-14:00": {
+  "per_day": 8.8,
+  "hold": 69.4,
+  "hold_random": 69.6,
+  "diff": -0.2,
+  "ci": [
+   -1.6,
+   1.0
+  ],
+  "halves": [
+   -0.7,
+   0.1
+  ]
+ },
+ "tod = 14:00-15:45": {
+  "per_day": 7.1,
+  "hold": 69.9,
+  "hold_random": 70.4,
+  "diff": -0.5,
+  "ci": [
+   -1.9,
+   0.9
+  ],
+  "halves": [
+   0.6,
+   -1.5
+  ]
+ },
+ "tod = 9:35-10:30": {
+  "per_day": 10.4,
+  "hold": 71.7,
+  "hold_random": 71.2,
+  "diff": 0.5,
+  "ci": [
+   -0.9,
+   1.5
+  ],
+  "halves": [
+   2.1,
+   -0.9
+  ]
+ },
+ "ext = 0.5-1 EM": {
+  "per_day": 9.0,
+  "hold": 69.7,
+  "hold_random": 70.1,
+  "diff": -0.4,
+  "ci": [
+   -1.6,
+   0.9
+  ],
+  "halves": [
+   0.0,
+   -0.8
+  ]
+ },
+ "ext = <0.5 EM from open": {
+  "per_day": 24.3,
+  "hold": 70.6,
+  "hold_random": 70.5,
+  "diff": 0.1,
+  "ci": [
+   -0.6,
+   0.9
+  ],
+  "halves": [
+   0.9,
+   -0.4
+  ]
+ },
+ "ext = >1 EM": {
+  "per_day": 2.9,
+  "hold": 69.4,
+  "hold_random": 68.8,
+  "diff": 0.6,
+  "ci": [
+   -1.4,
+   2.7
+  ],
+  "halves": [
+   1.3,
+   -0.2
+  ]
+ },
+ "on = near overnight hi/lo": {
+  "per_day": 3.1,
+  "hold": 69.5,
+  "hold_random": 70.3,
+  "diff": -0.8,
+  "ci": [
+   -3.0,
+   1.3
+  ],
+  "halves": [
+   -0.6,
+   -1.1
+  ]
+ },
+ "on = not near": {
+  "per_day": 33.1,
+  "hold": 70.4,
+  "hold_random": 70.2,
+  "diff": 0.2,
+  "ci": [
+   -0.5,
+   0.9
+  ],
+  "halves": [
+   0.9,
+   -0.5
+  ]
+ },
+ "vw = near VWAP": {
+  "per_day": 3.6,
+  "hold": 68.8,
+  "hold_random": 68.7,
+  "diff": 0.1,
+  "ci": [
+   -2.1,
+   2.4
+  ],
+  "halves": [
+   1.0,
+   -0.8
+  ]
+ },
+ "vw = not near VWAP": {
+  "per_day": 32.5,
+  "hold": 70.5,
+  "hold_random": 70.4,
+  "diff": 0.1,
+  "ci": [
+   -0.6,
+   0.7
+  ],
+  "halves": [
+   0.7,
+   -0.5
+  ]
+ },
+ "kind = single": {
+  "per_day": 19.5,
+  "hold": 65.3,
+  "hold_random": 65.3,
+  "diff": 0.0,
+  "ci": [
+   -0.8,
+   0.9
+  ],
+  "halves": [
+   0.4,
+   -0.2
+  ]
+ },
+ "kind = stack": {
+  "per_day": 16.7,
+  "hold": 76.1,
+  "hold_random": 76.1,
+  "diff": 0.0,
+  "ci": [
+   -1.0,
+   1.0
+  ],
+  "halves": [
+   1.1,
+   -0.8
+  ]
+ }
+}
