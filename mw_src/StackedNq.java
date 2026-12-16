@@ -95,7 +95,7 @@ public class StackedNq extends Study
       IV_MIN = "ivMin", STACK_PTS = "stackPts", MIN_STACK = "minStack";
   // look
   static final String DRAW_AS = "drawAs", ZONE = "zone", STACK_LINE = "stackLine", SUP_COLOR = "supColor",
-      RES_COLOR = "resColor", MIX_COLOR = "mixColor", PAIR_COLOR = "pairColor", SHOW_WHAT = "showWhat",
+      RES_COLOR = "resColor", MIX_COLOR = "mixColor", PAIR_COLOR = "pairColor", SHOW_WHAT = "showWhat", STACK_LBL = "stackLbl",
       LENGTH = "length", LOOKBACK = "lookback", SHOW_PRICE = "showPrice";
   static final String SINGLE_ON = "singleOn", SINGLE_DRAW = "singleDraw", SINGLE_ZONE = "singleZone",
       SINGLE_LINE = "singleLine", SINGLE_FADE = "singleFade", SINGLE_LBL = "singleLbl", SINGLE_NYL = "singleNyl";
@@ -275,9 +275,9 @@ public class StackedNq extends Study
 
     tab = sd.addTab("Look");
     g = tab.addGroup("Zones");
-    g.addRow(new DiscreteDescriptor(DRAW_AS, "Stacks", "ZONE", List.of(new NVP("Zone", "ZONE"), new NVP("Line", "LINE"))),
+    g.addRow(new DiscreteDescriptor(DRAW_AS, "Stacks", "ZONE", List.of(new NVP("Zone", "ZONE"), new NVP("Line", "LINE"), new NVP("Hidden", "HIDE"))),
              new DoubleDescriptor(ZONE, "+/- pts", 5.0, 0, 50, 0.25));
-    g.addRow(new DiscreteDescriptor(SINGLE_DRAW, "Singles", "ZONE", List.of(new NVP("Zone", "ZONE"), new NVP("Line", "LINE"))),
+    g.addRow(new DiscreteDescriptor(SINGLE_DRAW, "Singles", "ZONE", List.of(new NVP("Zone", "ZONE"), new NVP("Line", "LINE"), new NVP("Hidden", "HIDE"))),
              new DoubleDescriptor(SINGLE_ZONE, "+/- pts", 2.5, 0, 50, 0.25));
     g.addRow(new DiscreteDescriptor(LENGTH, "Length", LEN_MIT, List.of(
         new NVP("From the last touch", LEN_MIT), new NVP("Full width", LEN_LEFT), new NVP("Edge to edge", LEN_WHOLE))));
@@ -291,7 +291,11 @@ public class StackedNq extends Study
     g.addRow(new PathDescriptor(STACK_LINE, "Stack outline", Color.BLACK, 2.0f, null, true, false, false));
     g.addRow(new PathDescriptor(SINGLE_LINE, "Single outline", Color.GRAY, 1.0f, new float[] {2f, 3f}, true, false, false));
     g = tab.addGroup("Text");
-    g.addRow(new BooleanDescriptor(SHOW_WHAT, "Stack labels (what lines up)", true),
+    g.addRow(new DiscreteDescriptor(STACK_LBL, "Stack labels", "FULL", List.of(
+        new NVP("Star + what lines up (★2 NYL 640 · NDX 26300)", "FULL"),
+        new NVP("No star (NYL 640 · NDX 26300)", "NOSTAR"),
+        new NVP("Star only (★2)", "STAR"),
+        new NVP("None", "NONE"))),
              new BooleanDescriptor(SINGLE_LBL, "Single labels", true));
     g.addRow(new BooleanDescriptor(SHOW_PRICE, "NQ price on labels", false),
              new BooleanDescriptor(EM_LINES, "Expected-move lines", true));
@@ -1640,7 +1644,9 @@ public class StackedNq extends Study
       boolean oZone = "ZONE".equals(s.getString(SINGLE_DRAW, "LINE"));
       double half = zone ? s.getDouble(ZONE, 3.0) : 0, oHalf = oZone ? s.getDouble(SINGLE_ZONE, 2.0) : 0;
       int look = s.getInteger(LOOKBACK, 1000);
-      boolean showPrice = s.getBoolean(SHOW_PRICE, false), showWhat = s.getBoolean(SHOW_WHAT, true), oLbl = s.getBoolean(SINGLE_LBL, true);
+      boolean showPrice = s.getBoolean(SHOW_PRICE, false), oLbl = s.getBoolean(SINGLE_LBL, true);
+      String sLbl = s.getString(STACK_LBL, "FULL");
+      boolean hideStacks = "HIDE".equals(s.getString(DRAW_AS, "ZONE")), hideSingles = "HIDE".equals(s.getString(SINGLE_DRAW, "ZONE"));
 
       // singles first (faded), then stacks on top; labels top to bottom so they don't overlap
       List<Level> order = new ArrayList<>();
@@ -1648,6 +1654,7 @@ public class StackedNq extends Study
       for (Level lv : lvls) if (lv.stack) order.add(lv);
       List<int[]> labelYs = new ArrayList<>();
       for (Level lv : order) {
+        if (lv.stack ? hideStacks : hideSingles) continue;
         boolean isZone = lv.stack ? zone : oZone;
         double h = lv.stack ? half : oHalf;
         double top = lv.price + h, bot = lv.price - h;
@@ -1685,7 +1692,11 @@ public class StackedNq extends Study
         }
 
         if (!lv.stack && !oLbl) continue;
-        String txt = lv.stack ? (showWhat ? lv.text : STAR + lv.count) : lv.text;
+        if (lv.stack && "NONE".equals(sLbl)) continue;
+        String txt = !lv.stack ? lv.text
+            : "STAR".equals(sLbl) ? STAR + lv.count
+            : "NOSTAR".equals(sLbl) ? lv.text.replaceFirst("^" + STAR + "\\d+\\s*", "")
+            : lv.text;
         if (showPrice) txt = txt + "  " + fmtPrice(lv.price, ins);
         int ly = (isZone ? Math.min(yt, yb) : y) - 3;
         int gap = fm.getAscent();

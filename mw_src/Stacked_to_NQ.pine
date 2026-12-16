@@ -42,7 +42,7 @@ roundTick   = input.bool(true, "Round levels to tick size", group = grpC)
 
 // ───────── Look
 grpK       = "Look"
-drawStyle  = input.string("Line", "Draw as", options = ["Line", "Zone"], group = grpK)
+drawStyle  = input.string("Line", "Draw as", options = ["Line", "Zone", "Hidden"], group = grpK)
 zoneHalf   = input.float(3.0, "Zone size (± NQ points)", minval = 0, step = 0.25, group = grpK)
 supColor   = input.color(#22c55e, "Support", inline = "col", group = grpK)
 resColor   = input.color(#ef4444, "Resistance", inline = "col", group = grpK)
@@ -68,10 +68,11 @@ singleSty  = input.string("Dotted", "Single line style", options = ["Dotted", "D
 singleFade = input.int(55, "Fade (0 = full colour, 90 = very faint)", minval = 0, maxval = 90, group = grpO)
 singleLbl  = input.bool(true, "Label single levels", group = grpO)
 singleNyl  = input.color(color.gray, "Single NYL / NDX colour", group = grpO)
-singleDraw = input.string("Line", "Single levels: draw as", options = ["Line", "Zone"], group = grpO)
+singleDraw = input.string("Line", "Single levels: draw as", options = ["Line", "Zone", "Hidden"], group = grpO)
 singleZone = input.float(2.0, "Single zone size (± NQ points)", minval = 0, step = 0.25, group = grpO)
 singleWhich = input.string("All", "Which single levels", options = ["All", "IV walls only (hide single NYL)", "NYL only (hide single IV walls)"], group = grpO)
 stackLbl   = input.bool(true, "Show stack labels (★ text)", group = grpK, tooltip = "Off = stack lines/zones only, no text. Single labels have their own switch under Single levels.")
+starOn     = input.bool(true, "Show the ★ count on stack labels", group = grpK, tooltip = "Off = labels read 'NYL 640 · NDX 26300' with no star.")
 
 // ───────── Less noise (added last so the settings above keep their places)
 grpN        = "Less noise: only the zones nearest to price"
@@ -572,7 +573,7 @@ if barstate.islast and not na(ratio)
     // single levels first (thin, faded), so the stacks draw on top
     oStyle = styleOf(singleSty)
     for [i, y] in oY
-        if not oKeep.get(i)
+        if not oKeep.get(i) or singleDraw == "Hidden"
             continue
         int sd = oSd.get(i)
         base = sd == 9 ? singleNyl : sd == 1 ? supColor : sd == -1 ? resColor : mixColor
@@ -589,7 +590,7 @@ if barstate.islast and not na(ratio)
             drawnLabels.push(label.new(keyLblX, y, oTx.get(i), style = label.style_label_left, color = color.new(color.white, 100), textcolor = col, size = size.tiny))
 
     for [i, y] in sY
-        if not sKeep.get(i)
+        if not sKeep.get(i) or drawStyle == "Hidden"
             continue
         int sd = sSd.get(i)
         col = sd == 9 ? pairColor : sd == 1 ? supColor : sd == -1 ? resColor : mixColor
@@ -602,10 +603,12 @@ if barstate.islast and not na(ratio)
             drawnBoxes.push(box.new(x1, top, rightX, bot, border_color = col, border_width = wid, border_style = lStyle, bgcolor = color.new(col, 85), extend = ext0))
         else
             drawnLines.push(line.new(x1, y, rightX, y, color = col, style = lStyle, width = wid, extend = ext0))
-        string t = showWhat ? sTx.get(i) : "★"
+        string full = sTx.get(i)
+        int sp = str.pos(full, " ")
+        string t = showWhat ? (starOn ? full : (sp >= 0 ? str.substring(full, sp + 1) : full)) : (starOn ? "★" + str.tostring(sCnt.get(i)) : "")
         if showPrice
             t := t + "  " + str.tostring(y, format.mintick)
-        if stackLbl
+        if stackLbl and t != ""
             drawnLabels.push(label.new(keyLblX, y, t, style = label.style_label_left, color = color.new(color.white, 100), textcolor = col, size = size.small))
 
     if showInfo
