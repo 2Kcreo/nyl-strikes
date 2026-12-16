@@ -1,0 +1,110 @@
+{
+ "Line, stop 5|stacks": {
+  "style": "Line, stop 5",
+  "kind": "stacks",
+  "trades_per_day": 29.0,
+  "win": 13.7,
+  "win_shifted": 13.8,
+  "avgR": -0.519,
+  "avgR_shifted": -0.514
+ },
+ "Line, stop 5|singles": {
+  "style": "Line, stop 5",
+  "kind": "singles",
+  "trades_per_day": 49.7,
+  "win": 9.8,
+  "win_shifted": 9.8,
+  "avgR": -0.654,
+  "avgR_shifted": -0.656
+ },
+ "Line, stop 10|stacks": {
+  "style": "Line, stop 10",
+  "kind": "stacks",
+  "trades_per_day": 26.7,
+  "win": 17.8,
+  "win_shifted": 17.8,
+  "avgR": -0.365,
+  "avgR_shifted": -0.366
+ },
+ "Line, stop 10|singles": {
+  "style": "Line, stop 10",
+  "kind": "singles",
+  "trades_per_day": 49.1,
+  "win": 14.2,
+  "win_shifted": 14.2,
+  "avgR": -0.498,
+  "avgR_shifted": -0.501
+ },
+ "Line, stop 15|stacks": {
+  "style": "Line, stop 15",
+  "kind": "stacks",
+  "trades_per_day": 22.1,
+  "win": 19.5,
+  "win_shifted": 19.9,
+  "avgR": -0.295,
+  "avgR_shifted": -0.283
+ },
+ "Line, stop 15|singles": {
+  "style": "Line, stop 15",
+  "kind": "singles",
+  "trades_per_day": 47.2,
+  "win": 16.6,
+  "win_shifted": 16.6,
+  "avgR": -0.413,
+  "avgR_shifted": -0.411
+ },
+ "Zone \u00b15: enter at edge, stop 2.5 past far edge|stacks": {
+  "style": "Zone \u00b15: enter at edge, stop 2.5 past far edge",
+  "kind": "stacks",
+  "trades_per_day": 25.7,
+  "win": 18.7,
+  "win_shifted": 19.0,
+  "avgR": -0.329,
+  "avgR_shifted": -0.319
+ },
+ "Zone \u00b15: enter at edge, stop 2.5 past far edge|singles": {
+  "style": "Zone \u00b15: enter at edge, stop 2.5 past far edge",
+  "kind": "singles",
+  "trades_per_day": 48.1,
+  "win": 15.6,
+  "win_shifted": 15.4,
+  "avgR": -0.451,
+  "avgR_shifted": -0.456
+ },
+ "Zone \u00b15: enter at middle, stop 2.5 past far edge|stacks": {
+  "style": "Zone \u00b15: enter at middle, stop 2.5 past far edge",
+  "kind": "stacks",
+  "trades_per_day": 27.8,
+  "win": 16.0,
+  "win_shifted": 16.4,
+  "avgR": -0.436,
+  "avgR_shifted": -0.42
+ },
+ "Zone \u00b15: enter at middle, stop 2.5 past far edge|singles": {
+  "style": "Zone \u00b15: enter at middle, stop 2.5 past far edge",
+  "kind": "singles",
+  "trades_per_day": 49.7,
+  "win": 12.3,
+  "win_shifted": 12.3,
+  "avgR": -0.567,
+  "avgR_shifted": -0.567
+ },
+ "Zone \u00b15: enter at edge, stop at middle|stacks": {
+  "style": "Zone \u00b15: enter at edge, stop at middle",
+  "kind": "stacks",
+  "trades_per_day": 29.0,
+  "win": 13.7,
+  "win_shifted": 13.8,
+  "avgR": -0.519,
+  "avgR_shifted": -0.514
+ },
+ "Zone \u00b15: enter at edge, stop at middle|singles": {
+  "style": "Zone \u00b15: enter at edge, stop at middle",
+  "kind": "singles",
+  "trades_per_day": 49.7,
+  "win": 9.7,
+  "win_shifted": 9.6,
+  "avgR": -0.66,
+  "avgR_shifted": -0.663
+ }
+}
