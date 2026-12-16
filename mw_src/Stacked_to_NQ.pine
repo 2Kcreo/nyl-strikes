@@ -73,6 +73,8 @@ singleZone = input.float(2.0, "Single zone size (± NQ points)", minval = 0, ste
 singleWhich = input.string("All", "Which single levels", options = ["All", "IV walls only (hide single NYL)", "NYL only (hide single IV walls)"], group = grpO)
 stackLbl   = input.bool(true, "Show stack labels (★ text)", group = grpK, tooltip = "Off = stack lines/zones only, no text. Single labels have their own switch under Single levels.")
 starOn     = input.bool(true, "Show the ★ count on stack labels", group = grpK, tooltip = "Off = labels read 'NYL 640 · NDX 26300' with no star.")
+zoneBorder = input.bool(true, "Zone borders", group = grpK, tooltip = "Off = just the shaded zone, no outline.")
+zoneMid    = input.bool(false, "50% line (middle of each zone)", group = grpK)
 
 // ───────── Less noise (added last so the settings above keep their places)
 grpN        = "Less noise: only the zones nearest to price"
@@ -583,7 +585,9 @@ if barstate.islast and not na(ratio)
         bot = oZone ? y - singleZone : y
         int x1 = extMode == "Mitigated" ? mitStart(top, bot) : bar_index
         if oZone
-            drawnBoxes.push(box.new(x1, top, rightX, bot, border_color = col, border_width = 1, border_style = oStyle, bgcolor = color.new(base, math.min(95, 85 + singleFade / 6)), extend = ext0))
+            drawnBoxes.push(box.new(x1, top, rightX, bot, border_color = zoneBorder ? col : color.new(col, 100), border_width = zoneBorder ? 1 : 0, border_style = oStyle, bgcolor = color.new(base, math.min(95, 85 + singleFade / 6)), extend = ext0))
+            if zoneMid
+                drawnLines.push(line.new(x1, y, rightX, y, color = col, style = line.style_dashed, width = 1, extend = ext0))
         else
             drawnLines.push(line.new(x1, y, rightX, y, color = col, style = oStyle, width = 1, extend = ext0))
         if singleLbl
@@ -600,7 +604,9 @@ if barstate.islast and not na(ratio)
         bot = isZone ? y - zoneHalf : y
         int x1 = extMode == "Mitigated" ? mitStart(top, bot) : bar_index
         if isZone
-            drawnBoxes.push(box.new(x1, top, rightX, bot, border_color = col, border_width = wid, border_style = lStyle, bgcolor = color.new(col, 85), extend = ext0))
+            drawnBoxes.push(box.new(x1, top, rightX, bot, border_color = zoneBorder ? col : color.new(col, 100), border_width = zoneBorder ? wid : 0, border_style = lStyle, bgcolor = color.new(col, 85), extend = ext0))
+            if zoneMid
+                drawnLines.push(line.new(x1, y, rightX, y, color = col, style = line.style_dashed, width = 1, extend = ext0))
         else
             drawnLines.push(line.new(x1, y, rightX, y, color = col, style = lStyle, width = wid, extend = ext0))
         string full = sTx.get(i)
