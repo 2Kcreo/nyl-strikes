@@ -1,0 +1,750 @@
+[
+ {
+  "set": "VP levels (no delta) - your indicator",
+  "turns": "t15",
+  "days": 436,
+  "zones_in_play": 5.6,
+  "capture": 9.7,
+  "capture_shifted": 9.7,
+  "precision": 17.97,
+  "precision_shifted": 18.2,
+  "prec_lift": 0.987,
+  "prec_lift_ci": [
+   0.953,
+   1.02
+  ],
+  "halves": [
+   1.005,
+   0.968
+  ]
+ },
+ {
+  "set": "VP levels (no delta) - your indicator",
+  "turns": "t30",
+  "days": 436,
+  "zones_in_play": 5.6,
+  "capture": 9.7,
+  "capture_shifted": 9.3,
+  "precision": 8.04,
+  "precision_shifted": 7.81,
+  "prec_lift": 1.029,
+  "prec_lift_ci": [
+   0.971,
+   1.093
+  ],
+  "halves": [
+   1.031,
+   1.027
+  ]
+ },
+ {
+  "set": "VP levels + delta areas",
+  "turns": "t15",
+  "days": 436,
+  "zones_in_play": 7.4,
+  "capture": 13.6,
+  "capture_shifted": 13.3,
+  "precision": 18.72,
+  "precision_shifted": 18.68,
+  "prec_lift": 1.002,
+  "prec_lift_ci": [
+   0.977,
+   1.031
+  ],
+  "halves": [
+   1.014,
+   0.992
+  ]
+ },
+ {
+  "set": "VP levels + delta areas",
+  "turns": "t30",
+  "days": 436,
+  "zones_in_play": 7.4,
+  "capture": 13.4,
+  "capture_shifted": 12.9,
+  "precision": 8.27,
+  "precision_shifted": 8.06,
+  "prec_lift": 1.026,
+  "prec_lift_ci": [
+   0.977,
+   1.069
+  ],
+  "halves": [
+   1.029,
+   1.029
+  ]
+ },
+ {
+  "set": "Delta areas only",
+  "turns": "t15",
+  "days": 436,
+  "zones_in_play": 3.0,
+  "capture": 4.9,
+  "capture_shifted": 4.8,
+  "precision": 18.15,
+  "precision_shifted": 17.95,
+  "prec_lift": 1.011,
+  "prec_lift_ci": [
+   0.954,
+   1.061
+  ],
+  "halves": [
+   1.055,
+   0.976
+  ]
+ },
+ {
+  "set": "Delta areas only",
+  "turns": "t30",
+  "days": 436,
+  "zones_in_play": 3.0,
+  "capture": 4.6,
+  "capture_shifted": 4.6,
+  "precision": 7.62,
+  "precision_shifted": 7.75,
+  "prec_lift": 0.983,
+  "prec_lift_ci": [
+   0.902,
+   1.072
+  ],
+  "halves": [
+   1.07,
+   0.926
+  ]
+ },
+ {
+  "set": "Prior day high / low / POC",
+  "turns": "t15",
+  "days": 436,
+  "zones_in_play": 1.4,
+  "capture": 1.8,
+  "capture_shifted": 1.9,
+  "precision": 14.56,
+  "precision_shifted": 15.47,
+  "prec_lift": 0.941,
+  "prec_lift_ci": [
+   0.861,
+   1.034
+  ],
+  "halves": [
+   1.033,
+   0.838
+  ]
+ },
+ {
+  "set": "Prior day high / low / POC",
+  "turns": "t30",
+  "days": 436,
+  "zones_in_play": 1.4,
+  "capture": 1.9,
+  "capture_shifted": 1.7,
+  "precision": 6.63,
+  "precision_shifted": 6.37,
+  "prec_lift": 1.04,
+  "prec_lift_ci": [
+   0.896,
+   1.19
+  ],
+  "halves": [
+   1.22,
+   0.873
+  ]
+ },
+ {
+  "set": "Prior day POC only",
+  "turns": "t15",
+  "days": 436,
+  "zones_in_play": 0.6,
+  "capture": 0.8,
+  "capture_shifted": 0.8,
+  "precision": 16.27,
+  "precision_shifted": 15.95,
+  "prec_lift": 1.02,
+  "prec_lift_ci": [
+   0.889,
+   1.166
+  ],
+  "halves": [
+   1.074,
+   0.955
+  ]
+ },
+ {
+  "set": "Prior day POC only",
+  "turns": "t30",
+  "days": 436,
+  "zones_in_play": 0.6,
+  "capture": 0.9,
+  "capture_shifted": 0.7,
+  "precision": 7.9,
+  "precision_shifted": 6.6,
+  "prec_lift": 1.196,
+  "prec_lift_ci": [
+   0.992,
+   1.466
+  ],
+  "halves": [
+   1.321,
+   1.069
+  ]
+ },
+ {
+  "set": "1-day HVN edges + LVNs",
+  "turns": "t15",
+  "days": 436,
+  "zones_in_play": 2.2,
+  "capture": 3.5,
+  "capture_shifted": 3.6,
+  "precision": 17.07,
+  "precision_shifted": 17.79,
+  "prec_lift": 0.959,
+  "prec_lift_ci": [
+   0.905,
+   1.014
+  ],
+  "halves": [
+   0.973,
+   0.946
+  ]
+ },
+ {
+  "set": "1-day HVN edges + LVNs",
+  "turns": "t30",
+  "days": 436,
+  "zones_in_play": 2.2,
+  "capture": 3.6,
+  "capture_shifted": 3.5,
+  "precision": 7.69,
+  "precision_shifted": 7.86,
+  "prec_lift": 0.978,
+  "prec_lift_ci": [
+   0.888,
+   1.067
+  ],
+  "halves": [
+   0.999,
+   0.963
+  ]
+ },
+ {
+  "set": "3-day HVN edges + LVNs",
+  "turns": "t15",
+  "days": 436,
+  "zones_in_play": 1.8,
+  "capture": 2.8,
+  "capture_shifted": 2.7,
+  "precision": 18.66,
+  "precision_shifted": 17.25,
+  "prec_lift": 1.081,
+  "prec_lift_ci": [
+   1.009,
+   1.16
+  ],
+  "halves": [
+   1.101,
+   1.062
+  ]
+ },
+ {
+  "set": "3-day HVN edges + LVNs",
+  "turns": "t30",
+  "days": 436,
+  "zones_in_play": 1.8,
+  "capture": 2.8,
+  "capture_shifted": 2.5,
+  "precision": 8.19,
+  "precision_shifted": 7.31,
+  "prec_lift": 1.119,
+  "prec_lift_ci": [
+   1.004,
+   1.226
+  ],
+  "halves": [
+   1.123,
+   1.123
+  ]
+ },
+ {
+  "set": "7-day HVN edges + LVNs",
+  "turns": "t15",
+  "days": 436,
+  "zones_in_play": 1.4,
+  "capture": 2.5,
+  "capture_shifted": 2.3,
+  "precision": 18.33,
+  "precision_shifted": 17.11,
+  "prec_lift": 1.071,
+  "prec_lift_ci": [
+   0.997,
+   1.147
+  ],
+  "halves": [
+   1.078,
+   1.063
+  ]
+ },
+ {
+  "set": "7-day HVN edges + LVNs",
+  "turns": "t30",
+  "days": 436,
+  "zones_in_play": 1.4,
+  "capture": 2.6,
+  "capture_shifted": 2.1,
+  "precision": 8.46,
+  "precision_shifted": 7.18,
+  "prec_lift": 1.179,
+  "prec_lift_ci": [
+   1.041,
+   1.319
+  ],
+  "halves": [
+   1.083,
+   1.258
+  ]
+ },
+ {
+  "set": "HVN edges only (1/3/7 day)",
+  "turns": "t15",
+  "days": 436,
+  "zones_in_play": 3.3,
+  "capture": 6.1,
+  "capture_shifted": 6.0,
+  "precision": 18.45,
+  "precision_shifted": 18.64,
+  "prec_lift": 0.99,
+  "prec_lift_ci": [
+   0.942,
+   1.034
+  ],
+  "halves": [
+   1.019,
+   0.959
+  ]
+ },
+ {
+  "set": "HVN edges only (1/3/7 day)",
+  "turns": "t30",
+  "days": 436,
+  "zones_in_play": 3.3,
+  "capture": 5.9,
+  "capture_shifted": 5.7,
+  "precision": 8.04,
+  "precision_shifted": 8.01,
+  "prec_lift": 1.004,
+  "prec_lift_ci": [
+   0.924,
+   1.079
+  ],
+  "halves": [
+   1.022,
+   0.989
+  ]
+ },
+ {
+  "set": "LVNs only (1/3/7 day)",
+  "turns": "t15",
+  "days": 436,
+  "zones_in_play": 1.2,
+  "capture": 2.0,
+  "capture_shifted": 2.0,
+  "precision": 20.07,
+  "precision_shifted": 18.67,
+  "prec_lift": 1.075,
+  "prec_lift_ci": [
+   0.983,
+   1.176
+  ],
+  "halves": [
+   1.003,
+   1.132
+  ]
+ },
+ {
+  "set": "LVNs only (1/3/7 day)",
+  "turns": "t30",
+  "days": 436,
+  "zones_in_play": 1.2,
+  "capture": 2.2,
+  "capture_shifted": 1.9,
+  "precision": 9.8,
+  "precision_shifted": 8.16,
+  "prec_lift": 1.201,
+  "prec_lift_ci": [
+   1.061,
+   1.355
+  ],
+  "halves": [
+   1.012,
+   1.352
+  ]
+ },
+ {
+  "set": "NQ round 100s",
+  "turns": "t15",
+  "days": 436,
+  "zones_in_play": 3.7,
+  "capture": 5.2,
+  "capture_shifted": 5.0,
+  "precision": 17.44,
+  "precision_shifted": 17.5,
+  "prec_lift": 0.996,
+  "prec_lift_ci": [
+   0.947,
+   1.057
+  ],
+  "halves": [
+   1.007,
+   0.984
+  ]
+ },
+ {
+  "set": "NQ round 100s",
+  "turns": "t30",
+  "days": 436,
+  "zones_in_play": 3.7,
+  "capture": 5.5,
+  "capture_shifted": 5.0,
+  "precision": 8.21,
+  "precision_shifted": 7.86,
+  "prec_lift": 1.046,
+  "prec_lift_ci": [
+   0.966,
+   1.14
+  ],
+  "halves": [
+   1.076,
+   1.019
+  ]
+ },
+ {
+  "set": "NQ round 50s",
+  "turns": "t15",
+  "days": 436,
+  "zones_in_play": 7.4,
+  "capture": 10.3,
+  "capture_shifted": 9.9,
+  "precision": 17.55,
+  "precision_shifted": 17.29,
+  "prec_lift": 1.015,
+  "prec_lift_ci": [
+   0.978,
+   1.049
+  ],
+  "halves": [
+   1.03,
+   1.002
+  ]
+ },
+ {
+  "set": "NQ round 50s",
+  "turns": "t30",
+  "days": 436,
+  "zones_in_play": 7.4,
+  "capture": 10.5,
+  "capture_shifted": 9.9,
+  "precision": 8.02,
+  "precision_shifted": 7.7,
+  "prec_lift": 1.041,
+  "prec_lift_ci": [
+   0.991,
+   1.095
+  ],
+  "halves": [
+   1.057,
+   1.028
+  ]
+ },
+ {
+  "set": "Overnight high / low",
+  "turns": "t15",
+  "days": 436,
+  "zones_in_play": 1.2,
+  "capture": 1.9,
+  "capture_shifted": 1.6,
+  "precision": 18.49,
+  "precision_shifted": 15.63,
+  "prec_lift": 1.183,
+  "prec_lift_ci": [
+   1.081,
+   1.28
+  ],
+  "halves": [
+   1.214,
+   1.155
+  ]
+ },
+ {
+  "set": "Overnight high / low",
+  "turns": "t30",
+  "days": 436,
+  "zones_in_play": 1.2,
+  "capture": 1.8,
+  "capture_shifted": 1.5,
+  "precision": 7.52,
+  "precision_shifted": 6.5,
+  "prec_lift": 1.157,
+  "prec_lift_ci": [
+   1.005,
+   1.334
+  ],
+  "halves": [
+   1.225,
+   1.099
+  ]
+ },
+ {
+  "set": "Asia + London highs / lows",
+  "turns": "t15",
+  "days": 435,
+  "zones_in_play": 2.5,
+  "capture": 4.2,
+  "capture_shifted": 3.5,
+  "precision": 17.58,
+  "precision_shifted": 16.48,
+  "prec_lift": 1.067,
+  "prec_lift_ci": [
+   1.003,
+   1.13
+  ],
+  "halves": [
+   1.024,
+   1.117
+  ]
+ },
+ {
+  "set": "Asia + London highs / lows",
+  "turns": "t30",
+  "days": 435,
+  "zones_in_play": 2.5,
+  "capture": 3.7,
+  "capture_shifted": 3.4,
+  "precision": 6.97,
+  "precision_shifted": 7.13,
+  "prec_lift": 0.977,
+  "prec_lift_ci": [
+   0.891,
+   1.089
+  ],
+  "halves": [
+   0.966,
+   0.993
+  ]
+ },
+ {
+  "set": "IB high / low (from 10:30)",
+  "turns": "t15",
+  "days": 436,
+  "zones_in_play": 1.8,
+  "capture": 2.3,
+  "capture_shifted": 2.1,
+  "precision": 13.87,
+  "precision_shifted": 14.28,
+  "prec_lift": 0.972,
+  "prec_lift_ci": [
+   0.885,
+   1.061
+  ],
+  "halves": [
+   0.893,
+   1.077
+  ]
+ },
+ {
+  "set": "IB high / low (from 10:30)",
+  "turns": "t30",
+  "days": 436,
+  "zones_in_play": 1.8,
+  "capture": 2.0,
+  "capture_shifted": 1.9,
+  "precision": 5.2,
+  "precision_shifted": 5.65,
+  "prec_lift": 0.921,
+  "prec_lift_ci": [
+   0.789,
+   1.066
+  ],
+  "halves": [
+   0.835,
+   1.03
+  ]
+ },
+ {
+  "set": "NDX-led (your Stacked setting)",
+  "turns": "t15",
+  "days": 346,
+  "zones_in_play": 8.9,
+  "capture": 17.8,
+  "capture_shifted": 18.0,
+  "precision": 19.16,
+  "precision_shifted": 19.01,
+  "prec_lift": 1.008,
+  "prec_lift_ci": [
+   0.976,
+   1.035
+  ],
+  "halves": [
+   1.024,
+   0.993
+  ]
+ },
+ {
+  "set": "NDX-led (your Stacked setting)",
+  "turns": "t30",
+  "days": 346,
+  "zones_in_play": 8.9,
+  "capture": 16.8,
+  "capture_shifted": 17.0,
+  "precision": 8.04,
+  "precision_shifted": 7.98,
+  "prec_lift": 1.008,
+  "prec_lift_ci": [
+   0.968,
+   1.05
+  ],
+  "halves": [
+   1.01,
+   1.005
+  ]
+ },
+ {
+  "set": "NDX-led + VP levels",
+  "turns": "t15",
+  "days": 346,
+  "zones_in_play": 14.5,
+  "capture": 25.4,
+  "capture_shifted": 25.5,
+  "precision": 17.01,
+  "precision_shifted": 17.04,
+  "prec_lift": 0.999,
+  "prec_lift_ci": [
+   0.974,
+   1.019
+  ],
+  "halves": [
+   1.019,
+   0.98
+  ]
+ },
+ {
+  "set": "NDX-led + VP levels",
+  "turns": "t30",
+  "days": 346,
+  "zones_in_play": 14.5,
+  "capture": 24.5,
+  "capture_shifted": 24.3,
+  "precision": 7.29,
+  "precision_shifted": 7.22,
+  "prec_lift": 1.009,
+  "prec_lift_ci": [
+   0.973,
+   1.043
+  ],
+  "halves": [
+   1.015,
+   1.004
+  ]
+ },
+ {
+  "set": "VP levels that line up with an NDX level",
+  "turns": "t15",
+  "days": 346,
+  "zones_in_play": 2.0,
+  "capture": 3.3,
+  "capture_shifted": 3.4,
+  "precision": 16.51,
+  "precision_shifted": 16.74,
+  "prec_lift": 0.986,
+  "prec_lift_ci": [
+   0.923,
+   1.053
+  ],
+  "halves": [
+   1.032,
+   0.932
+  ]
+ },
+ {
+  "set": "VP levels that line up with an NDX level",
+  "turns": "t30",
+  "days": 346,
+  "zones_in_play": 2.0,
+  "capture": 3.2,
+  "capture_shifted": 3.1,
+  "precision": 7.2,
+  "precision_shifted": 6.77,
+  "prec_lift": 1.064,
+  "prec_lift_ci": [
+   0.93,
+   1.195
+  ],
+  "halves": [
+   1.036,
+   1.091
+  ]
+ },
+ {
+  "set": "Best combo: overnight H/L + 3 & 7-day nodes",
+  "turns": "t15",
+  "zones_in_play": 3.8,
+  "capture": 6.9,
+  "capture_shifted": 6.3,
+  "prec_lift": 1.085,
+  "ci": [
+   1.039,
+   1.13
+  ],
+  "halves": [
+   1.095,
+   1.076
+  ]
+ },
+ {
+  "set": "Best combo: overnight H/L + 3 & 7-day nodes",
+  "turns": "t30",
+  "zones_in_play": 3.8,
+  "capture": 6.6,
+  "capture_shifted": 5.9,
+  "prec_lift": 1.109,
+  "ci": [
+   1.038,
+   1.175
+  ],
+  "halves": [
+   1.088,
+   1.133
+  ]
+ },
+ {
+  "set": "Best combo + NDX-led",
+  "turns": "t15",
+  "zones_in_play": 12.7,
+  "capture": 23.2,
+  "capture_shifted": 22.9,
+  "prec_lift": 1.018,
+  "ci": [
+   0.996,
+   1.039
+  ],
+  "halves": [
+   1.035,
+   1.003
+  ]
+ },
+ {
+  "set": "Best combo + NDX-led",
+  "turns": "t30",
+  "zones_in_play": 12.7,
+  "capture": 22.1,
+  "capture_shifted": 21.6,
+  "prec_lift": 1.027,
+  "ci": [
+   0.99,
+   1.064
+  ],
+  "halves": [
+   1.018,
+   1.036
+  ]
+ }
+]
