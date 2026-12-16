@@ -1,0 +1,254 @@
+[
+ {
+  "set": "Current (all 4)",
+  "turns": "t15",
+  "zones_in_play": 21.7,
+  "capture": 38.0,
+  "capture_shifted": 38.1,
+  "cap_lift": 0.998,
+  "cap_lift_ci": [
+   0.984,
+   1.011
+  ],
+  "precision": 19.81,
+  "precision_shifted": 19.9,
+  "prec_lift": 0.996,
+  "prec_lift_ci": [
+   0.982,
+   1.009
+  ],
+  "prec_lift_y1": 0.988,
+  "prec_lift_y2": 1.002
+ },
+ {
+  "set": "Current (all 4)",
+  "turns": "t30",
+  "zones_in_play": 21.7,
+  "capture": 36.6,
+  "capture_shifted": 37.0,
+  "cap_lift": 0.99,
+  "cap_lift_ci": [
+   0.97,
+   1.011
+  ],
+  "precision": 8.8,
+  "precision_shifted": 8.91,
+  "prec_lift": 0.988,
+  "prec_lift_ci": [
+   0.966,
+   1.011
+  ],
+  "prec_lift_y1": 0.962,
+  "prec_lift_y2": 1.008
+ },
+ {
+  "set": "Current + EM filter",
+  "turns": "t15",
+  "zones_in_play": 20.1,
+  "capture": 36.0,
+  "capture_shifted": 35.8,
+  "cap_lift": 1.007,
+  "cap_lift_ci": [
+   0.993,
+   1.022
+  ],
+  "precision": 19.9,
+  "precision_shifted": 19.95,
+  "prec_lift": 0.997,
+  "prec_lift_ci": [
+   0.984,
+   1.01
+  ],
+  "prec_lift_y1": 0.988,
+  "prec_lift_y2": 1.004
+ },
+ {
+  "set": "Current + EM filter",
+  "turns": "t30",
+  "zones_in_play": 20.1,
+  "capture": 34.6,
+  "capture_shifted": 34.6,
+  "cap_lift": 1.0,
+  "cap_lift_ci": [
+   0.98,
+   1.02
+  ],
+  "precision": 8.83,
+  "precision_shifted": 8.91,
+  "prec_lift": 0.991,
+  "prec_lift_ci": [
+   0.972,
+   1.013
+  ],
+  "prec_lift_y1": 0.967,
+  "prec_lift_y2": 1.009
+ },
+ {
+  "set": "NDX-led only",
+  "turns": "t15",
+  "zones_in_play": 8.7,
+  "capture": 16.4,
+  "capture_shifted": 16.3,
+  "cap_lift": 1.008,
+  "cap_lift_ci": [
+   0.978,
+   1.038
+  ],
+  "precision": 20.3,
+  "precision_shifted": 19.79,
+  "prec_lift": 1.026,
+  "prec_lift_ci": [
+   0.998,
+   1.053
+  ],
+  "prec_lift_y1": 1.03,
+  "prec_lift_y2": 1.023
+ },
+ {
+  "set": "NDX-led only",
+  "turns": "t30",
+  "zones_in_play": 8.7,
+  "capture": 15.9,
+  "capture_shifted": 15.5,
+  "cap_lift": 1.027,
+  "cap_lift_ci": [
+   0.984,
+   1.066
+  ],
+  "precision": 9.09,
+  "precision_shifted": 8.69,
+  "prec_lift": 1.046,
+  "prec_lift_ci": [
+   1.001,
+   1.09
+  ],
+  "prec_lift_y1": 1.029,
+  "prec_lift_y2": 1.061
+ },
+ {
+  "set": "NDX-led only + EM filter",
+  "turns": "t15",
+  "zones_in_play": 8.0,
+  "capture": 15.7,
+  "capture_shifted": 15.3,
+  "cap_lift": 1.022,
+  "cap_lift_ci": [
+   0.994,
+   1.051
+  ],
+  "precision": 20.49,
+  "precision_shifted": 19.9,
+  "prec_lift": 1.03,
+  "prec_lift_ci": [
+   1.002,
+   1.056
+  ],
+  "prec_lift_y1": 1.035,
+  "prec_lift_y2": 1.025
+ },
+ {
+  "set": "NDX-led only + EM filter",
+  "turns": "t30",
+  "zones_in_play": 8.0,
+  "capture": 15.1,
+  "capture_shifted": 14.5,
+  "cap_lift": 1.046,
+  "cap_lift_ci": [
+   1.003,
+   1.094
+  ],
+  "precision": 9.14,
+  "precision_shifted": 8.68,
+  "prec_lift": 1.054,
+  "prec_lift_ci": [
+   1.009,
+   1.104
+  ],
+  "prec_lift_y1": 1.035,
+  "prec_lift_y2": 1.07
+ },
+ {
+  "set": "NDX-led, centred on NDX strike",
+  "turns": "t15",
+  "zones_in_play": 8.7,
+  "capture": 16.5,
+  "capture_shifted": 16.3,
+  "cap_lift": 1.013,
+  "cap_lift_ci": [
+   0.986,
+   1.042
+  ],
+  "precision": 20.47,
+  "precision_shifted": 19.72,
+  "prec_lift": 1.038,
+  "prec_lift_ci": [
+   1.009,
+   1.065
+  ],
+  "prec_lift_y1": 1.045,
+  "prec_lift_y2": 1.031
+ },
+ {
+  "set": "NDX-led, centred on NDX strike",
+  "turns": "t30",
+  "zones_in_play": 8.7,
+  "capture": 16.0,
+  "capture_shifted": 15.5,
+  "cap_lift": 1.03,
+  "cap_lift_ci": [
+   0.992,
+   1.073
+  ],
+  "precision": 9.14,
+  "precision_shifted": 8.66,
+  "prec_lift": 1.055,
+  "prec_lift_ci": [
+   1.011,
+   1.104
+  ],
+  "prec_lift_y1": 1.052,
+  "prec_lift_y2": 1.058
+ },
+ {
+  "set": "NDX-led, centred on NDX + EM",
+  "turns": "t15",
+  "zones_in_play": 8.0,
+  "capture": 15.7,
+  "capture_shifted": 15.3,
+  "cap_lift": 1.026,
+  "cap_lift_ci": [
+   0.999,
+   1.055
+  ],
+  "precision": 20.62,
+  "precision_shifted": 19.83,
+  "prec_lift": 1.04,
+  "prec_lift_ci": [
+   1.012,
+   1.067
+  ],
+  "prec_lift_y1": 1.048,
+  "prec_lift_y2": 1.032
+ },
+ {
+  "set": "NDX-led, centred on NDX + EM",
+  "turns": "t30",
+  "zones_in_play": 8.0,
+  "capture": 15.1,
+  "capture_shifted": 14.4,
+  "cap_lift": 1.046,
+  "cap_lift_ci": [
+   1.006,
+   1.091
+  ],
+  "precision": 9.17,
+  "precision_shifted": 8.64,
+  "prec_lift": 1.061,
+  "prec_lift_ci": [
+   1.012,
+   1.107
+  ],
+  "prec_lift_y1": 1.052,
+  "prec_lift_y2": 1.068
+ }
+]
