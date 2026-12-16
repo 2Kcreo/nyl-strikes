@@ -95,7 +95,7 @@ public class StackedNq extends Study
       IV_MIN = "ivMin", STACK_PTS = "stackPts", MIN_STACK = "minStack";
   // look
   static final String DRAW_AS = "drawAs", ZONE = "zone", STACK_LINE = "stackLine", SUP_COLOR = "supColor",
-      RES_COLOR = "resColor", MIX_COLOR = "mixColor", PAIR_COLOR = "pairColor", SHOW_WHAT = "showWhat", STACK_LBL = "stackLbl", BORDER_ON = "borderOn", MID_ON = "midOn",
+      RES_COLOR = "resColor", MIX_COLOR = "mixColor", PAIR_COLOR = "pairColor", SHOW_WHAT = "showWhat", STACK_LBL = "stackLbl", BORDER_ON = "borderOn", MID_ON = "midOn", MID_LINE = "midLine", MID_ZCOL = "midZoneCol", MID_FADE = "midFade",
       LENGTH = "length", LOOKBACK = "lookback", SHOW_PRICE = "showPrice";
   static final String SINGLE_ON = "singleOn", SINGLE_DRAW = "singleDraw", SINGLE_ZONE = "singleZone",
       SINGLE_LINE = "singleLine", SINGLE_FADE = "singleFade", SINGLE_LBL = "singleLbl", SINGLE_NYL = "singleNyl";
@@ -279,8 +279,13 @@ public class StackedNq extends Study
              new DoubleDescriptor(ZONE, "+/- pts", 5.0, 0, 50, 0.25));
     g.addRow(new DiscreteDescriptor(SINGLE_DRAW, "Singles", "ZONE", List.of(new NVP("Zone", "ZONE"), new NVP("Line", "LINE"), new NVP("Hidden", "HIDE"))),
              new DoubleDescriptor(SINGLE_ZONE, "+/- pts", 2.5, 0, 50, 0.25));
-    g.addRow(new BooleanDescriptor(BORDER_ON, "Zone borders", true),
-             new BooleanDescriptor(MID_ON, "50% line (middle of each zone)", false));
+    g.addRow(new BooleanDescriptor(BORDER_ON, "Zone borders", true));
+    g = tab.addGroup("50% line (middle of each zone)");
+    g.addRow(new BooleanDescriptor(MID_ON, "Show the 50% line", false));
+    g.addRow(new PathDescriptor(MID_LINE, "Line (colour, width, style)", Color.GRAY, 1.0f, new float[] {4f, 4f}, true, false, false));
+    g.addRow(new BooleanDescriptor(MID_ZCOL, "Use each zone's colour instead", true),
+             new IntegerDescriptor(MID_FADE, "Fade", 0, 0, 90, 5));
+    g = tab.addGroup("Length");
     g.addRow(new DiscreteDescriptor(LENGTH, "Length", LEN_MIT, List.of(
         new NVP("From the last touch", LEN_MIT), new NVP("Full width", LEN_LEFT), new NVP("Edge to edge", LEN_WHOLE))));
     g = tab.addGroup("Colours");
@@ -1649,6 +1654,11 @@ public class StackedNq extends Study
       boolean showPrice = s.getBoolean(SHOW_PRICE, false), oLbl = s.getBoolean(SINGLE_LBL, true);
       String sLbl = s.getString(STACK_LBL, "FULL");
       boolean border = s.getBoolean(BORDER_ON, true), mid = s.getBoolean(MID_ON, false);
+      PathInfo mp = s.getPath(MID_LINE);
+      Stroke midStroke = strokeOf(mp, new float[] {4f, 4f});
+      boolean midZoneCol = s.getBoolean(MID_ZCOL, true);
+      Color midCol = mp != null && mp.getColor() != null ? mp.getColor() : Color.GRAY;
+      int midFade = s.getInteger(MID_FADE, 0);
       boolean hideStacks = "HIDE".equals(s.getString(DRAW_AS, "ZONE")), hideSingles = "HIDE".equals(s.getString(SINGLE_DRAW, "ZONE"));
 
       // singles first (faded), then stacks on top; labels top to bottom so they don't overlap
@@ -1690,7 +1700,8 @@ public class StackedNq extends Study
             g.drawLine(x1, yb, lineEnd, yb);
           }
           if (mid) {
-            g.setStroke(new BasicStroke(1f, BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER, 10f, new float[] {4f, 4f}, 0f));
+            g.setColor(withFade(midZoneCol ? col : midCol, midFade));
+            g.setStroke(midStroke);
             g.drawLine(x1, y, lineEnd, y);
           }
         }
