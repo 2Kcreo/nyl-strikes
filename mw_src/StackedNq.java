@@ -460,8 +460,8 @@ public class StackedNq extends Study
       catch (Exception ignore) {}
     }
     Settings s = getSettings();
-    boolean zone = "ZONE".equals(s.getString(DRAW_AS, "LINE"));
-    double half = zone ? s.getDouble(ZONE, 3.0) : 0;
+    boolean zone = "ZONE".equals(s.getString(DRAW_AS, "ZONE"));
+    double half = zone ? s.getDouble(ZONE, 5.0) : 0;
     StringBuilder sb = new StringBuilder("# price,half (NQ) of Stacked -> NQ stacks, for Options Flow (NQ)\n");
     for (Level lv : levels(ctx.getInstrument(), s)) if (lv.stack) sb.append(String.format(java.util.Locale.US, "%.2f,%.2f%n", lv.price, half));
     String z = sb.toString();
@@ -1501,7 +1501,7 @@ public class StackedNq extends Study
   private static List<Level> nearest(List<Level> all, double price, Settings s)
   {
     if (!pB(s, NEAR_ON, true) || Double.isNaN(price)) return all;
-    int ns = pI(s, NEAR_STACKS, 4), ng = pI(s, NEAR_SINGLES, 3);
+    int ns = pI(s, NEAR_STACKS, 3), ng = pI(s, NEAR_SINGLES, 3);
     List<Level> out = new ArrayList<>();
     for (boolean stack : new boolean[] {true, false}) {
       int n = stack ? ns : ng;
@@ -1597,8 +1597,8 @@ public class StackedNq extends Study
     if (i < 1) return;
     Settings s = getSettings();
     Instrument ins = ctx.getInstrument();
-    boolean zone = "ZONE".equals(s.getString(DRAW_AS, "LINE"));
-    double half = zone ? s.getDouble(ZONE, 3.0) : 0;
+    boolean zone = "ZONE".equals(s.getString(DRAW_AS, "ZONE"));
+    double half = zone ? s.getDouble(ZONE, 5.0) : 0;
     updateEm(ctx, ds.getClose(i - 1));
     for (Level lv : nearest(emFilter(levels(ins, s), ds.getClose(i - 1), s), ds.getClose(i - 1), s)) {
       if (!lv.stack) continue;
@@ -1780,9 +1780,9 @@ public class StackedNq extends Study
       Color pair = readable(s.getColor(PAIR_COLOR) != null ? s.getColor(PAIR_COLOR) : Color.BLACK, bg);
       Color singleNyl = s.getColor(SINGLE_NYL) != null ? s.getColor(SINGLE_NYL) : Color.GRAY;
       int fade = s.getInteger(SINGLE_FADE, 55);
-      boolean zone = "ZONE".equals(s.getString(DRAW_AS, "LINE"));
-      boolean oZone = "ZONE".equals(s.getString(SINGLE_DRAW, "LINE"));
-      double half = zone ? s.getDouble(ZONE, 3.0) : 0, oHalf = oZone ? s.getDouble(SINGLE_ZONE, 2.0) : 0;
+      boolean zone = "ZONE".equals(s.getString(DRAW_AS, "ZONE"));
+      boolean oZone = "ZONE".equals(s.getString(SINGLE_DRAW, "ZONE"));
+      double half = zone ? s.getDouble(ZONE, 5.0) : 0, oHalf = oZone ? s.getDouble(SINGLE_ZONE, 2.5) : 0;
       int look = s.getInteger(LOOKBACK, 1000);
       boolean showPrice = s.getBoolean(SHOW_PRICE, false), oLbl = s.getBoolean(SINGLE_LBL, true);
       String sLbl = s.getString(STACK_LBL, "FULL");
