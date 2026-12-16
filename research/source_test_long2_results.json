@@ -1,0 +1,170 @@
+[
+ {
+  "set": "NYL NDX strikes on round 100s",
+  "turns": "t15",
+  "zones_in_play": 3.1,
+  "capture": 4.1,
+  "capture_shifted": 4.0,
+  "cap_lift": 1.021,
+  "cap_lift_ci": [
+   0.966,
+   1.074
+  ],
+  "precision": 18.89,
+  "precision_shifted": 17.49,
+  "prec_lift": 1.08,
+  "prec_lift_ci": [
+   1.016,
+   1.137
+  ],
+  "prec_lift_y1": 1.086,
+  "prec_lift_y2": 1.074
+ },
+ {
+  "set": "NYL NDX strikes on round 100s",
+  "turns": "t30",
+  "zones_in_play": 3.1,
+  "capture": 4.2,
+  "capture_shifted": 3.9,
+  "cap_lift": 1.07,
+  "cap_lift_ci": [
+   0.987,
+   1.167
+  ],
+  "precision": 9.01,
+  "precision_shifted": 7.97,
+  "prec_lift": 1.131,
+  "prec_lift_ci": [
+   1.032,
+   1.249
+  ],
+  "prec_lift_y1": 1.112,
+  "prec_lift_y2": 1.145
+ },
+ {
+  "set": "NYL NDX strikes NOT on round 100s",
+  "turns": "t15",
+  "zones_in_play": 6.0,
+  "capture": 7.7,
+  "capture_shifted": 7.5,
+  "cap_lift": 1.037,
+  "cap_lift_ci": [
+   0.989,
+   1.084
+  ],
+  "precision": 16.56,
+  "precision_shifted": 15.85,
+  "prec_lift": 1.045,
+  "prec_lift_ci": [
+   1.001,
+   1.093
+  ],
+  "prec_lift_y1": 1.052,
+  "prec_lift_y2": 1.038
+ },
+ {
+  "set": "NYL NDX strikes NOT on round 100s",
+  "turns": "t30",
+  "zones_in_play": 6.0,
+  "capture": 7.3,
+  "capture_shifted": 7.0,
+  "cap_lift": 1.039,
+  "cap_lift_ci": [
+   0.985,
+   1.106
+  ],
+  "precision": 7.23,
+  "precision_shifted": 6.91,
+  "prec_lift": 1.047,
+  "prec_lift_ci": [
+   0.989,
+   1.12
+  ],
+  "prec_lift_y1": 0.991,
+  "prec_lift_y2": 1.105
+ },
+ {
+  "set": "NYL NDX strikes NOT on round 50s",
+  "turns": "t15",
+  "zones_in_play": 4.3,
+  "capture": 5.5,
+  "capture_shifted": 5.3,
+  "cap_lift": 1.042,
+  "cap_lift_ci": [
+   0.99,
+   1.093
+  ],
+  "precision": 16.42,
+  "precision_shifted": 15.53,
+  "prec_lift": 1.058,
+  "prec_lift_ci": [
+   1.009,
+   1.11
+  ],
+  "prec_lift_y1": 1.036,
+  "prec_lift_y2": 1.086
+ },
+ {
+  "set": "NYL NDX strikes NOT on round 50s",
+  "turns": "t30",
+  "zones_in_play": 4.3,
+  "capture": 5.1,
+  "capture_shifted": 5.0,
+  "cap_lift": 1.034,
+  "cap_lift_ci": [
+   0.966,
+   1.099
+  ],
+  "precision": 7.06,
+  "precision_shifted": 6.72,
+  "prec_lift": 1.05,
+  "prec_lift_ci": [
+   0.974,
+   1.122
+  ],
+  "prec_lift_y1": 0.964,
+  "prec_lift_y2": 1.153
+ },
+ {
+  "set": "Round 100s that are NOT NYL strikes",
+  "turns": "t15",
+  "zones_in_play": 0.5,
+  "capture": 0.6,
+  "capture_shifted": 0.6,
+  "cap_lift": 0.962,
+  "cap_lift_ci": [
+   0.832,
+   1.087
+  ],
+  "precision": 22.77,
+  "precision_shifted": 21.56,
+  "prec_lift": 1.056,
+  "prec_lift_ci": [
+   0.942,
+   1.195
+  ],
+  "prec_lift_y1": 0.902,
+  "prec_lift_y2": 1.173
+ },
+ {
+  "set": "Round 100s that are NOT NYL strikes",
+  "turns": "t30",
+  "zones_in_play": 0.5,
+  "capture": 0.6,
+  "capture_shifted": 0.7,
+  "cap_lift": 0.87,
+  "cap_lift_ci": [
+   0.696,
+   1.078
+  ],
+  "precision": 10.23,
+  "precision_shifted": 10.71,
+  "prec_lift": 0.955,
+  "prec_lift_ci": [
+   0.768,
+   1.168
+  ],
+  "prec_lift_y1": 0.716,
+  "prec_lift_y2": 1.155
+ }
+]
