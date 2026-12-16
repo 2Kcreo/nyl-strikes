@@ -1,0 +1,968 @@
+[
+ {
+  "set": "NYL QQQ + IV QQQ | all",
+  "turns": "t15",
+  "zones_in_play": 9.1,
+  "capture": 19.5,
+  "capture_shifted": 19.3,
+  "cap_lift": 1.007,
+  "cap_lift_ci": [
+   0.957,
+   1.056
+  ],
+  "precision": 20.03,
+  "precision_shifted": 20.25,
+  "prec_lift": 0.989,
+  "prec_lift_ci": [
+   0.934,
+   1.042
+  ],
+  "prec_lift_y1": 1.011,
+  "prec_lift_y2": 0.975,
+  "src": "NYL QQQ + IV QQQ",
+  "mode": "all"
+ },
+ {
+  "set": "NYL QQQ + IV QQQ | all",
+  "turns": "t30",
+  "zones_in_play": 9.1,
+  "capture": 19.7,
+  "capture_shifted": 19.0,
+  "cap_lift": 1.037,
+  "cap_lift_ci": [
+   0.948,
+   1.126
+  ],
+  "precision": 9.12,
+  "precision_shifted": 8.95,
+  "prec_lift": 1.018,
+  "prec_lift_ci": [
+   0.929,
+   1.112
+  ],
+  "prec_lift_y1": 1.011,
+  "prec_lift_y2": 1.028,
+  "src": "NYL QQQ + IV QQQ",
+  "mode": "all"
+ },
+ {
+  "set": "NYL QQQ + IV NDX | all",
+  "turns": "t15",
+  "zones_in_play": 16.5,
+  "capture": 27.4,
+  "capture_shifted": 27.4,
+  "cap_lift": 1.0,
+  "cap_lift_ci": [
+   0.956,
+   1.042
+  ],
+  "precision": 17.32,
+  "precision_shifted": 17.82,
+  "prec_lift": 0.972,
+  "prec_lift_ci": [
+   0.929,
+   1.011
+  ],
+  "prec_lift_y1": 1.01,
+  "prec_lift_y2": 0.941,
+  "src": "NYL QQQ + IV NDX",
+  "mode": "all"
+ },
+ {
+  "set": "NYL QQQ + IV NDX | all",
+  "turns": "t30",
+  "zones_in_play": 16.5,
+  "capture": 27.0,
+  "capture_shifted": 26.8,
+  "cap_lift": 1.006,
+  "cap_lift_ci": [
+   0.925,
+   1.078
+  ],
+  "precision": 7.68,
+  "precision_shifted": 7.85,
+  "prec_lift": 0.978,
+  "prec_lift_ci": [
+   0.901,
+   1.046
+  ],
+  "prec_lift_y1": 1.056,
+  "prec_lift_y2": 0.917,
+  "src": "NYL QQQ + IV NDX",
+  "mode": "all"
+ },
+ {
+  "set": "NYL NDX + IV QQQ | all",
+  "turns": "t15",
+  "zones_in_play": 13.9,
+  "capture": 21.4,
+  "capture_shifted": 20.4,
+  "cap_lift": 1.048,
+  "cap_lift_ci": [
+   0.991,
+   1.102
+  ],
+  "precision": 17.78,
+  "precision_shifted": 16.93,
+  "prec_lift": 1.05,
+  "prec_lift_ci": [
+   0.993,
+   1.109
+  ],
+  "prec_lift_y1": 1.083,
+  "prec_lift_y2": 1.021,
+  "src": "NYL NDX + IV QQQ",
+  "mode": "all"
+ },
+ {
+  "set": "NYL NDX + IV QQQ | all",
+  "turns": "t30",
+  "zones_in_play": 13.9,
+  "capture": 21.6,
+  "capture_shifted": 19.9,
+  "cap_lift": 1.085,
+  "cap_lift_ci": [
+   0.998,
+   1.166
+  ],
+  "precision": 8.1,
+  "precision_shifted": 7.45,
+  "prec_lift": 1.087,
+  "prec_lift_ci": [
+   0.995,
+   1.168
+  ],
+  "prec_lift_y1": 1.19,
+  "prec_lift_y2": 1.004,
+  "src": "NYL NDX + IV QQQ",
+  "mode": "all"
+ },
+ {
+  "set": "NYL NDX + IV NDX | all",
+  "turns": "t15",
+  "zones_in_play": 15.6,
+  "capture": 28.5,
+  "capture_shifted": 28.1,
+  "cap_lift": 1.015,
+  "cap_lift_ci": [
+   0.971,
+   1.06
+  ],
+  "precision": 18.3,
+  "precision_shifted": 18.25,
+  "prec_lift": 1.003,
+  "prec_lift_ci": [
+   0.957,
+   1.05
+  ],
+  "prec_lift_y1": 1.004,
+  "prec_lift_y2": 1.004,
+  "src": "NYL NDX + IV NDX",
+  "mode": "all"
+ },
+ {
+  "set": "NYL NDX + IV NDX | all",
+  "turns": "t30",
+  "zones_in_play": 15.6,
+  "capture": 27.5,
+  "capture_shifted": 27.3,
+  "cap_lift": 1.007,
+  "cap_lift_ci": [
+   0.946,
+   1.067
+  ],
+  "precision": 7.94,
+  "precision_shifted": 7.98,
+  "prec_lift": 0.995,
+  "prec_lift_ci": [
+   0.934,
+   1.059
+  ],
+  "prec_lift_y1": 1.049,
+  "prec_lift_y2": 0.95,
+  "src": "NYL NDX + IV NDX",
+  "mode": "all"
+ },
+ {
+  "set": "NYL NDX + IV walls | all",
+  "turns": "t15",
+  "zones_in_play": 19.2,
+  "capture": 35.3,
+  "capture_shifted": 34.7,
+  "cap_lift": 1.017,
+  "cap_lift_ci": [
+   0.978,
+   1.049
+  ],
+  "precision": 18.46,
+  "precision_shifted": 18.56,
+  "prec_lift": 0.995,
+  "prec_lift_ci": [
+   0.953,
+   1.029
+  ],
+  "prec_lift_y1": 1.008,
+  "prec_lift_y2": 0.984,
+  "src": "NYL NDX + IV walls",
+  "mode": "all"
+ },
+ {
+  "set": "NYL NDX + IV walls | all",
+  "turns": "t30",
+  "zones_in_play": 19.2,
+  "capture": 34.0,
+  "capture_shifted": 33.9,
+  "cap_lift": 1.001,
+  "cap_lift_ci": [
+   0.955,
+   1.048
+  ],
+  "precision": 7.99,
+  "precision_shifted": 8.15,
+  "prec_lift": 0.98,
+  "prec_lift_ci": [
+   0.932,
+   1.028
+  ],
+  "prec_lift_y1": 1.031,
+  "prec_lift_y2": 0.94,
+  "src": "NYL NDX + IV walls",
+  "mode": "all"
+ },
+ {
+  "set": "NYL QQQ + IV walls | all",
+  "turns": "t15",
+  "zones_in_play": 17.2,
+  "capture": 32.6,
+  "capture_shifted": 32.8,
+  "cap_lift": 0.995,
+  "cap_lift_ci": [
+   0.96,
+   1.029
+  ],
+  "precision": 18.29,
+  "precision_shifted": 18.85,
+  "prec_lift": 0.97,
+  "prec_lift_ci": [
+   0.938,
+   1.002
+  ],
+  "prec_lift_y1": 0.987,
+  "prec_lift_y2": 0.96,
+  "src": "NYL QQQ + IV walls",
+  "mode": "all"
+ },
+ {
+  "set": "NYL QQQ + IV walls | all",
+  "turns": "t30",
+  "zones_in_play": 17.2,
+  "capture": 31.8,
+  "capture_shifted": 32.2,
+  "cap_lift": 0.988,
+  "cap_lift_ci": [
+   0.923,
+   1.046
+  ],
+  "precision": 8.01,
+  "precision_shifted": 8.31,
+  "prec_lift": 0.964,
+  "prec_lift_ci": [
+   0.902,
+   1.022
+  ],
+  "prec_lift_y1": 0.999,
+  "prec_lift_y2": 0.943,
+  "src": "NYL QQQ + IV walls",
+  "mode": "all"
+ },
+ {
+  "set": "NYL QQQ+NDX + IV QQQ | all",
+  "turns": "t15",
+  "zones_in_play": 15.7,
+  "capture": 29.9,
+  "capture_shifted": 29.1,
+  "cap_lift": 1.026,
+  "cap_lift_ci": [
+   0.986,
+   1.068
+  ],
+  "precision": 19.15,
+  "precision_shifted": 18.88,
+  "prec_lift": 1.014,
+  "prec_lift_ci": [
+   0.975,
+   1.061
+  ],
+  "prec_lift_y1": 1.03,
+  "prec_lift_y2": 1.005,
+  "src": "NYL QQQ+NDX + IV QQQ",
+  "mode": "all"
+ },
+ {
+  "set": "NYL QQQ+NDX + IV QQQ | all",
+  "turns": "t30",
+  "zones_in_play": 15.7,
+  "capture": 30.4,
+  "capture_shifted": 28.5,
+  "cap_lift": 1.069,
+  "cap_lift_ci": [
+   1.0,
+   1.132
+  ],
+  "precision": 8.78,
+  "precision_shifted": 8.31,
+  "prec_lift": 1.057,
+  "prec_lift_ci": [
+   0.987,
+   1.128
+  ],
+  "prec_lift_y1": 1.091,
+  "prec_lift_y2": 1.035,
+  "src": "NYL QQQ+NDX + IV QQQ",
+  "mode": "all"
+ },
+ {
+  "set": "NYL QQQ+NDX + IV NDX | all",
+  "turns": "t15",
+  "zones_in_play": 19.9,
+  "capture": 37.6,
+  "capture_shifted": 36.7,
+  "cap_lift": 1.022,
+  "cap_lift_ci": [
+   0.989,
+   1.061
+  ],
+  "precision": 18.74,
+  "precision_shifted": 18.74,
+  "prec_lift": 1.0,
+  "prec_lift_ci": [
+   0.964,
+   1.04
+  ],
+  "prec_lift_y1": 1.03,
+  "prec_lift_y2": 0.975,
+  "src": "NYL QQQ+NDX + IV NDX",
+  "mode": "all"
+ },
+ {
+  "set": "NYL QQQ+NDX + IV NDX | all",
+  "turns": "t30",
+  "zones_in_play": 19.9,
+  "capture": 36.8,
+  "capture_shifted": 35.9,
+  "cap_lift": 1.026,
+  "cap_lift_ci": [
+   0.975,
+   1.082
+  ],
+  "precision": 8.27,
+  "precision_shifted": 8.23,
+  "prec_lift": 1.004,
+  "prec_lift_ci": [
+   0.955,
+   1.063
+  ],
+  "prec_lift_y1": 1.064,
+  "prec_lift_y2": 0.957,
+  "src": "NYL QQQ+NDX + IV NDX",
+  "mode": "all"
+ },
+ {
+  "set": "NYL QQQ + IV QQQ | stacks",
+  "turns": "t15",
+  "zones_in_play": 5.5,
+  "capture": 14.5,
+  "capture_shifted": 14.5,
+  "cap_lift": 1.005,
+  "cap_lift_ci": [
+   0.939,
+   1.063
+  ],
+  "precision": 20.85,
+  "precision_shifted": 21.52,
+  "prec_lift": 0.969,
+  "prec_lift_ci": [
+   0.907,
+   1.033
+  ],
+  "prec_lift_y1": 0.983,
+  "prec_lift_y2": 0.954,
+  "src": "NYL QQQ + IV QQQ",
+  "mode": "stacks"
+ },
+ {
+  "set": "NYL QQQ + IV QQQ | stacks",
+  "turns": "t30",
+  "zones_in_play": 5.5,
+  "capture": 14.0,
+  "capture_shifted": 14.1,
+  "cap_lift": 0.993,
+  "cap_lift_ci": [
+   0.887,
+   1.101
+  ],
+  "precision": 9.05,
+  "precision_shifted": 9.46,
+  "prec_lift": 0.957,
+  "prec_lift_ci": [
+   0.849,
+   1.063
+  ],
+  "prec_lift_y1": 0.913,
+  "prec_lift_y2": 0.984,
+  "src": "NYL QQQ + IV QQQ",
+  "mode": "stacks"
+ },
+ {
+  "set": "NYL QQQ + IV NDX | stacks",
+  "turns": "t15",
+  "zones_in_play": 2.9,
+  "capture": 8.2,
+  "capture_shifted": 8.5,
+  "cap_lift": 0.971,
+  "cap_lift_ci": [
+   0.886,
+   1.068
+  ],
+  "precision": 20.46,
+  "precision_shifted": 22.0,
+  "prec_lift": 0.93,
+  "prec_lift_ci": [
+   0.848,
+   1.031
+  ],
+  "prec_lift_y1": 0.904,
+  "prec_lift_y2": 0.976,
+  "src": "NYL QQQ + IV NDX",
+  "mode": "stacks"
+ },
+ {
+  "set": "NYL QQQ + IV NDX | stacks",
+  "turns": "t30",
+  "zones_in_play": 2.9,
+  "capture": 8.3,
+  "capture_shifted": 8.3,
+  "cap_lift": 0.999,
+  "cap_lift_ci": [
+   0.853,
+   1.146
+  ],
+  "precision": 9.25,
+  "precision_shifted": 9.66,
+  "prec_lift": 0.957,
+  "prec_lift_ci": [
+   0.813,
+   1.118
+  ],
+  "prec_lift_y1": 1.017,
+  "prec_lift_y2": 0.911,
+  "src": "NYL QQQ + IV NDX",
+  "mode": "stacks"
+ },
+ {
+  "set": "NYL NDX + IV QQQ | stacks",
+  "turns": "t15",
+  "zones_in_play": 1.8,
+  "capture": 4.8,
+  "capture_shifted": 4.8,
+  "cap_lift": 0.997,
+  "cap_lift_ci": [
+   0.874,
+   1.121
+  ],
+  "precision": 23.17,
+  "precision_shifted": 20.57,
+  "prec_lift": 1.126,
+  "prec_lift_ci": [
+   1.002,
+   1.276
+  ],
+  "prec_lift_y1": 1.193,
+  "prec_lift_y2": 1.047,
+  "src": "NYL NDX + IV QQQ",
+  "mode": "stacks"
+ },
+ {
+  "set": "NYL NDX + IV QQQ | stacks",
+  "turns": "t30",
+  "zones_in_play": 1.8,
+  "capture": 4.8,
+  "capture_shifted": 4.6,
+  "cap_lift": 1.051,
+  "cap_lift_ci": [
+   0.88,
+   1.22
+  ],
+  "precision": 10.52,
+  "precision_shifted": 8.87,
+  "prec_lift": 1.187,
+  "prec_lift_ci": [
+   0.963,
+   1.411
+  ],
+  "prec_lift_y1": 1.3,
+  "prec_lift_y2": 1.066,
+  "src": "NYL NDX + IV QQQ",
+  "mode": "stacks"
+ },
+ {
+  "set": "NYL NDX + IV NDX | stacks",
+  "turns": "t15",
+  "zones_in_play": 4.8,
+  "capture": 13.8,
+  "capture_shifted": 13.4,
+  "cap_lift": 1.026,
+  "cap_lift_ci": [
+   0.944,
+   1.102
+  ],
+  "precision": 22.82,
+  "precision_shifted": 21.11,
+  "prec_lift": 1.081,
+  "prec_lift_ci": [
+   1.003,
+   1.154
+  ],
+  "prec_lift_y1": 1.091,
+  "prec_lift_y2": 1.077,
+  "src": "NYL NDX + IV NDX",
+  "mode": "stacks"
+ },
+ {
+  "set": "NYL NDX + IV NDX | stacks",
+  "turns": "t30",
+  "zones_in_play": 4.8,
+  "capture": 13.4,
+  "capture_shifted": 13.2,
+  "cap_lift": 1.016,
+  "cap_lift_ci": [
+   0.916,
+   1.137
+  ],
+  "precision": 9.96,
+  "precision_shifted": 9.31,
+  "prec_lift": 1.07,
+  "prec_lift_ci": [
+   0.96,
+   1.203
+  ],
+  "prec_lift_y1": 1.119,
+  "prec_lift_y2": 1.022,
+  "src": "NYL NDX + IV NDX",
+  "mode": "stacks"
+ },
+ {
+  "set": "All 4: stacks WITH a NYL NDX strike | stacks",
+  "turns": "t15",
+  "zones_in_play": 5.4,
+  "capture": 16.1,
+  "capture_shifted": 15.0,
+  "cap_lift": 1.071,
+  "cap_lift_ci": [
+   0.986,
+   1.146
+  ],
+  "precision": 22.95,
+  "precision_shifted": 20.89,
+  "prec_lift": 1.099,
+  "prec_lift_ci": [
+   1.032,
+   1.165
+  ],
+  "prec_lift_y1": 1.121,
+  "prec_lift_y2": 1.075,
+  "src": "All 4: stacks WITH a NYL NDX strike",
+  "mode": "stacks"
+ },
+ {
+  "set": "All 4: stacks WITH a NYL NDX strike | stacks",
+  "turns": "t30",
+  "zones_in_play": 5.4,
+  "capture": 15.7,
+  "capture_shifted": 14.7,
+  "cap_lift": 1.063,
+  "cap_lift_ci": [
+   0.956,
+   1.156
+  ],
+  "precision": 10.05,
+  "precision_shifted": 9.22,
+  "prec_lift": 1.09,
+  "prec_lift_ci": [
+   0.976,
+   1.188
+  ],
+  "prec_lift_y1": 1.181,
+  "prec_lift_y2": 0.989,
+  "src": "All 4: stacks WITH a NYL NDX strike",
+  "mode": "stacks"
+ },
+ {
+  "set": "All 4: stacks WITHOUT a NYL NDX strike | stacks",
+  "turns": "t15",
+  "zones_in_play": 4.8,
+  "capture": 12.7,
+  "capture_shifted": 12.8,
+  "cap_lift": 0.991,
+  "cap_lift_ci": [
+   0.916,
+   1.069
+  ],
+  "precision": 20.12,
+  "precision_shifted": 21.87,
+  "prec_lift": 0.92,
+  "prec_lift_ci": [
+   0.861,
+   0.991
+  ],
+  "prec_lift_y1": 0.947,
+  "prec_lift_y2": 0.905,
+  "src": "All 4: stacks WITHOUT a NYL NDX strike",
+  "mode": "stacks"
+ },
+ {
+  "set": "All 4: stacks WITHOUT a NYL NDX strike | stacks",
+  "turns": "t30",
+  "zones_in_play": 4.8,
+  "capture": 12.2,
+  "capture_shifted": 12.5,
+  "cap_lift": 0.976,
+  "cap_lift_ci": [
+   0.873,
+   1.084
+  ],
+  "precision": 8.74,
+  "precision_shifted": 9.64,
+  "prec_lift": 0.906,
+  "prec_lift_ci": [
+   0.796,
+   1.021
+  ],
+  "prec_lift_y1": 0.831,
+  "prec_lift_y2": 0.976,
+  "src": "All 4: stacks WITHOUT a NYL NDX strike",
+  "mode": "stacks"
+ },
+ {
+  "set": "All 4: stacks with NYL QQQ AND NYL NDX | stacks",
+  "turns": "t15",
+  "zones_in_play": 2.2,
+  "capture": 6.4,
+  "capture_shifted": 6.1,
+  "cap_lift": 1.047,
+  "cap_lift_ci": [
+   0.936,
+   1.151
+  ],
+  "precision": 23.75,
+  "precision_shifted": 21.24,
+  "prec_lift": 1.118,
+  "prec_lift_ci": [
+   1.022,
+   1.231
+  ],
+  "prec_lift_y1": 1.107,
+  "prec_lift_y2": 1.127,
+  "src": "All 4: stacks with NYL QQQ AND NYL NDX",
+  "mode": "stacks"
+ },
+ {
+  "set": "All 4: stacks with NYL QQQ AND NYL NDX | stacks",
+  "turns": "t30",
+  "zones_in_play": 2.2,
+  "capture": 6.3,
+  "capture_shifted": 5.8,
+  "cap_lift": 1.085,
+  "cap_lift_ci": [
+   0.916,
+   1.251
+  ],
+  "precision": 10.5,
+  "precision_shifted": 9.06,
+  "prec_lift": 1.159,
+  "prec_lift_ci": [
+   0.97,
+   1.367
+  ],
+  "prec_lift_y1": 1.244,
+  "prec_lift_y2": 1.05,
+  "src": "All 4: stacks with NYL QQQ AND NYL NDX",
+  "mode": "stacks"
+ },
+ {
+  "set": "All 4: stacks of only IV walls | stacks",
+  "turns": "t15",
+  "zones_in_play": 0.5,
+  "capture": 0.9,
+  "capture_shifted": 1.3,
+  "cap_lift": 0.723,
+  "cap_lift_ci": [
+   0.516,
+   0.925
+  ],
+  "precision": 21.38,
+  "precision_shifted": 24.06,
+  "prec_lift": 0.889,
+  "prec_lift_ci": [
+   0.747,
+   1.012
+  ],
+  "prec_lift_y1": 1.006,
+  "prec_lift_y2": 0.791,
+  "src": "All 4: stacks of only IV walls",
+  "mode": "stacks"
+ },
+ {
+  "set": "All 4: stacks of only IV walls | stacks",
+  "turns": "t30",
+  "zones_in_play": 0.5,
+  "capture": 0.7,
+  "capture_shifted": 1.2,
+  "cap_lift": 0.543,
+  "cap_lift_ci": [
+   0.305,
+   0.727
+  ],
+  "precision": 6.92,
+  "precision_shifted": 10.37,
+  "prec_lift": 0.667,
+  "prec_lift_ci": [
+   0.385,
+   0.927
+  ],
+  "prec_lift_y1": 0.763,
+  "prec_lift_y2": 0.597,
+  "src": "All 4: stacks of only IV walls",
+  "mode": "stacks"
+ },
+ {
+  "set": "All 4: 3+ stacked | stacks",
+  "turns": "t15",
+  "zones_in_play": 3.5,
+  "capture": 9.6,
+  "capture_shifted": 9.4,
+  "cap_lift": 1.016,
+  "cap_lift_ci": [
+   0.938,
+   1.097
+  ],
+  "precision": 20.97,
+  "precision_shifted": 21.26,
+  "prec_lift": 0.986,
+  "prec_lift_ci": [
+   0.914,
+   1.063
+  ],
+  "prec_lift_y1": 1.006,
+  "prec_lift_y2": 0.964,
+  "src": "All 4: 3+ stacked",
+  "mode": "stacks"
+ },
+ {
+  "set": "All 4: 3+ stacked | stacks",
+  "turns": "t30",
+  "zones_in_play": 3.5,
+  "capture": 9.5,
+  "capture_shifted": 9.2,
+  "cap_lift": 1.03,
+  "cap_lift_ci": [
+   0.9,
+   1.167
+  ],
+  "precision": 9.35,
+  "precision_shifted": 9.35,
+  "prec_lift": 1.0,
+  "prec_lift_ci": [
+   0.875,
+   1.136
+  ],
+  "prec_lift_y1": 1.099,
+  "prec_lift_y2": 0.898,
+  "src": "All 4: 3+ stacked",
+  "mode": "stacks"
+ },
+ {
+  "set": "All 4: exactly 2 stacked | stacks",
+  "turns": "t15",
+  "zones_in_play": 6.8,
+  "capture": 19.0,
+  "capture_shifted": 18.2,
+  "cap_lift": 1.044,
+  "cap_lift_ci": [
+   0.984,
+   1.111
+  ],
+  "precision": 21.76,
+  "precision_shifted": 21.17,
+  "prec_lift": 1.028,
+  "prec_lift_ci": [
+   0.973,
+   1.08
+  ],
+  "prec_lift_y1": 1.061,
+  "prec_lift_y2": 1.003,
+  "src": "All 4: exactly 2 stacked",
+  "mode": "stacks"
+ },
+ {
+  "set": "All 4: exactly 2 stacked | stacks",
+  "turns": "t30",
+  "zones_in_play": 6.8,
+  "capture": 18.3,
+  "capture_shifted": 17.9,
+  "cap_lift": 1.023,
+  "cap_lift_ci": [
+   0.936,
+   1.105
+  ],
+  "precision": 9.41,
+  "precision_shifted": 9.34,
+  "prec_lift": 1.007,
+  "prec_lift_ci": [
+   0.918,
+   1.092
+  ],
+  "prec_lift_y1": 0.989,
+  "prec_lift_y2": 1.036,
+  "src": "All 4: exactly 2 stacked",
+  "mode": "stacks"
+ },
+ {
+  "set": "All 4: singles that are NYL NDX | singles",
+  "turns": "t15",
+  "zones_in_play": 3.4,
+  "capture": 4.2,
+  "capture_shifted": 4.0,
+  "cap_lift": 1.04,
+  "cap_lift_ci": [
+   0.883,
+   1.178
+  ],
+  "precision": 17.32,
+  "precision_shifted": 16.08,
+  "prec_lift": 1.077,
+  "prec_lift_ci": [
+   0.906,
+   1.238
+  ],
+  "prec_lift_y1": 1.018,
+  "prec_lift_y2": 1.102,
+  "src": "All 4: singles that are NYL NDX",
+  "mode": "singles"
+ },
+ {
+  "set": "All 4: singles that are NYL NDX | singles",
+  "turns": "t30",
+  "zones_in_play": 3.4,
+  "capture": 4.7,
+  "capture_shifted": 3.8,
+  "cap_lift": 1.224,
+  "cap_lift_ci": [
+   0.985,
+   1.473
+  ],
+  "precision": 8.66,
+  "precision_shifted": 6.83,
+  "prec_lift": 1.268,
+  "prec_lift_ci": [
+   1.025,
+   1.577
+  ],
+  "prec_lift_y1": 1.353,
+  "prec_lift_y2": 1.198,
+  "src": "All 4: singles that are NYL NDX",
+  "mode": "singles"
+ },
+ {
+  "set": "All 4: singles that are NYL QQQ | singles",
+  "turns": "t15",
+  "zones_in_play": 1.5,
+  "capture": 2.2,
+  "capture_shifted": 2.1,
+  "cap_lift": 1.017,
+  "cap_lift_ci": [
+   0.813,
+   1.197
+  ],
+  "precision": 18.59,
+  "precision_shifted": 18.78,
+  "prec_lift": 0.99,
+  "prec_lift_ci": [
+   0.836,
+   1.138
+  ],
+  "prec_lift_y1": 1.097,
+  "prec_lift_y2": 0.929,
+  "src": "All 4: singles that are NYL QQQ",
+  "mode": "singles"
+ },
+ {
+  "set": "All 4: singles that are NYL QQQ | singles",
+  "turns": "t30",
+  "zones_in_play": 1.5,
+  "capture": 2.4,
+  "capture_shifted": 2.2,
+  "cap_lift": 1.105,
+  "cap_lift_ci": [
+   0.785,
+   1.394
+  ],
+  "precision": 9.41,
+  "precision_shifted": 8.76,
+  "prec_lift": 1.075,
+  "prec_lift_ci": [
+   0.772,
+   1.383
+  ],
+  "prec_lift_y1": 0.982,
+  "prec_lift_y2": 1.151,
+  "src": "All 4: singles that are NYL QQQ",
+  "mode": "singles"
+ },
+ {
+  "set": "All 4: singles that are IV walls | singles",
+  "turns": "t15",
+  "zones_in_play": 5.5,
+  "capture": 7.3,
+  "capture_shifted": 7.6,
+  "cap_lift": 0.958,
+  "cap_lift_ci": [
+   0.837,
+   1.065
+  ],
+  "precision": 14.99,
+  "precision_shifted": 16.56,
+  "prec_lift": 0.905,
+  "prec_lift_ci": [
+   0.809,
+   0.999
+  ],
+  "prec_lift_y1": 0.851,
+  "prec_lift_y2": 0.942,
+  "src": "All 4: singles that are IV walls",
+  "mode": "singles"
+ },
+ {
+  "set": "All 4: singles that are IV walls | singles",
+  "turns": "t30",
+  "zones_in_play": 5.5,
+  "capture": 6.4,
+  "capture_shifted": 7.4,
+  "cap_lift": 0.873,
+  "cap_lift_ci": [
+   0.725,
+   1.023
+  ],
+  "precision": 5.95,
+  "precision_shifted": 7.22,
+  "prec_lift": 0.825,
+  "prec_lift_ci": [
+   0.692,
+   0.941
+  ],
+  "prec_lift_y1": 0.872,
+  "prec_lift_y2": 0.794,
+  "src": "All 4: singles that are IV walls",
+  "mode": "singles"
+ }
+]
