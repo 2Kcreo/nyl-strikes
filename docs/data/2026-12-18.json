@@ -1,22 +1,22 @@
 {
  "day": "2026-12-18",
- "built": "2026-12-18 09:26 ET",
+ "built": "2026-12-18 09:32 ET",
  "oi": "2026-12-18",
- "spot": 665.07,
- "spot_src": "pre-market 09:26 (updates at the open)",
+ "spot": 664.88,
+ "spot_src": "9:30 open (locked)",
  "nq": {
-  "price": 27541.75,
-  "ratio": 41.4116,
-  "at": "09:16"
+  "price": 27577.25,
+  "ratio": 41.477,
+  "at": "09:22"
  },
- "em": 14.48,
+ "em": 14.47,
  "flip": [
-  661.2
+  661.5
  ],
  "regime": {
   "state": "long",
-  "net_gex": 1321.9,
-  "flip": 661.2
+  "net_gex": 1169.9,
+  "flip": 661.5
  },
  "strikes": [
   {
@@ -33,15 +33,6 @@
     "NEW",
     "VEX"
    ],
-   "dens": 8,
-   "star": true
-  },
-  {
-   "k": 683.0,
-   "tags": [
-    "NDX",
-    "VEX"
-   ],
    "dens": 20,
    "star": true
   },
@@ -54,16 +45,24 @@
    "star": false
   },
   {
-   "k": 680,
+   "k": 680.0,
    "tags": [
     "CHX",
-    "EM",
     "GEX",
     "OI",
     "VEX"
    ],
-   "dens": 5,
+   "dens": 8,
    "star": true
+  },
+  {
+   "k": 679,
+   "tags": [
+    "EM",
+    "NDX"
+   ],
+   "dens": 5,
+   "star": false
   },
   {
    "k": 678.0,
@@ -90,7 +89,7 @@
     "CHX",
     "VEX"
    ],
-   "dens": 20,
+   "dens": 12,
    "star": true
   },
   {
@@ -102,15 +101,6 @@
     "VEX"
    ],
    "dens": 5,
-   "star": true
-  },
-  {
-   "k": 674.0,
-   "tags": [
-    "CHX",
-    "NDX"
-   ],
-   "dens": 20,
    "star": true
   },
   {
@@ -289,6 +279,7 @@
   {
    "k": 658.0,
    "tags": [
+    "CHX",
     "GEX",
     "NEW",
     "VOL"
@@ -359,21 +350,21 @@
    "star": true
   },
   {
-   "k": 651,
+   "k": 651.0,
    "tags": [
     "CHX",
-    "EM",
     "NEW",
     "VEX",
     "VOL"
    ],
-   "dens": 5,
+   "dens": 8,
    "star": true
   },
   {
-   "k": 650.0,
+   "k": 650,
    "tags": [
     "CHX",
+    "EM",
     "GEX",
     "NDX",
     "NEW",
@@ -381,7 +372,7 @@
     "VEX",
     "VOL"
    ],
-   "dens": 8,
+   "dens": 5,
    "star": true
   },
   {
@@ -409,6 +400,14 @@
    ],
    "dens": 20,
    "star": true
+  },
+  {
+   "k": 635.0,
+   "tags": [
+    "VEX"
+   ],
+   "dens": 20,
+   "star": false
   }
  ],
  "ndx_status": {
