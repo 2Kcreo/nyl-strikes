@@ -1,21 +1,21 @@
 {
  "day": "2026-12-21",
- "built": "2026-12-21 06:40 ET",
+ "built": "2026-12-21 08:00 ET",
  "oi": "2026-12-21",
- "spot": 680.68,
- "spot_src": "pre-market 06:40 (updates at the open)",
+ "spot": 679.46,
+ "spot_src": "pre-market 08:00 (updates at the open)",
  "nq": {
-  "price": 28277.5,
-  "ratio": 41.543,
-  "at": "06:30"
+  "price": 28225.0,
+  "ratio": 41.5406,
+  "at": "07:50"
  },
- "em": 6.58,
+ "em": 6.57,
  "flip": [
   675.7
  ],
  "regime": {
   "state": "long",
-  "net_gex": 3715.7,
+  "net_gex": 3073.4,
   "flip": 675.7
  },
  "strikes": [
@@ -26,7 +26,7 @@
     "NEW",
     "VEX"
    ],
-   "dens": 8,
+   "dens": 20,
    "star": true
   },
   {
@@ -58,23 +58,13 @@
    "star": true
   },
   {
-   "k": 687,
+   "k": 686,
    "tags": [
     "EM",
-    "NDX"
+    "VEX"
    ],
    "dens": 5,
    "star": false
-  },
-  {
-   "k": 686.0,
-   "tags": [
-    "CHX",
-    "GEX",
-    "VEX"
-   ],
-   "dens": 20,
-   "star": true
   },
   {
    "k": 685.0,
@@ -96,7 +86,7 @@
     "NDX",
     "VEX"
    ],
-   "dens": 12,
+   "dens": 20,
    "star": true
   },
   {
@@ -106,7 +96,7 @@
     "GEX",
     "VEX"
    ],
-   "dens": 5,
+   "dens": 12,
    "star": true
   },
   {
@@ -152,7 +142,6 @@
     "CHX",
     "GEX",
     "NDX",
-    "VEX",
     "VOL"
    ],
    "dens": 12,
@@ -205,6 +194,7 @@
     "NDX",
     "NEW",
     "OI",
+    "VEX",
     "VOL",
     "WALL"
    ],
@@ -215,7 +205,6 @@
    "k": 674.0,
    "tags": [
     "CHX",
-    "EM",
     "GEX",
     "NDX",
     "NEW",
@@ -226,19 +215,21 @@
    "star": true
   },
   {
-   "k": 673.0,
+   "k": 673,
    "tags": [
     "CHX",
+    "EM",
     "GEX",
     "NEW",
     "VOL"
    ],
-   "dens": 8,
+   "dens": 5,
    "star": true
   },
   {
    "k": 672.0,
    "tags": [
+    "CHX",
     "GEX",
     "NDX",
     "NEW",
@@ -333,6 +324,7 @@
    "k": 663.0,
    "tags": [
     "CHX",
+    "GEX",
     "NDX",
     "NEW",
     "VEX",
@@ -347,7 +339,7 @@
     "CHX",
     "VEX"
    ],
-   "dens": 12,
+   "dens": 20,
    "star": true
   },
   {
@@ -362,13 +354,12 @@
    "star": true
   },
   {
-   "k": 655.0,
+   "k": 650.0,
    "tags": [
-    "NDX",
     "VOL"
    ],
    "dens": 20,
-   "star": true
+   "star": false
   }
  ],
  "ndx_status": {
