@@ -1,378 +1,367 @@
 {
  "day": "2026-12-21",
- "spot": 679.42,
- "spot_src": "pre-market 09:10 (updates at the open)",
+ "spot": 679.79,
+ "spot_src": "pre-market 09:25 (updates at the open)",
  "atm_iv": 0.1535,
  "iv_from_close_of": "2026-12-18",
- "pc_all": 0.75,
+ "pc_all": 0.72,
  "oi": "2026-12-21",
- "nq_ratio": 41.5599,
+ "nq_ratio": 41.5342,
  "levels": [
   {
+   "k": 710.0,
+   "nq": 29489.25,
+   "score": 0,
+   "layer": 20,
+   "side": "resistance",
+   "pc": 0.02,
+   "iv_pct": 117,
+   "rich_pct": 0.1,
+   "dist": 30.21
+  },
+  {
    "k": 693.0,
-   "nq": 28801.0,
+   "nq": 28783.25,
    "score": 0,
    "layer": 12,
    "side": "resistance",
    "pc": 0.0,
    "iv_pct": 87,
    "rich_pct": 0.8,
-   "dist": 13.58
+   "dist": 13.21
   },
   {
    "k": 692.0,
-   "nq": 28759.5,
+   "nq": 28741.75,
    "score": 0,
    "layer": 20,
    "side": "resistance",
    "pc": 0.01,
    "iv_pct": 86,
    "rich_pct": 0.2,
-   "dist": 12.58
+   "dist": 12.21
   },
   {
    "k": 691.0,
-   "nq": 28718.0,
+   "nq": 28700.25,
    "score": 0,
    "layer": 12,
    "side": "resistance",
    "pc": 0.01,
    "iv_pct": 87,
-   "rich_pct": 0.2,
-   "dist": 11.58
+   "rich_pct": 0.1,
+   "dist": 11.21
   },
   {
    "k": 689.0,
-   "nq": 28634.75,
+   "nq": 28617.0,
    "score": 0,
    "layer": 8,
    "side": "resistance",
    "pc": 0.0,
    "iv_pct": 84,
    "rich_pct": 0.3,
-   "dist": 9.58
+   "dist": 9.21
   },
   {
    "k": 688.0,
-   "nq": 28593.25,
+   "nq": 28575.5,
    "score": 0,
    "layer": 12,
    "side": "resistance",
    "pc": 0.03,
    "iv_pct": 85,
    "rich_pct": 0.5,
-   "dist": 8.58
+   "dist": 8.21
   },
   {
    "k": 687.0,
-   "nq": 28551.75,
+   "nq": 28534.0,
    "score": 0,
    "layer": 12,
    "side": "resistance",
    "pc": 0.01,
    "iv_pct": 83,
    "rich_pct": 0.4,
-   "dist": 7.58
+   "dist": 7.21
   },
   {
    "k": 686.0,
-   "nq": 28510.0,
+   "nq": 28492.5,
    "score": 1,
    "layer": 8,
    "side": "resistance",
    "pc": 0.03,
    "iv_pct": 83,
    "rich_pct": 0.8,
-   "dist": 6.58
+   "dist": 6.21
   },
   {
    "k": 685.0,
-   "nq": 28468.5,
+   "nq": 28451.0,
    "score": 2,
    "layer": 5,
    "side": "resistance",
    "pc": 0.03,
    "iv_pct": 84,
-   "rich_pct": 0.4,
-   "dist": 5.58
+   "rich_pct": 0.3,
+   "dist": 5.21
   },
   {
    "k": 684.0,
-   "nq": 28427.0,
-   "score": 1,
+   "nq": 28409.5,
+   "score": 0,
    "layer": 8,
    "side": "resistance",
    "pc": 0.07,
    "iv_pct": 84,
-   "rich_pct": 0.3,
-   "dist": 4.58
+   "rich_pct": 0.1,
+   "dist": 4.21
   },
   {
    "k": 683.0,
-   "nq": 28385.5,
+   "nq": 28367.75,
    "score": 2,
    "layer": 5,
    "side": "resistance",
    "pc": 0.03,
    "iv_pct": 84,
    "rich_pct": 0.3,
-   "dist": 3.58
+   "dist": 3.21
   },
   {
    "k": 682.0,
-   "nq": 28343.75,
-   "score": 5,
+   "nq": 28326.25,
+   "score": 6,
    "layer": 5,
    "side": "resistance",
    "pc": 0.07,
    "iv_pct": 84,
-   "rich_pct": 0.8,
-   "dist": 2.58
+   "rich_pct": 0.9,
+   "dist": 2.21
   },
   {
    "k": 681.0,
-   "nq": 28302.25,
-   "score": 31,
+   "nq": 28284.75,
+   "score": 35,
    "layer": 5,
    "side": "resistance",
    "pc": 0.04,
    "iv_pct": 84,
    "rich_pct": 1.5,
-   "dist": 1.58
+   "dist": 1.21
   },
   {
    "k": 680.0,
-   "nq": 28260.75,
+   "nq": 28243.25,
    "score": 100,
    "layer": 5,
    "side": "resistance",
    "pc": 0.15,
    "iv_pct": 84,
-   "rich_pct": 2.0,
-   "dist": 0.58
+   "rich_pct": 2.1,
+   "dist": 0.21
   },
   {
    "k": 679.0,
-   "nq": 28219.25,
-   "score": 27,
+   "nq": 28201.75,
+   "score": 24,
    "layer": 5,
    "side": "resistance",
    "pc": 0.27,
    "iv_pct": 85,
    "rich_pct": 2.6,
-   "dist": -0.42
+   "dist": -0.79
   },
   {
    "k": 678.0,
-   "nq": 28177.5,
-   "score": 12,
+   "nq": 28160.25,
+   "score": 11,
    "layer": 5,
    "side": "resistance",
    "pc": 0.31,
    "iv_pct": 115,
    "rich_pct": 0.9,
-   "dist": -1.42
+   "dist": -1.79
   },
   {
    "k": 677.0,
-   "nq": 28136.0,
+   "nq": 28118.75,
    "score": 0,
-   "layer": 8,
+   "layer": 12,
    "side": "resistance",
    "pc": 0.33,
    "iv_pct": 115,
    "rich_pct": 0.0,
-   "dist": -2.42
+   "dist": -2.79
   },
   {
    "k": 676.0,
-   "nq": 28094.5,
-   "score": 5,
+   "nq": 28077.0,
+   "score": 4,
    "layer": 5,
    "side": "resistance",
    "pc": 0.35,
    "iv_pct": 116,
    "rich_pct": 0.1,
-   "dist": -3.42
+   "dist": -3.79
   },
   {
    "k": 674.0,
-   "nq": 28011.25,
+   "nq": 27994.0,
    "score": 0,
-   "layer": 12,
+   "layer": 8,
    "side": "support",
    "pc": 5.98,
    "iv_pct": 117,
    "rich_pct": -0.2,
-   "dist": -5.42
-  },
-  {
-   "k": 673.0,
-   "nq": 27969.75,
-   "score": 0,
-   "layer": 20,
-   "side": "support",
-   "pc": 1.62,
-   "iv_pct": 118,
-   "rich_pct": -0.2,
-   "dist": -6.42
+   "dist": -5.79
   },
   {
    "k": 671.0,
-   "nq": 27886.75,
+   "nq": 27869.5,
    "score": 0,
    "layer": 12,
    "side": "mixed",
    "pc": 0.64,
    "iv_pct": 120,
    "rich_pct": 0.1,
-   "dist": -8.42
+   "dist": -8.79
   },
   {
    "k": 670.0,
-   "nq": 27845.25,
-   "score": 1,
+   "nq": 27828.0,
+   "score": 0,
    "layer": 8,
    "side": "resistance",
    "pc": 0.45,
    "iv_pct": 121,
    "rich_pct": 0.1,
-   "dist": -9.42
+   "dist": -9.79
   },
   {
    "k": 669.0,
-   "nq": 27803.5,
+   "nq": 27786.5,
    "score": 0,
    "layer": 20,
    "side": "mixed",
    "pc": 0.81,
    "iv_pct": 122,
    "rich_pct": 0.1,
-   "dist": -10.42
+   "dist": -10.79
   },
   {
    "k": 668.0,
-   "nq": 27762.0,
+   "nq": 27744.75,
    "score": 0,
    "layer": 12,
    "side": "support",
    "pc": 3.43,
    "iv_pct": 123,
    "rich_pct": 0.3,
-   "dist": -11.42
+   "dist": -11.79
   },
   {
    "k": 666.0,
-   "nq": 27679.0,
+   "nq": 27661.75,
    "score": 0,
    "layer": 12,
    "side": "support",
    "pc": 2.04,
    "iv_pct": 126,
    "rich_pct": 0.3,
-   "dist": -13.42
+   "dist": -13.79
   },
   {
    "k": 665.0,
-   "nq": 27637.25,
+   "nq": 27620.25,
    "score": 1,
    "layer": 5,
    "side": "support",
    "pc": 3.16,
    "iv_pct": 127,
    "rich_pct": 0.8,
-   "dist": -14.42
+   "dist": -14.79
   },
   {
    "k": 664.0,
-   "nq": 27595.75,
+   "nq": 27578.75,
    "score": 0,
    "layer": 8,
    "side": "support",
    "pc": 3.05,
    "iv_pct": 128,
    "rich_pct": 1.0,
-   "dist": -15.42
+   "dist": -15.79
   },
   {
    "k": 663.0,
-   "nq": 27554.25,
+   "nq": 27537.25,
    "score": 2,
    "layer": 5,
    "side": "support",
    "pc": 21.66,
    "iv_pct": 130,
    "rich_pct": 1.0,
-   "dist": -16.42
+   "dist": -16.79
   },
   {
    "k": 661.0,
-   "nq": 27471.0,
+   "nq": 27454.0,
    "score": 0,
    "layer": 20,
    "side": "resistance",
    "pc": 0.35,
    "iv_pct": 132,
    "rich_pct": 0.3,
-   "dist": -18.42
+   "dist": -18.79
   },
   {
    "k": 658.0,
-   "nq": 27346.5,
+   "nq": 27329.5,
    "score": 0,
    "layer": 20,
    "side": "support",
    "pc": 4.03,
    "iv_pct": 137,
    "rich_pct": 0.3,
-   "dist": -21.42
+   "dist": -21.79
   },
   {
    "k": 656.0,
-   "nq": 27263.25,
+   "nq": 27246.5,
    "score": 0,
    "layer": 20,
    "side": "support",
    "pc": 6.45,
    "iv_pct": 140,
    "rich_pct": -0.3,
-   "dist": -23.42
+   "dist": -23.79
   },
   {
    "k": 654.0,
-   "nq": 27180.25,
+   "nq": 27163.25,
    "score": 0,
    "layer": 20,
    "side": "support",
    "pc": 6.47,
    "iv_pct": 144,
    "rich_pct": -0.3,
-   "dist": -25.42
+   "dist": -25.79
   },
   {
    "k": 652.0,
-   "nq": 27097.0,
+   "nq": 27080.25,
    "score": 0,
    "layer": 20,
    "side": "support",
    "pc": 3.96,
    "iv_pct": 149,
    "rich_pct": -0.1,
-   "dist": -27.42
-  },
-  {
-   "k": 649.0,
-   "nq": 26972.5,
-   "score": 0,
-   "layer": 20,
-   "side": "support",
-   "pc": 10.86,
-   "iv_pct": 154,
-   "rich_pct": -0.1,
-   "dist": -30.42
+   "dist": -27.79
   }
  ],
- "ndx_spot": 27991.56,
+ "ndx_spot": 28006.8,
  "ndx_levels": [
   {
    "k": 28275.0,
@@ -383,7 +372,7 @@
    "pc": 0.25,
    "iv_pct": 124,
    "rich_pct": 0.2,
-   "dist": 283.44,
+   "dist": 268.2,
    "qqq": 686.3
   },
   {
@@ -395,43 +384,43 @@
    "pc": 0.15,
    "iv_pct": 125,
    "rich_pct": 0.1,
-   "dist": 258.44,
+   "dist": 243.2,
    "qqq": 685.69
   },
   {
    "k": 28200.0,
    "nq": null,
-   "score": 49,
+   "score": 61,
    "layer": 5,
    "side": "resistance",
    "pc": 0.04,
    "iv_pct": 125,
    "rich_pct": 0.2,
-   "dist": 208.44,
+   "dist": 193.2,
    "qqq": 684.48
   },
   {
    "k": 28175.0,
    "nq": null,
-   "score": 3,
+   "score": 4,
    "layer": 5,
    "side": "resistance",
    "pc": 0.14,
    "iv_pct": 125,
    "rich_pct": 0.2,
-   "dist": 183.44,
+   "dist": 168.2,
    "qqq": 683.87
   },
   {
    "k": 28150.0,
    "nq": null,
    "score": 1,
-   "layer": 12,
+   "layer": 8,
    "side": "resistance",
    "pc": 0.0,
    "iv_pct": 122,
    "rich_pct": 0.1,
-   "dist": 158.44,
+   "dist": 143.2,
    "qqq": 683.27
   },
   {
@@ -443,31 +432,31 @@
    "pc": 0.07,
    "iv_pct": 125,
    "rich_pct": 0.0,
-   "dist": 108.44,
+   "dist": 93.2,
    "qqq": 682.05
   },
   {
    "k": 28075.0,
    "nq": null,
    "score": 1,
-   "layer": 8,
+   "layer": 5,
    "side": "resistance",
    "pc": 0.0,
    "iv_pct": 123,
    "rich_pct": 0.0,
-   "dist": 83.44,
+   "dist": 68.2,
    "qqq": 681.45
   },
   {
    "k": 28050.0,
    "nq": null,
-   "score": 8,
+   "score": 10,
    "layer": 5,
    "side": "resistance",
    "pc": 0.0,
    "iv_pct": 125,
    "rich_pct": -0.0,
-   "dist": 58.44,
+   "dist": 43.2,
    "qqq": 680.84
   },
   {
@@ -479,19 +468,19 @@
    "pc": 0.0,
    "iv_pct": 114,
    "rich_pct": -0.1,
-   "dist": 38.44,
+   "dist": 23.2,
    "qqq": 680.35
   },
   {
    "k": 28020.0,
    "nq": null,
-   "score": 1,
+   "score": 2,
    "layer": 5,
    "side": "resistance",
    "pc": 0.0,
    "iv_pct": 115,
    "rich_pct": -0.0,
-   "dist": 28.44,
+   "dist": 13.2,
    "qqq": 680.11
   },
   {
@@ -503,91 +492,91 @@
    "pc": 0.0,
    "iv_pct": 115,
    "rich_pct": 0.0,
-   "dist": 18.44,
+   "dist": 3.2,
    "qqq": 679.87
   },
   {
    "k": 28000.0,
    "nq": null,
-   "score": 38,
+   "score": 46,
    "layer": 5,
    "side": "mixed",
    "pc": 0.36,
    "iv_pct": 119,
    "rich_pct": 0.1,
-   "dist": 8.44,
+   "dist": -6.8,
    "qqq": 679.62
   },
   {
    "k": 27990.0,
    "nq": null,
-   "score": 9,
-   "layer": 12,
+   "score": 11,
+   "layer": 8,
    "side": "support",
    "pc": 0.57,
    "iv_pct": 114,
    "rich_pct": 0.3,
-   "dist": -1.56,
+   "dist": -16.8,
    "qqq": 679.38
   },
   {
    "k": 27980.0,
    "nq": null,
-   "score": 16,
+   "score": 19,
    "layer": 5,
    "side": "resistance",
    "pc": 0.12,
    "iv_pct": 111,
    "rich_pct": 0.6,
-   "dist": -11.56,
+   "dist": -26.8,
    "qqq": 679.14
   },
   {
    "k": 27975.0,
    "nq": null,
-   "score": 86,
+   "score": 100,
    "layer": 5,
    "side": "resistance",
    "pc": 0.04,
    "iv_pct": 123,
    "rich_pct": 0.5,
-   "dist": -16.56,
+   "dist": -31.8,
    "qqq": 679.02
   },
   {
    "k": 27970.0,
    "nq": null,
-   "score": 1,
+   "score": 2,
    "layer": 20,
    "side": "resistance",
    "pc": 0.0,
    "iv_pct": 116,
    "rich_pct": 0.3,
-   "dist": -21.56,
+   "dist": -36.8,
    "qqq": 678.9
   },
   {
    "k": 27960.0,
    "nq": null,
-   "score": 15,
-   "layer": 5,
+   "score": 17,
+   "layer": 8,
    "side": "support",
    "pc": 0.71,
    "iv_pct": 113,
    "rich_pct": 0.1,
-   "dist": -31.56,
+   "dist": -46.8,
    "qqq": 678.65
   },
   {
    "k": 27940.0,
    "nq": null,
-   "score": 6,
+   "score": 7,
    "layer": 12,
    "side": "resistance",
    "pc": 0.0,
    "iv_pct": 117,
    "rich_pct": -0.3,
-   "dist": -51.56,
+   "dist": -66.8,
    "qqq": 678.17
   },
   {
@@ -599,7 +588,7 @@
    "pc": 0.33,
    "iv_pct": 117,
    "rich_pct": 0.3,
-   "dist": -61.56,
+   "dist": -76.8,
    "qqq": 677.93
   },
   {
@@ -611,31 +600,31 @@
    "pc": 0.12,
    "iv_pct": 117,
    "rich_pct": 0.2,
-   "dist": -66.56,
+   "dist": -81.8,
    "qqq": 677.8
   },
   {
    "k": 27920.0,
    "nq": null,
-   "score": 9,
-   "layer": 8,
+   "score": 10,
+   "layer": 12,
    "side": "resistance",
    "pc": 0.0,
    "iv_pct": 118,
    "rich_pct": 0.3,
-   "dist": -71.56,
+   "dist": -86.8,
    "qqq": 677.68
   },
   {
    "k": 27900.0,
    "nq": null,
-   "score": 100,
+   "score": 96,
    "layer": 5,
    "side": "resistance",
    "pc": 0.11,
    "iv_pct": 118,
    "rich_pct": 0.5,
-   "dist": -91.56,
+   "dist": -106.8,
    "qqq": 677.2
   },
   {
@@ -647,31 +636,31 @@
    "pc": 0.25,
    "iv_pct": 121,
    "rich_pct": 0.2,
-   "dist": -121.56,
+   "dist": -136.8,
    "qqq": 676.47
   },
   {
    "k": 27850.0,
    "nq": null,
-   "score": 41,
+   "score": 37,
    "layer": 5,
    "side": "support",
    "pc": 0.72,
    "iv_pct": 120,
    "rich_pct": 0.2,
-   "dist": -141.56,
+   "dist": -156.8,
    "qqq": 675.98
   },
   {
    "k": 27825.0,
    "nq": null,
    "score": 5,
-   "layer": 12,
+   "layer": 20,
    "side": "resistance",
    "pc": 0.15,
    "iv_pct": 120,
    "rich_pct": 0.2,
-   "dist": -166.56,
+   "dist": -181.8,
    "qqq": 675.38
   },
   {
@@ -683,55 +672,43 @@
    "pc": 0.31,
    "iv_pct": 114,
    "rich_pct": 0.2,
-   "dist": -171.56,
+   "dist": -186.8,
    "qqq": 675.26
   },
   {
    "k": 27800.0,
    "nq": null,
-   "score": 7,
+   "score": 6,
    "layer": 12,
    "side": "support",
    "pc": 0.64,
    "iv_pct": 123,
    "rich_pct": 0.0,
-   "dist": -191.56,
+   "dist": -206.8,
    "qqq": 674.77
-  },
-  {
-   "k": 27780.0,
-   "nq": null,
-   "score": 1,
-   "layer": 20,
-   "side": "support",
-   "pc": 0.71,
-   "iv_pct": 116,
-   "rich_pct": 0.0,
-   "dist": -211.56,
-   "qqq": 674.28
   },
   {
    "k": 27750.0,
    "nq": null,
-   "score": 10,
-   "layer": 8,
+   "score": 9,
+   "layer": 12,
    "side": "support",
    "pc": 0.93,
    "iv_pct": 125,
-   "rich_pct": 0.3,
-   "dist": -241.56,
+   "rich_pct": 0.2,
+   "dist": -256.8,
    "qqq": 673.56
   },
   {
    "k": 27720.0,
    "nq": null,
-   "score": 4,
+   "score": 3,
    "layer": 20,
    "side": "support",
    "pc": 9.5,
    "iv_pct": 120,
-   "rich_pct": 0.9,
-   "dist": -271.56,
+   "rich_pct": 0.7,
+   "dist": -286.8,
    "qqq": 672.83
   },
   {
@@ -743,7 +720,7 @@
    "pc": 1.0,
    "iv_pct": 134,
    "rich_pct": 0.1,
-   "dist": -416.56,
+   "dist": -431.8,
    "qqq": 669.31
   },
   {
@@ -755,7 +732,7 @@
    "pc": 0.47,
    "iv_pct": 144,
    "rich_pct": 0.2,
-   "dist": -491.56,
+   "dist": -506.8,
    "qqq": 667.49
   }
  ]
