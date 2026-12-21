@@ -2,109 +2,144 @@
 indicator("Stacked → NQ (NYL + IVW)", "Stacked→NQ", overlay = true, max_lines_count = 500, max_labels_count = 500, max_boxes_count = 500)
 
 // =====================================================================
-//  Stacked → NQ: only the levels where things line up.
-//  Inputs (filled automatically by NYL Sync):
-//    NYL box: QQQ strikes ("706 L8") and NDX strikes ("26300")   -> from "QQQ + NDX → NQ"
-//    IV box : IV walls ("706 IVW support 82 L12", NDX walls 5000+) -> from "IV → NQ"
-//  Every level is put in NQ points (QQQ with NQ ÷ QQQ, NDX with NQ ÷ NDX, same ratio math as v6),
-//  then levels within a few NQ points of each other are one stack.
-//  Single levels are hidden. A level shows only when at least 2 line up: any mix of
-//  NYL QQQ, NYL NDX, QQQ IV wall, NDX IV wall (e.g. QQQ + NDX, QQQ + IV wall, NDX + NDX IV wall).
-//  Colour = side of the strongest IV wall in the stack (black if there is no IV wall in it).
-//  "Level touched" output (bottom of the settings) feeds the separate "Level Triggers" indicator.
+//  Stacked → NQ: NYL strikes + IV walls (QQQ + NDX) on NQ, plus the Overnight + VP levels.
+//  NYL Sync fills the two boxes every morning (Box 1 also carries the day's expected move, "EM 1.23%").
+//  Pick a preset; the Custom settings are only used when the preset is Custom.
+//    Best (tested)   NDX-led levels + QQQ layer-5 strikes, nearest 3 above/below, expected-move filter
+//    Fewest          NDX-led levels only, nearest 2
+//    Everything      every NYL strike and IV wall, no filters
+//    Overnight + VP  overnight high/low + 3- and 7-day HVN edges / LVNs (the best result on real NQ trades)
+//  Ratio: locked at 9:30 on the 9:00-9:29 pre-market median NQ ÷ QQQ (NDX through QQQ), same as MotiveWave.
 // =====================================================================
 
-// ───────── Levels (filled by NYL Sync)
-grpI    = "Levels (filled by NYL Sync)"
-nylText = input.text_area("706 L8\n26300", "NYL strikes (QQQ + NDX)", group = grpI)
-ivText  = input.text_area("706 IVW support 82 L12\n26300 IVW resistance 60 L8", "IV walls (QQQ + NDX)", group = grpI)
+// ───────── Today's levels (NYL Sync fills these two boxes every morning)
+grpI    = "Today's levels (filled by NYL Sync)"
+nylText = input.text_area("706 L8\n26300", "Box 1: NYL strikes (QQQ + NDX)", group = grpI)
+ivText  = input.text_area("706 IVW support 82 L12\n26300 IVW resistance 60 L8", "Box 2: IV walls (QQQ + NDX)", group = grpI)
 
-// ───────── What counts
-grpS      = "Stacks"
-nylLayer  = input.int(12, "NYL strikes per layer", options = [5, 8, 12, 20], group = grpS, tooltip = "Same as NYL Strikes per layer. NDX strikes always count.")
-ivLayer   = input.int(12, "IV walls per side", options = [5, 8, 12, 20], group = grpS)
-ivMin     = input.int(0, "IV walls: only strength ≥", minval = 0, maxval = 100, group = grpS)
-stackPts  = input.float(5.0, "Stacked if within (NQ points)", minval = 0, step = 0.5, group = grpS)
-minStack  = input.int(2, "Show only levels with at least this many stacked", minval = 2, maxval = 6, group = grpS, tooltip = "Counts NYL QQQ, NYL NDX, QQQ IV walls and NDX IV walls. 2 = any two that line up.")
+// ───────── Preset
+grpP    = "Preset"
+P_BEST  = "Best (tested): NDX strikes + QQQ layer 5, nearest 3, expected-move filter"
+P_FEW   = "Fewest: NDX strikes only, nearest 2"
+P_ALL   = "Everything: every NYL strike and IV wall, no filters"
+P_ONVP  = "Overnight + VP (tested best on NQ): overnight high/low + 3 & 7-day nodes"
+P_CUST  = "Custom: use the settings below"
+preset  = input.string(P_BEST, "Levels to show", options = [P_BEST, P_FEW, P_ALL, P_ONVP, P_CUST], group = grpP)
+onvpAdd = input.bool(false, "Also draw the Overnight + VP levels with the other presets", group = grpP)
+vpOnHL  = input.bool(true, "Overnight high / low", inline = "vp", group = grpP)
+vp3D    = input.bool(true, "3-day nodes", inline = "vp", group = grpP)
+vp7D    = input.bool(true, "7-day nodes", inline = "vp", group = grpP, tooltip = "Overnight = 18:00-9:30 NY. Nodes = HVN edges + LVNs of the 3- and 7-day volume profiles (full Globex days), same rules as the VP Levels script. Tested on 436 days of NQ trades: +8 to +11% vs random levels.")
 
-// ───────── Conversion (same as v6)
-grpC        = "Conversion"
-etfPick     = input.string("Auto (from chart)", "ETF", options = ["Auto (from chart)", "QQQ", "SPY", "Manual"], group = grpC, tooltip = "Auto = QQQ on NQ/MNQ, SPY on ES/MES.")
-etfManual   = input.symbol("NASDAQ:QQQ", "Manual ETF symbol", group = grpC)
-ratioMode   = input.string("Smoothed", "Ratio mode", options = ["Smoothed", "Locked daily", "Live", "Manual"], group = grpC, tooltip = "Applies to QQQ and NDX.\nLocked daily (9:30) = median NQ ÷ QQQ over 9:00-9:29 pre-market (falls back to the 9:30 open on old replay days). Best for backtests.\nManual = QQQ uses the manual ratio, NDX uses the manual basis.")
-smoothMin   = input.int(60, "Smoothing (minutes)", minval = 1, maxval = 1440, group = grpC)
-lockHour    = input.int(9, "Lock time (New York)", minval = 0, maxval = 23, inline = "lk", group = grpC)
-lockMin     = input.int(30, ":", minval = 0, maxval = 59, inline = "lk", group = grpC)
-manualRatio = input.float(41.30, "Manual ratio (NQ ÷ QQQ)", step = 0.01, group = grpC)
-ndxBasis    = input.float(100, "Manual basis (NQ − NDX points)", step = 0.25, group = grpC)
-useExt      = input.bool(false, "Use pre/post-market prices", group = grpC)
-roundTick   = input.bool(true, "Round levels to tick size", group = grpC)
+// ───────── Custom (only used when the preset is Custom)
+grpU        = "Custom (only used when the preset is Custom)"
+focusNdx    = input.bool(true, "Only levels with a NYL NDX strike", group = grpU)
+addQ5       = input.bool(true, "Also NYL QQQ layer-5 strikes", group = grpU)
+hideIv1     = input.bool(true, "Hide IV-wall singles and IV-wall-only stacks", group = grpU)
+showSingle  = input.bool(true, "Show single levels (not stacked)", group = grpU)
+nearOn      = input.bool(true, "Only the nearest zones above and below price", group = grpU)
+nearStacks  = input.int(3, "Stacks above / below", minval = 1, maxval = 50, inline = "nr", group = grpU)
+nearSingles = input.int(3, "Singles above / below", minval = 0, maxval = 50, inline = "nr", group = grpU)
+emOn        = input.bool(true, "Hide zones beyond 1 expected move from the 9:30 open", group = grpU)
+emNear      = input.float(50.0, "...but keep zones within (NQ pts) of price", minval = 0, step = 5, group = grpU)
+nylLayer    = input.int(12, "NYL strikes per layer", options = [5, 8, 12, 20], inline = "ly", group = grpU)
+ivLayer     = input.int(12, "IV walls per side", options = [5, 8, 12, 20], inline = "ly", group = grpU)
+ivMin       = input.int(0, "IV walls: strength at least", minval = 0, maxval = 100, group = grpU)
+stackPts    = input.float(5.0, "Stacked if within (NQ pts)", minval = 0, step = 0.5, inline = "st", group = grpU)
+minStack    = input.int(2, "Stack needs at least", minval = 2, maxval = 6, inline = "st", group = grpU)
 
 // ───────── Look
-grpK       = "Look"
-drawStyle  = input.string("Line", "Draw as", options = ["Line", "Zone", "Hidden"], group = grpK)
-zoneHalf   = input.float(3.0, "Zone size (± NQ points)", minval = 0, step = 0.25, group = grpK)
-supColor   = input.color(#22c55e, "Support", inline = "col", group = grpK)
-resColor   = input.color(#ef4444, "Resistance", inline = "col", group = grpK)
-mixColor   = input.color(color.gray, "Mixed", inline = "col", group = grpK)
-pairColor  = input.color(color.black, "Stack with no IV wall (NYL QQQ + NDX)", group = grpK)
-lineWidth  = input.int(2, "Line width", minval = 1, maxval = 4, group = grpK)
-lineStyleS = input.string("Solid", "Line style", options = ["Dotted", "Dashed", "Solid"], group = grpK)
-extMode    = input.string("Mitigated", "Line length", options = ["Mitigated", "Full left", "Whole screen"], group = grpK)
-mitLook    = input.int(1000, "Mitigated lookback (bars)", minval = 10, maxval = 2000, group = grpK)
-showWhat   = input.bool(true, "Show what is stacked (NYL / NDX / IVW)", group = grpK)
-showPrice  = input.bool(false, "Show NQ price on lines", group = grpK)
-doAlerts   = input.bool(true, "Alert when NQ tags a stack", group = grpK, tooltip = "Create the alert with 'Any alert() function call'.")
-showLadder = input.bool(true, "Show QQQ strike numbers", group = grpK)
-ladderCnt  = input.int(8, "Strikes above / below price", minval = 1, maxval = 60, group = grpK)
-ladderCol  = input.color(color.gray, "Ladder color", group = grpK)
-endBars    = input.int(15, "Lines end (bars right of price)", minval = 0, maxval = 300, group = grpK)
-showInfo   = input.bool(true, "Show ratio box", group = grpK)
+grpK       = "Zones"
+drawStyle  = input.string("Zone", "Stacks", options = ["Zone", "Line", "Hidden"], inline = "z1", group = grpK)
+zoneHalf   = input.float(5.0, "±", minval = 0, step = 0.25, inline = "z1", group = grpK)
+singleDraw = input.string("Zone", "Singles", options = ["Zone", "Line", "Hidden"], inline = "z2", group = grpK)
+singleZone = input.float(2.5, "±", minval = 0, step = 0.25, inline = "z2", group = grpK)
+extMode    = input.string("Mitigated", "Length", options = ["Mitigated", "Full left", "Whole screen"], group = grpK, tooltip = "Mitigated = from the last touch. Full left / Whole screen = across the chart.")
+endBars    = input.int(15, "Zones end (bars right of price)", minval = 0, maxval = 300, group = grpK)
 
-// ───────── Single levels (added last so the settings above keep their places)
-grpO       = "Single levels"
-showSingle = input.bool(true, "Also show single levels (not stacked)", group = grpO, tooltip = "Drawn thin and faded so the stacks still stand out.")
-singleSty  = input.string("Dotted", "Single line style", options = ["Dotted", "Dashed", "Solid"], group = grpO)
-singleFade = input.int(55, "Fade (0 = full colour, 90 = very faint)", minval = 0, maxval = 90, group = grpO)
-singleLbl  = input.bool(true, "Label single levels", group = grpO)
-singleNyl  = input.color(color.gray, "Single NYL / NDX colour", group = grpO)
-singleDraw = input.string("Line", "Single levels: draw as", options = ["Line", "Zone", "Hidden"], group = grpO)
-singleZone = input.float(2.0, "Single zone size (± NQ points)", minval = 0, step = 0.25, group = grpO)
-singleWhich = input.string("All", "Which single levels", options = ["All", "IV walls only (hide single NYL)", "NYL only (hide single IV walls)"], group = grpO)
-stackLbl   = input.bool(true, "Show stack labels (★ text)", group = grpK, tooltip = "Off = stack lines/zones only, no text. Single labels have their own switch under Single levels.")
-starOn     = input.bool(true, "Show the ★ count on stack labels", group = grpK, tooltip = "Off = labels read 'NYL 640 · NDX 26300' with no star.")
-zoneBorder = input.bool(true, "Zone borders", group = grpK, tooltip = "Off = just the shaded zone, no outline.")
-zoneMid    = input.bool(false, "50% line (middle of each zone)", group = grpK)
-midStyleS  = input.string("Dashed", "50% line style", options = ["Dashed", "Dotted", "Solid"], inline = "mid1", group = grpK)
-midWidth   = input.int(1, "width", minval = 1, maxval = 4, inline = "mid1", group = grpK)
-midZoneCol = input.bool(true, "50% line uses each zone's colour", inline = "mid2", group = grpK)
-midColor   = input.color(color.gray, "or this colour", inline = "mid2", group = grpK)
-midFade    = input.int(0, "50% line fade (0-90)", minval = 0, maxval = 90, group = grpK)
-brdStyleS  = input.string("Solid", "Border style", options = ["Solid", "Dashed", "Dotted"], inline = "brd1", group = grpK)
-brdWidth   = input.int(1, "width", minval = 1, maxval = 4, inline = "brd1", group = grpK)
-brdZoneCol = input.bool(true, "Borders use each zone's colour", inline = "brd2", group = grpK)
-brdColor   = input.color(color.gray, "or this colour", inline = "brd2", group = grpK)
-brdFade    = input.int(0, "Border fade (0-90)", minval = 0, maxval = 90, group = grpK)
+grpCol     = "Colours"
+supColor   = input.color(#22c55e, "Support", inline = "c1", group = grpCol)
+resColor   = input.color(#ef4444, "Resistance", inline = "c1", group = grpCol)
+mixColor   = input.color(color.gray, "Mixed", inline = "c2", group = grpCol)
+pairColor  = input.color(color.black, "No IV wall", inline = "c2", group = grpCol)
+singleNyl  = input.color(color.gray, "Singles", inline = "c3", group = grpCol)
+singleFade = input.int(55, "fade", minval = 0, maxval = 90, inline = "c3", group = grpCol)
+vpColor    = input.color(#8fd3e6, "Overnight + VP levels", group = grpCol)
+lineWidth  = input.int(2, "Stack line width", minval = 1, maxval = 4, inline = "lw", group = grpCol)
+lineStyleS = input.string("Solid", "style", options = ["Dotted", "Dashed", "Solid"], inline = "lw", group = grpCol)
+singleSty  = input.string("Dotted", "Single line style", options = ["Dotted", "Dashed", "Solid"], group = grpCol)
 
-// ───────── Less noise (added last so the settings above keep their places)
-grpN        = "Less noise: only the zones nearest to price"
-nearOn      = input.bool(true, "Only show the nearest zones above and below price", group = grpN, tooltip = "Hides zones price can't reach soon. The list moves with price. Tested: hiding by distance loses nothing, while cutting per-layer / per-side loses real turns.")
-nearStacks  = input.int(4, "Stacks to show above, and below", minval = 1, maxval = 50, group = grpN)
-nearSingles = input.int(3, "Single levels to show above, and below", minval = 0, maxval = 50, group = grpN)
-grpE = "Less noise: expected-move filter"
-emOn     = input.bool(true, "Hide zones more than 1 expected move from the 9:30 open", group = grpE, tooltip = "The expected move comes from the 'EM 1.23%' line NYL Sync puts at the end of Box 1. Tested on 501 days: zones beyond 1 expected move did worse than random.")
-emNear   = input.float(50.0, "...but always show zones within this many NQ points of price", minval = 0, step = 5, group = grpE)
-emLines  = input.bool(true, "Draw the +1 / -1 expected move lines", group = grpE)
-emManual = input.float(0.0, "Expected move % if Box 1 has none (0 = filter off then)", minval = 0, maxval = 10, step = 0.05, group = grpE)
-grpF = "Less noise: keep the best-tested levels (2-year test)"
-focusNdx = input.bool(true, "Only levels with a NYL NDX strike (tested best)", group = grpF, tooltip = "2 years / 422 days: NYL NDX strikes were the only levels that beat random lines (about +5 to +10%). Off = all levels.")
-hideIv1  = input.bool(true, "Hide IV-wall singles and IV-wall-only stacks (tested worse than random)", group = grpF)
-addQ5    = input.bool(true, "Also show NYL QQQ layer-5 strikes (about 4 more zones a day, still above random)", group = grpF)
+grpB       = "Zone borders"
+zoneBorder = input.bool(true, "Show zone borders", group = grpB)
+brdStyleS  = input.string("Solid", "Style", options = ["Solid", "Dashed", "Dotted"], inline = "brd1", group = grpB)
+brdWidth   = input.int(1, "width", minval = 1, maxval = 4, inline = "brd1", group = grpB)
+brdZoneCol = input.bool(true, "Use each zone's colour", inline = "brd2", group = grpB)
+brdColor   = input.color(color.gray, "or this colour", inline = "brd2", group = grpB)
+brdFade    = input.int(0, "Fade (0-90)", minval = 0, maxval = 90, group = grpB)
+
+grpM       = "50% line (middle of each zone)"
+zoneMid    = input.bool(false, "Show the 50% line", group = grpM)
+midStyleS  = input.string("Dashed", "Style", options = ["Dashed", "Dotted", "Solid"], inline = "mid1", group = grpM)
+midWidth   = input.int(1, "width", minval = 1, maxval = 4, inline = "mid1", group = grpM)
+midZoneCol = input.bool(true, "Use each zone's colour", inline = "mid2", group = grpM)
+midColor   = input.color(color.gray, "or this colour", inline = "mid2", group = grpM)
+midFade    = input.int(0, "Fade (0-90)", minval = 0, maxval = 90, group = grpM)
+
+grpX       = "Text"
+stackLbl   = input.bool(true, "Stack labels", inline = "t1", group = grpX)
+starOn     = input.bool(true, "★ count", inline = "t1", group = grpX)
+showWhat   = input.bool(true, "what lines up", inline = "t1", group = grpX)
+singleLbl  = input.bool(true, "Single labels", inline = "t2", group = grpX)
+showPrice  = input.bool(false, "NQ price on labels", inline = "t2", group = grpX)
+emLines    = input.bool(true, "Expected-move lines", group = grpX)
+showLadder = input.bool(true, "QQQ strike numbers", inline = "ld", group = grpX)
+ladderCnt  = input.int(8, "how many", minval = 1, maxval = 60, inline = "ld", group = grpX)
+ladderCol  = input.color(color.gray, "Text colour", group = grpX)
+showInfo   = input.bool(true, "Info box (top right)", group = grpX)
+
+// ───────── Fixed (the tested best, no longer settings)
+etfPick     = "Auto (from chart)"
+etfManual   = "NASDAQ:QQQ"
+ratioMode   = "Locked daily"          // 9:30 lock on the 9:00-9:29 pre-market median NQ ÷ QQQ
+smoothMin   = 60
+lockHour    = 9
+lockMin     = 30
+manualRatio = 41.30
+ndxBasis    = 100.0
+useExt      = false
+roundTick   = true
+mitLook     = 1000
+singleWhich = "All"
+doAlerts    = false
+emManual    = 0.0
+
+// ───────── What each preset sets
+isBest = preset == P_BEST
+isFew  = preset == P_FEW
+isAll  = preset == P_ALL
+isOnvp = preset == P_ONVP
+isCust = preset == P_CUST
+focusNdxE    = isCust ? focusNdx : not isAll
+addQ5E       = isCust ? addQ5 : not isFew
+hideIv1E     = isCust ? hideIv1 : not isAll
+showSingleE  = isCust ? showSingle : true
+nearOnE      = isCust ? nearOn : not isAll
+nearStacksE  = isCust ? nearStacks : isFew ? 2 : 3
+nearSinglesE = isCust ? nearSingles : isFew ? 2 : 3
+emOnE        = isCust ? emOn : not isAll
+emNearE      = isCust ? emNear : 50.0
+nylLayerE    = isCust ? nylLayer : isAll ? 20 : 12
+ivLayerE     = isCust ? ivLayer : isAll ? 20 : 12
+ivMinE       = isCust ? ivMin : 0
+stackPtsE    = isCust ? stackPts : 5.0
+minStackE    = isCust ? minStack : 2
+showVp       = isOnvp or onvpAdd
+presetName   = isBest ? "Best preset" : isFew ? "Fewest preset" : isAll ? "Everything preset" : isOnvp ? "Overnight + VP preset" : "Custom"
+
 
 // keep the n levels nearest to px above it and the n nearest below it
 nearKeep(array<float> ys, float px, int n) =>
-    array<bool> keep = array.new<bool>(ys.size(), not nearOn)
-    if nearOn and ys.size() > 0 and n > 0
+    array<bool> keep = array.new<bool>(ys.size(), not nearOnE)
+    if nearOnE and ys.size() > 0 and n > 0
         array<float> du = array.new<float>()
         array<float> dd = array.new<float>()
         for y in ys
@@ -357,6 +392,146 @@ if barstate.isfirst
                 else if layerOf(t) > 0
                     wL.set(cur, layerOf(t))
 
+// =====================================================================
+//  Overnight + VP levels (tested on 436 days of NQ trades: overnight high / low and the 3- and 7-day
+//  volume profile HVN edges + LVNs beat random levels; 1-day nodes, prior day and delta areas did not).
+//  Profiles are built from 1-minute candles (each candle's volume spread over its range, 2-pt rows),
+//  one per Globex day (18:00 -> 17:00 NY). Node rules = the 'VP Levels - HVN / LVN' script defaults.
+// =====================================================================
+type VpDay
+    map<int, float> vol
+    bool full
+
+VP_BIN = 2.0
+string vpLtf = timeframe.in_seconds("1") <= timeframe.in_seconds(timeframe.period) ? "1" : timeframe.period
+[vpH, vpL, vpV] = request.security_lower_tf(syminfo.tickerid, vpLtf, [high, low, volume])
+
+var array<VpDay> vpDays = array.new<VpDay>()
+var VpDay vpCur = VpDay.new(map.new<int, float>(), false)
+var array<float>  vpP = array.new<float>()       // node prices (3D / 7D)
+var array<string> vpT = array.new<string>()
+var float onHi = na
+var float onLo = na
+
+vpAdd(float h, float l, float v) =>
+    if v > 0 and not na(h) and not na(l)
+        int k0 = int(math.floor(l / VP_BIN))
+        int k1 = int(math.floor(h / VP_BIN))
+        float share = v / (k1 - k0 + 1)
+        for k = k0 to k1
+            vpCur.vol.put(k, nz(vpCur.vol.get(k)) + share)
+    true
+
+vpMerge(int n) =>
+    map<int, float> m = map.new<int, float>()
+    int sz = vpDays.size()
+    for i = sz - n to sz - 1
+        for [k, v] in vpDays.get(i).vol
+            m.put(k, nz(m.get(k)) + v)
+    m
+
+// HVN edges (where a high-volume shelf ends) + LVNs: smoothing 2, window 6, 2 HVNs + 2 LVNs, 40% / 30%, edge 55%
+vpNodes(map<int, float> m, string tag) =>
+    if m.size() > 0
+        array<int> keys = m.keys()
+        int kMin = keys.min()
+        int kMax = keys.max()
+        int n = kMax - kMin + 1
+        if n <= 20000
+            array<float> raw = array.new<float>(n, 0.0)
+            for [k, v] in m
+                raw.set(k - kMin, v)
+            array<float> sm = array.new<float>(n, 0.0)
+            for i = 0 to n - 1
+                float s = 0.0
+                int c = 0
+                for j = math.max(0, i - 2) to math.min(n - 1, i + 2)
+                    s += raw.get(j)
+                    c += 1
+                sm.set(i, s / c)
+            float pocV = sm.max()
+            array<float> pre = array.new<float>(n, 0.0)
+            array<float> suf = array.new<float>(n, 0.0)
+            float run = 0.0
+            for i = 0 to n - 1
+                run := math.max(run, sm.get(i))
+                pre.set(i, run)
+            run := 0.0
+            for i = n - 1 to 0
+                run := math.max(run, sm.get(i))
+                suf.set(i, run)
+            array<int>   hI = array.new<int>()
+            array<float> hV = array.new<float>()
+            array<int>   lI = array.new<int>()
+            array<float> lV = array.new<float>()
+            for i = 0 to n - 1
+                float v = sm.get(i)
+                bool isMax = true
+                bool isMin = true
+                for j = math.max(0, i - 6) to math.min(n - 1, i + 6)
+                    if j != i
+                        float w = sm.get(j)
+                        if w > v or (w == v and j < i)
+                            isMax := false
+                        if w < v or (w == v and j < i)
+                            isMin := false
+                if isMax and v >= pocV * 0.40
+                    hI.push(i)
+                    hV.push(v)
+                bool inside = i - 6 >= 0 and i + 6 <= n - 1 and pre.get(i) >= pocV * 0.40 and suf.get(i) >= pocV * 0.40
+                if isMin and inside and v <= pocV * 0.30
+                    lI.push(i)
+                    lV.push(v)
+            if hI.size() > 0
+                array<int> ord = hV.sort_indices(order.descending)
+                for t = 0 to math.min(2, hI.size()) - 1
+                    int pk = hI.get(ord.get(t))
+                    float thr = sm.get(pk) * 0.55
+                    int up = pk
+                    while up + 1 <= n - 1 and sm.get(up + 1) >= thr
+                        up += 1
+                    int dn = pk
+                    while dn - 1 >= 0 and sm.get(dn - 1) >= thr
+                        dn -= 1
+                    vpP.push((kMin + up + 1) * VP_BIN)
+                    vpT.push(tag + " HVN top")
+                    vpP.push((kMin + dn) * VP_BIN)
+                    vpT.push(tag + " HVN bottom")
+            if lI.size() > 0
+                array<int> ord = lV.sort_indices(order.ascending)
+                for t = 0 to math.min(2, lI.size()) - 1
+                    vpP.push((kMin + lI.get(ord.get(t))) * VP_BIN + VP_BIN / 2)
+                    vpT.push(tag + " LVN")
+    true
+
+// new Globex day (18:00 NY on CME futures): store the finished day, rebuild the 3D / 7D nodes, reset the overnight range
+if timeframe.change("D") and bar_index > 0
+    if vpCur.full
+        vpDays.push(vpCur)
+        if vpDays.size() > 7
+            vpDays.shift()
+        vpP.clear()
+        vpT.clear()
+        if vp3D and vpDays.size() >= 3
+            vpNodes(vpMerge(3), "3D")
+        if vp7D and vpDays.size() >= 7
+            vpNodes(vpMerge(7), "7D")
+    vpCur := VpDay.new(map.new<int, float>(), true)
+    onHi := na
+    onLo := na
+
+int vpN = vpV.size()
+if vpN > 0
+    for i = 0 to vpN - 1
+        vpAdd(vpH.get(i), vpL.get(i), nz(vpV.get(i)))
+else
+    vpAdd(high, low, nz(volume))
+
+int vpHm = hour(time, "America/New_York") * 60 + minute(time, "America/New_York")
+if vpHm >= 18 * 60 or vpHm < 9 * 60 + 30
+    onHi := na(onHi) ? high : math.max(onHi, high)
+    onLo := na(onLo) ? low : math.min(onLo, low)
+
 styleOf(string s) => s == "Dotted" ? line.style_dotted : s == "Dashed" ? line.style_dashed : line.style_solid
 lStyle = styleOf(lineStyleS)
 isZone = drawStyle == "Zone"
@@ -389,14 +564,14 @@ if barstate.islast and not na(ratio)
     array<int>   Sc = array.new<int>()
     for [i, k] in lK
         bool isN = lN.get(i)
-        if isN or lL.get(i) <= nylLayer
+        if isN or lL.get(i) <= nylLayerE
             P.push(isN ? ndxToFut(k) : toFut(k))
             T.push(isN ? 1 : 0)
             K.push(k)
             Sd.push(0)
             Sc.push(0)
     for [i, k] in wK
-        if wL.get(i) <= ivLayer and wSc.get(i) >= ivMin
+        if wL.get(i) <= ivLayerE and wSc.get(i) >= ivMinE
             bool isN = wN.get(i)
             P.push(isN ? ndxToFut(k) : toFut(k))
             T.push(isN ? 3 : 2)
@@ -404,7 +579,7 @@ if barstate.islast and not na(ratio)
             Sd.push(wSd.get(i))
             Sc.push(wSc.get(i))
 
-    // group levels that sit within stackPts of each other (sorted by price, chained)
+    // group levels that sit within stackPtsE of each other (sorted by price, chained)
     array<float> sY   = array.new<float>()     // stack price
     array<int>   sSd  = array.new<int>()       // side of strongest IV wall, 9 = no IV wall
     array<int>   sCnt = array.new<int>()
@@ -424,7 +599,7 @@ if barstate.islast and not na(ratio)
         int a = 0
         while a < n
             int b = a
-            while b + 1 < n and P.get(idx.get(b + 1)) - P.get(idx.get(b)) <= stackPts
+            while b + 1 < n and P.get(idx.get(b + 1)) - P.get(idx.get(b)) <= stackPtsE
                 b += 1
             // stack = idx[a..b]
             bool hasQ = false
@@ -457,9 +632,9 @@ if barstate.islast and not na(ratio)
                         bestSc := Sc.get(j)
                         side := sd
                         yI := P.get(j)
-            bool ok = b - a + 1 >= minStack
+            bool ok = b - a + 1 >= minStackE
             if ok
-                sY.push(focusNdx and not na(yN) ? yN : not na(yQ) ? yQ : not na(yN) ? yN : yI)
+                sY.push(focusNdxE and not na(yN) ? yN : not na(yQ) ? yQ : not na(yN) ? yN : yI)
                 sSd.push(hasIV ? side : 9)
                 sCnt.push(b - a + 1)
                 string t = "★" + str.tostring(b - a + 1)
@@ -472,7 +647,7 @@ if barstate.islast and not na(ratio)
                 sTx.push(t)
                 sNd.push(hasN)
                 sIv.push(not hasQ and not hasN)
-            else if showSingle
+            else if showSingleE
                 for m = a to b
                     int j = idx.get(m)
                     int ty = T.get(j)
@@ -490,11 +665,11 @@ if barstate.islast and not na(ratio)
             a := b + 1
 
     // best-tested filter: keep levels with a NYL NDX strike; drop IV-wall singles / IV-only stacks
-    if focusNdx or hideIv1
+    if focusNdxE or hideIv1E
         for i = sY.size() - 1 to 0
             if sY.size() == 0
                 break
-            if (focusNdx and not sNd.get(i)) or (hideIv1 and sIv.get(i))
+            if (focusNdxE and not sNd.get(i)) or (hideIv1E and sIv.get(i))
                 sY.remove(i)
                 sSd.remove(i)
                 sCnt.remove(i)
@@ -504,7 +679,7 @@ if barstate.islast and not na(ratio)
         for i = oY.size() - 1 to 0
             if oY.size() == 0
                 break
-            if (focusNdx and not oNd.get(i) and not (addQ5 and oQ5.get(i))) or (hideIv1 and oIv.get(i))
+            if (focusNdxE and not oNd.get(i) and not (addQ5E and oQ5.get(i))) or (hideIv1E and oIv.get(i))
                 oY.remove(i)
                 oSd.remove(i)
                 oTx.remove(i)
@@ -517,12 +692,12 @@ if barstate.islast and not na(ratio)
     bool  emPre = na(emOpen)
     float emC   = emPre ? close : emOpen
     float emPts = na(emPct) ? na : emC * emPct / 100
-    if emOn and not na(emPts)
+    if emOnE and not na(emPts)
         for i = sY.size() - 1 to 0
             if sY.size() == 0
                 break
             float y = sY.get(i)
-            if math.abs(y - emC) > emPts and math.abs(y - close) > emNear
+            if math.abs(y - emC) > emPts and math.abs(y - close) > emNearE
                 sY.remove(i)
                 sSd.remove(i)
                 sCnt.remove(i)
@@ -533,7 +708,7 @@ if barstate.islast and not na(ratio)
             if oY.size() == 0
                 break
             float y = oY.get(i)
-            if math.abs(y - emC) > emPts and math.abs(y - close) > emNear
+            if math.abs(y - emC) > emPts and math.abs(y - close) > emNearE
                 oY.remove(i)
                 oSd.remove(i)
                 oTx.remove(i)
@@ -541,8 +716,23 @@ if barstate.islast and not na(ratio)
                 oIv.remove(i)
                 oQ5.remove(i)
 
-    array<bool> sKeep = nearKeep(sY, close, nearStacks)
-    array<bool> oKeep = nearKeep(oY, close, nearSingles)
+    array<bool> sKeep = nearKeep(sY, close, nearStacksE)
+    array<bool> oKeep = nearKeep(oY, close, nearSinglesE)
+    if isOnvp
+        sY.clear()
+        sSd.clear()
+        sCnt.clear()
+        sTx.clear()
+        sNd.clear()
+        sIv.clear()
+        oY.clear()
+        oSd.clear()
+        oTx.clear()
+        oNd.clear()
+        oIv.clear()
+        oQ5.clear()
+        sKeep.clear()
+        oKeep.clear()
 
     // alerts
     if doAlerts and barstate.isrealtime
@@ -627,74 +817,54 @@ if barstate.islast and not na(ratio)
         if stackLbl and t != ""
             drawnLabels.push(label.new(keyLblX, y, t, style = label.style_label_left, color = color.new(color.white, 100), textcolor = col, size = size.small))
 
+    // Overnight + VP levels (own colour), grouped within 5 pts like the stacks
+    int vpShown = 0
+    if showVp
+        array<float>  vP = vpP.copy()
+        array<string> vT = vpT.copy()
+        if vpOnHL and not na(onHi)
+            vP.push(onHi)
+            vT.push("ON high")
+            vP.push(onLo)
+            vT.push("ON low")
+        int vn = vP.size()
+        if vn > 0
+            array<int> vidx = vP.sort_indices(order.ascending)
+            int va = 0
+            while va < vn
+                int vb = va
+                while vb + 1 < vn and vP.get(vidx.get(vb + 1)) - vP.get(vidx.get(vb)) <= 5.0
+                    vb += 1
+                float vsum = 0.0
+                string vtx = ""
+                for vm = va to vb
+                    vsum += vP.get(vidx.get(vm))
+                    vtx := vtx + (vm > va ? " + " : "") + vT.get(vidx.get(vm))
+                int vcnt = vb - va + 1
+                float vy = rnd(vsum / vcnt)
+                bool vstk = vcnt >= 2
+                string vhow = vstk ? drawStyle : singleDraw
+                if vhow != "Hidden"
+                    float vhz = vstk ? zoneHalf : singleZone
+                    bool vz = vhow == "Zone"
+                    float vtop = vz ? vy + vhz : vy
+                    float vbot = vz ? vy - vhz : vy
+                    int vx1 = extMode == "Mitigated" ? mitStart(vtop, vbot) : bar_index
+                    color vcol = vpColor
+                    if vz
+                        drawnBoxes.push(box.new(vx1, vtop, rightX, vbot, border_color = zoneBorder ? color.new(brdZoneCol ? vcol : brdColor, brdFade) : color.new(vcol, 100), border_width = zoneBorder ? brdWidth : 0, border_style = styleOf(brdStyleS), bgcolor = color.new(vcol, 80), extend = ext0))
+                        if zoneMid
+                            drawnLines.push(line.new(vx1, vy, rightX, vy, color = color.new(midZoneCol ? vcol : midColor, midFade), style = styleOf(midStyleS), width = midWidth, extend = ext0))
+                    else
+                        drawnLines.push(line.new(vx1, vy, rightX, vy, color = vcol, style = vstk ? lStyle : styleOf(singleSty), width = vstk ? lineWidth : 1, extend = ext0))
+                    string vlt = vstk and starOn ? "★" + str.tostring(vcnt) + " " + vtx : vtx
+                    if showPrice
+                        vlt := vlt + "  " + str.tostring(vy, format.mintick)
+                    if (vstk and stackLbl) or (not vstk and singleLbl)
+                        drawnLabels.push(label.new(keyLblX, vy, vlt, style = label.style_label_left, color = color.new(color.white, 100), textcolor = vcol, size = vstk ? size.small : size.tiny))
+                    vpShown += 1
+                va := vb + 1
+
     if showInfo
         string nr = na(ndxRatio) ? "NDX basis +" + str.tostring(ndxBasis) : "NQ/NDX " + str.tostring(ndxRatio, "#.####")
-        table.cell(info, 0, 0, "Stacked · NQ/" + etfName + " " + str.tostring(ratio, "#.###") + "  ·  " + (ratioMode == "Locked daily" and lockedToday ? lockHow : ratioMode == "Manual" ? "manual" : na(etfTime) ? "no " + etfName + " data → manual " + str.tostring(manualRatio) + " (use Locked daily)" : str.lower(ratioMode)) + "  ·  " + nr + "  ·  " + str.tostring(sY.size()) + " stacks + " + str.tostring(oY.size()) + " single from " + str.tostring(lK.size()) + " NYL + " + str.tostring(wK.size()) + " IV walls" + (focusNdx ? "  ·  NDX-led only" : "") + (na(emPts) ? (emOn ? "  ·  no EM in Box 1" : "") : "  ·  EM ±" + str.tostring(math.round(emPts)) + (emPre ? " (pre-market)" : "") + (emOn ? "" : " (filter off)")), text_size = size.small, text_color = color.gray, bgcolor = color.new(color.white, 100))
-
-// =====================================================================
-//  Output for the separate "Level Triggers" indicator: the level this bar touched (NQ price),
-//  or nothing. In Level Triggers, set "Level touched from" to "Stacked→NQ: Level touched".
-// =====================================================================
-grpT      = "Level touched (for Level Triggers)"
-trigWhich = input.string("Stacks only", "Which levels count", options = ["Stacks only", "Stacks + strong singles", "Stacks + all singles"], group = grpT, tooltip = "Strong singles = NYL layer 5/8 or IV walls with strength 40+.")
-trigTouch = input.float(3.0, "Touched = bar comes within (NQ pts)", minval = 0, step = 0.25, group = grpT)
-
-// levels in NQ points (same rules as the drawing), rebuilt only when the ratio moves
-trigLevels(float r, float nr) =>
-    array<float> P  = array.new<float>()
-    array<int>   T  = array.new<int>()
-    array<int>   Sc = array.new<int>()
-    array<int>   Ly = array.new<int>()
-    for [i, k] in lK
-        bool isN = lN.get(i)
-        if isN or lL.get(i) <= nylLayer
-            P.push(rnd(isN ? (not na(nr) ? k * nr : k + ndxBasis) : k * r))
-            T.push(isN ? 1 : 0)
-            Sc.push(0)
-            Ly.push(isN ? 5 : lL.get(i))
-    for [i, k] in wK
-        if wL.get(i) <= ivLayer and wSc.get(i) >= ivMin
-            bool isN = wN.get(i)
-            P.push(rnd(isN ? (not na(nr) ? k * nr : k + ndxBasis) : k * r))
-            T.push(isN ? 3 : 2)
-            Sc.push(wSc.get(i))
-            Ly.push(wL.get(i))
-    array<float> out = array.new<float>()
-    int n = P.size()
-    if n > 0
-        idx = P.sort_indices(order.ascending)
-        int a = 0
-        while a < n
-            int b = a
-            while b + 1 < n and P.get(idx.get(b + 1)) - P.get(idx.get(b)) <= stackPts
-                b += 1
-            if b - a + 1 >= minStack
-                float s = 0.0
-                for m = a to b
-                    s += P.get(idx.get(m))
-                out.push(rnd(s / (b - a + 1)))
-            else if trigWhich != "Stacks only"
-                for m = a to b
-                    int j = idx.get(m)
-                    bool strong = (T.get(j) <= 1 and Ly.get(j) <= 8) or (T.get(j) >= 2 and Sc.get(j) >= 40)
-                    if trigWhich == "Stacks + all singles" or strong
-                        out.push(P.get(j))
-            a := b + 1
-    out
-
-var array<float> trigY = array.new<float>()
-var float trR = na
-var float trN = na
-if not na(ratio)
-    bool nChg = not na(ndxRatio) and (na(trN) or math.abs(ndxRatio / trN - 1) > 0.0001)
-    if na(trR) or math.abs(ratio / trR - 1) > 0.0001 or nChg
-        trigY := trigLevels(ratio, ndxRatio)
-        trR := ratio
-        trN := ndxRatio
-
-float touched = na
-for L in trigY
-    if low <= L + trigTouch and high >= L - trigTouch
-        if na(touched) or math.abs(close - L) < math.abs(close - touched)
-            touched := L
-plot(touched, "Level touched", display = display.data_window, editable = false)
+        table.cell(info, 0, 0, "Stacked · NQ/" + etfName + " " + str.tostring(ratio, "#.###") + "  ·  " + (ratioMode == "Locked daily" and lockedToday ? lockHow : ratioMode == "Manual" ? "manual" : na(etfTime) ? "no " + etfName + " data → manual " + str.tostring(manualRatio) + " (use Locked daily)" : str.lower(ratioMode)) + "  ·  " + nr + "  ·  " + str.tostring(sY.size()) + " stacks + " + str.tostring(oY.size()) + " single from " + str.tostring(lK.size()) + " NYL + " + str.tostring(wK.size()) + " IV walls" + "  ·  " + presetName + (showVp ? "  ·  Overnight + VP: " + str.tostring(vpShown) + (vpDays.size() < 7 and vp7D ? " (7D needs 7 days loaded)" : "") : "") + (na(emPts) ? (emOnE ? "  ·  no EM in Box 1" : "") : "  ·  EM ±" + str.tostring(math.round(emPts)) + (emPre ? " (pre-market)" : "") + (emOnE ? "" : " (filter off)")), text_size = size.small, text_color = color.gray, bgcolor = color.new(color.white, 100))
