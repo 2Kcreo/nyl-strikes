@@ -1,0 +1,1626 @@
+{
+ "Asia": [
+  {
+   "set": "Prior RTH high / low",
+   "turns": 10,
+   "days": 435,
+   "zones_in_play": 0.6,
+   "entries_per_day": 3.6,
+   "hold": 13.3,
+   "hold_random": 13.7,
+   "lift": -0.028,
+   "ci": [
+    -0.148,
+    0.119
+   ],
+   "halves": [
+    -0.215,
+    0.058
+   ]
+  },
+  {
+   "set": "Prior RTH high / low",
+   "turns": 15,
+   "days": 435,
+   "zones_in_play": 0.6,
+   "entries_per_day": 3.6,
+   "hold": 7.4,
+   "hold_random": 7.8,
+   "lift": -0.047,
+   "ci": [
+    -0.199,
+    0.102
+   ],
+   "halves": [
+    -0.072,
+    -0.057
+   ]
+  },
+  {
+   "set": "Prior RTH high / low",
+   "turns": 30,
+   "days": 435,
+   "zones_in_play": 0.6,
+   "entries_per_day": 3.6,
+   "hold": 2.7,
+   "hold_random": 2.8,
+   "lift": -0.019,
+   "ci": [
+    -0.299,
+    0.241
+   ],
+   "halves": [
+    -0.001,
+    -0.055
+   ]
+  },
+  {
+   "set": "Prior 4pm close",
+   "turns": 10,
+   "days": 435,
+   "zones_in_play": 0.8,
+   "entries_per_day": 5.6,
+   "hold": 12.8,
+   "hold_random": 13.4,
+   "lift": -0.045,
+   "ci": [
+    -0.142,
+    0.053
+   ],
+   "halves": [
+    -0.014,
+    -0.049
+   ]
+  },
+  {
+   "set": "Prior 4pm close",
+   "turns": 15,
+   "days": 435,
+   "zones_in_play": 0.8,
+   "entries_per_day": 5.6,
+   "hold": 7.3,
+   "hold_random": 7.8,
+   "lift": -0.07,
+   "ci": [
+    -0.185,
+    0.066
+   ],
+   "halves": [
+    0.102,
+    -0.159
+   ]
+  },
+  {
+   "set": "Prior 4pm close",
+   "turns": 30,
+   "days": 435,
+   "zones_in_play": 0.8,
+   "entries_per_day": 5.6,
+   "hold": 2.5,
+   "hold_random": 2.8,
+   "lift": -0.111,
+   "ci": [
+    -0.298,
+    0.101
+   ],
+   "halves": [
+    0.068,
+    -0.218
+   ]
+  },
+  {
+   "set": "Prior full-day high / low",
+   "turns": 10,
+   "days": 435,
+   "zones_in_play": 0.5,
+   "entries_per_day": 2.9,
+   "hold": 13.2,
+   "hold_random": 13.4,
+   "lift": -0.015,
+   "ci": [
+    -0.132,
+    0.119
+   ],
+   "halves": [
+    -0.063,
+    0.021
+   ]
+  },
+  {
+   "set": "Prior full-day high / low",
+   "turns": 15,
+   "days": 435,
+   "zones_in_play": 0.5,
+   "entries_per_day": 2.9,
+   "hold": 7.6,
+   "hold_random": 7.6,
+   "lift": 0.005,
+   "ci": [
+    -0.195,
+    0.214
+   ],
+   "halves": [
+    -0.13,
+    0.102
+   ]
+  },
+  {
+   "set": "Prior full-day high / low",
+   "turns": 30,
+   "days": 435,
+   "zones_in_play": 0.5,
+   "entries_per_day": 2.9,
+   "hold": 3.1,
+   "hold_random": 2.7,
+   "lift": 0.122,
+   "ci": [
+    -0.217,
+    0.513
+   ],
+   "halves": [
+    -0.092,
+    0.273
+   ]
+  },
+  {
+   "set": "Prior day POC",
+   "turns": 10,
+   "days": 435,
+   "zones_in_play": 0.6,
+   "entries_per_day": 3.9,
+   "hold": 13.6,
+   "hold_random": 13.2,
+   "lift": 0.037,
+   "ci": [
+    -0.086,
+    0.17
+   ],
+   "halves": [
+    0.04,
+    0.017
+   ]
+  },
+  {
+   "set": "Prior day POC",
+   "turns": 15,
+   "days": 435,
+   "zones_in_play": 0.6,
+   "entries_per_day": 3.9,
+   "hold": 7.3,
+   "hold_random": 7.8,
+   "lift": -0.065,
+   "ci": [
+    -0.253,
+    0.121
+   ],
+   "halves": [
+    -0.128,
+    -0.047
+   ]
+  },
+  {
+   "set": "Prior day POC",
+   "turns": 30,
+   "days": 435,
+   "zones_in_play": 0.6,
+   "entries_per_day": 3.9,
+   "hold": 2.8,
+   "hold_random": 2.6,
+   "lift": 0.056,
+   "ci": [
+    -0.244,
+    0.36
+   ],
+   "halves": [
+    0.131,
+    -0.004
+   ]
+  },
+  {
+   "set": "Prior RTH POC",
+   "turns": 10,
+   "days": 435,
+   "zones_in_play": 0.6,
+   "entries_per_day": 3.7,
+   "hold": 13.0,
+   "hold_random": 13.1,
+   "lift": -0.012,
+   "ci": [
+    -0.112,
+    0.131
+   ],
+   "halves": [
+    -0.061,
+    0.004
+   ]
+  },
+  {
+   "set": "Prior RTH POC",
+   "turns": 15,
+   "days": 435,
+   "zones_in_play": 0.6,
+   "entries_per_day": 3.7,
+   "hold": 7.1,
+   "hold_random": 8.0,
+   "lift": -0.113,
+   "ci": [
+    -0.257,
+    0.045
+   ],
+   "halves": [
+    -0.272,
+    -0.043
+   ]
+  },
+  {
+   "set": "Prior RTH POC",
+   "turns": 30,
+   "days": 435,
+   "zones_in_play": 0.6,
+   "entries_per_day": 3.7,
+   "hold": 2.7,
+   "hold_random": 2.6,
+   "lift": 0.026,
+   "ci": [
+    -0.21,
+    0.306
+   ],
+   "halves": [
+    0.034,
+    0.012
+   ]
+  },
+  {
+   "set": "1-day nodes",
+   "turns": 10,
+   "days": 435,
+   "zones_in_play": 2.0,
+   "entries_per_day": 13.1,
+   "hold": 16.4,
+   "hold_random": 15.5,
+   "lift": 0.059,
+   "ci": [
+    0.0,
+    0.118
+   ],
+   "halves": [
+    0.105,
+    0.024
+   ]
+  },
+  {
+   "set": "1-day nodes",
+   "turns": 15,
+   "days": 435,
+   "zones_in_play": 2.0,
+   "entries_per_day": 13.1,
+   "hold": 9.8,
+   "hold_random": 9.1,
+   "lift": 0.072,
+   "ci": [
+    -0.017,
+    0.155
+   ],
+   "halves": [
+    0.112,
+    0.039
+   ]
+  },
+  {
+   "set": "1-day nodes",
+   "turns": 30,
+   "days": 435,
+   "zones_in_play": 2.0,
+   "entries_per_day": 13.1,
+   "hold": 3.7,
+   "hold_random": 3.1,
+   "lift": 0.188,
+   "ci": [
+    0.037,
+    0.328
+   ],
+   "halves": [
+    0.421,
+    0.063
+   ]
+  },
+  {
+   "set": "3-day nodes",
+   "turns": 10,
+   "days": 435,
+   "zones_in_play": 1.3,
+   "entries_per_day": 8.4,
+   "hold": 16.5,
+   "hold_random": 15.2,
+   "lift": 0.08,
+   "ci": [
+    -0.007,
+    0.173
+   ],
+   "halves": [
+    0.069,
+    0.091
+   ]
+  },
+  {
+   "set": "3-day nodes",
+   "turns": 15,
+   "days": 435,
+   "zones_in_play": 1.3,
+   "entries_per_day": 8.4,
+   "hold": 10.9,
+   "hold_random": 8.7,
+   "lift": 0.251,
+   "ci": [
+    0.107,
+    0.406
+   ],
+   "halves": [
+    0.329,
+    0.212
+   ]
+  },
+  {
+   "set": "3-day nodes",
+   "turns": 30,
+   "days": 435,
+   "zones_in_play": 1.3,
+   "entries_per_day": 8.4,
+   "hold": 3.9,
+   "hold_random": 3.1,
+   "lift": 0.243,
+   "ci": [
+    0.047,
+    0.454
+   ],
+   "halves": [
+    0.288,
+    0.225
+   ]
+  },
+  {
+   "set": "7-day nodes",
+   "turns": 10,
+   "days": 435,
+   "zones_in_play": 0.9,
+   "entries_per_day": 5.5,
+   "hold": 16.0,
+   "hold_random": 15.4,
+   "lift": 0.041,
+   "ci": [
+    -0.051,
+    0.146
+   ],
+   "halves": [
+    0.029,
+    0.03
+   ]
+  },
+  {
+   "set": "7-day nodes",
+   "turns": 15,
+   "days": 435,
+   "zones_in_play": 0.9,
+   "entries_per_day": 5.5,
+   "hold": 9.7,
+   "hold_random": 8.8,
+   "lift": 0.104,
+   "ci": [
+    -0.042,
+    0.244
+   ],
+   "halves": [
+    0.099,
+    0.085
+   ]
+  },
+  {
+   "set": "7-day nodes",
+   "turns": 30,
+   "days": 435,
+   "zones_in_play": 0.9,
+   "entries_per_day": 5.5,
+   "hold": 3.2,
+   "hold_random": 3.0,
+   "lift": 0.056,
+   "ci": [
+    -0.163,
+    0.326
+   ],
+   "halves": [
+    0.018,
+    0.052
+   ]
+  },
+  {
+   "set": "3+7-day HVN edges only",
+   "turns": 10,
+   "days": 435,
+   "zones_in_play": 1.4,
+   "entries_per_day": 9.3,
+   "hold": 18.0,
+   "hold_random": 16.6,
+   "lift": 0.08,
+   "ci": [
+    -0.002,
+    0.152
+   ],
+   "halves": [
+    0.037,
+    0.109
+   ]
+  },
+  {
+   "set": "3+7-day HVN edges only",
+   "turns": 15,
+   "days": 435,
+   "zones_in_play": 1.4,
+   "entries_per_day": 9.3,
+   "hold": 11.1,
+   "hold_random": 9.5,
+   "lift": 0.174,
+   "ci": [
+    0.072,
+    0.302
+   ],
+   "halves": [
+    0.154,
+    0.188
+   ]
+  },
+  {
+   "set": "3+7-day HVN edges only",
+   "turns": 30,
+   "days": 435,
+   "zones_in_play": 1.4,
+   "entries_per_day": 9.3,
+   "hold": 3.9,
+   "hold_random": 3.4,
+   "lift": 0.143,
+   "ci": [
+    -0.033,
+    0.336
+   ],
+   "halves": [
+    0.051,
+    0.198
+   ]
+  },
+  {
+   "set": "Round 100s",
+   "turns": 10,
+   "days": 435,
+   "zones_in_play": 2.0,
+   "entries_per_day": 11.3,
+   "hold": 16.4,
+   "hold_random": 15.6,
+   "lift": 0.053,
+   "ci": [
+    -0.016,
+    0.114
+   ],
+   "halves": [
+    0.096,
+    0.024
+   ]
+  },
+  {
+   "set": "Round 100s",
+   "turns": 15,
+   "days": 435,
+   "zones_in_play": 2.0,
+   "entries_per_day": 11.3,
+   "hold": 10.1,
+   "hold_random": 9.4,
+   "lift": 0.071,
+   "ci": [
+    -0.015,
+    0.165
+   ],
+   "halves": [
+    0.084,
+    0.059
+   ]
+  },
+  {
+   "set": "Round 100s",
+   "turns": 30,
+   "days": 435,
+   "zones_in_play": 2.0,
+   "entries_per_day": 11.3,
+   "hold": 3.5,
+   "hold_random": 3.5,
+   "lift": -0.015,
+   "ci": [
+    -0.149,
+    0.131
+   ],
+   "halves": [
+    -0.086,
+    0.016
+   ]
+  },
+  {
+   "set": "Round 50s",
+   "turns": 10,
+   "days": 435,
+   "zones_in_play": 4.1,
+   "entries_per_day": 22.6,
+   "hold": 15.9,
+   "hold_random": 15.5,
+   "lift": 0.02,
+   "ci": [
+    -0.018,
+    0.061
+   ],
+   "halves": [
+    0.04,
+    0.016
+   ]
+  },
+  {
+   "set": "Round 50s",
+   "turns": 15,
+   "days": 435,
+   "zones_in_play": 4.1,
+   "entries_per_day": 22.6,
+   "hold": 9.8,
+   "hold_random": 9.5,
+   "lift": 0.04,
+   "ci": [
+    -0.01,
+    0.09
+   ],
+   "halves": [
+    0.036,
+    0.052
+   ]
+  },
+  {
+   "set": "Round 50s",
+   "turns": 30,
+   "days": 435,
+   "zones_in_play": 4.1,
+   "entries_per_day": 22.6,
+   "hold": 3.4,
+   "hold_random": 3.5,
+   "lift": -0.026,
+   "ci": [
+    -0.114,
+    0.074
+   ],
+   "halves": [
+    -0.049,
+    -0.006
+   ]
+  },
+  {
+   "set": "3+7-day LVNs only",
+   "turns": 10,
+   "days": 413,
+   "zones_in_play": 0.4,
+   "entries_per_day": 2.6,
+   "hold": 18.1,
+   "hold_random": 16.4,
+   "lift": 0.108,
+   "ci": [
+    -0.019,
+    0.282
+   ],
+   "halves": [
+    0.2,
+    0.041
+   ]
+  },
+  {
+   "set": "3+7-day LVNs only",
+   "turns": 15,
+   "days": 413,
+   "zones_in_play": 0.4,
+   "entries_per_day": 2.6,
+   "hold": 12.0,
+   "hold_random": 9.5,
+   "lift": 0.263,
+   "ci": [
+    0.086,
+    0.472
+   ],
+   "halves": [
+    0.561,
+    0.121
+   ]
+  },
+  {
+   "set": "3+7-day LVNs only",
+   "turns": 30,
+   "days": 413,
+   "zones_in_play": 0.4,
+   "entries_per_day": 2.6,
+   "hold": 4.1,
+   "hold_random": 3.2,
+   "lift": 0.299,
+   "ci": [
+    -0.03,
+    0.751
+   ],
+   "halves": [
+    0.958,
+    0.039
+   ]
+  },
+  {
+   "set": "NDX-led (yesterday's levels)",
+   "turns": 10,
+   "days": 276,
+   "zones_in_play": 4.5,
+   "entries_per_day": 29.2,
+   "hold": 18.2,
+   "hold_random": 18.4,
+   "lift": -0.011,
+   "ci": [
+    -0.053,
+    0.041
+   ],
+   "halves": [
+    0.065,
+    -0.068
+   ]
+  },
+  {
+   "set": "NDX-led (yesterday's levels)",
+   "turns": 15,
+   "days": 276,
+   "zones_in_play": 4.5,
+   "entries_per_day": 29.2,
+   "hold": 10.7,
+   "hold_random": 10.8,
+   "lift": -0.009,
+   "ci": [
+    -0.063,
+    0.051
+   ],
+   "halves": [
+    0.067,
+    -0.066
+   ]
+  },
+  {
+   "set": "NDX-led (yesterday's levels)",
+   "turns": 30,
+   "days": 276,
+   "zones_in_play": 4.5,
+   "entries_per_day": 29.2,
+   "hold": 3.5,
+   "hold_random": 3.6,
+   "lift": -0.042,
+   "ci": [
+    -0.136,
+    0.042
+   ],
+   "halves": [
+    0.004,
+    -0.086
+   ]
+  },
+  {
+   "set": "NDX-led (today's - NOT available overnight)",
+   "turns": 10,
+   "days": 276,
+   "zones_in_play": 5.7,
+   "entries_per_day": 37.8,
+   "hold": 18.8,
+   "hold_random": 18.5,
+   "lift": 0.018,
+   "ci": [
+    -0.016,
+    0.056
+   ],
+   "halves": [
+    0.057,
+    -0.001
+   ]
+  },
+  {
+   "set": "NDX-led (today's - NOT available overnight)",
+   "turns": 15,
+   "days": 276,
+   "zones_in_play": 5.7,
+   "entries_per_day": 37.8,
+   "hold": 11.2,
+   "hold_random": 10.8,
+   "lift": 0.034,
+   "ci": [
+    -0.023,
+    0.086
+   ],
+   "halves": [
+    0.029,
+    0.041
+   ]
+  },
+  {
+   "set": "NDX-led (today's - NOT available overnight)",
+   "turns": 30,
+   "days": 276,
+   "zones_in_play": 5.7,
+   "entries_per_day": 37.8,
+   "hold": 3.6,
+   "hold_random": 3.6,
+   "lift": 0.003,
+   "ci": [
+    -0.075,
+    0.078
+   ],
+   "halves": [
+    -0.078,
+    0.049
+   ]
+  }
+ ],
+ "London": [
+  {
+   "set": "Prior RTH high / low",
+   "turns": 10,
+   "days": 435,
+   "zones_in_play": 0.6,
+   "entries_per_day": 2.8,
+   "hold": 14.2,
+   "hold_random": 15.4,
+   "lift": -0.078,
+   "ci": [
+    -0.192,
+    0.034
+   ],
+   "halves": [
+    -0.04,
+    -0.128
+   ]
+  },
+  {
+   "set": "Prior RTH high / low",
+   "turns": 15,
+   "days": 435,
+   "zones_in_play": 0.6,
+   "entries_per_day": 2.8,
+   "hold": 7.5,
+   "hold_random": 9.1,
+   "lift": -0.178,
+   "ci": [
+    -0.312,
+    -0.022
+   ],
+   "halves": [
+    -0.113,
+    -0.242
+   ]
+  },
+  {
+   "set": "Prior RTH high / low",
+   "turns": 30,
+   "days": 435,
+   "zones_in_play": 0.6,
+   "entries_per_day": 2.8,
+   "hold": 2.8,
+   "hold_random": 3.0,
+   "lift": -0.072,
+   "ci": [
+    -0.343,
+    0.221
+   ],
+   "halves": [
+    -0.063,
+    -0.117
+   ]
+  },
+  {
+   "set": "Prior 4pm close",
+   "turns": 10,
+   "days": 435,
+   "zones_in_play": 0.5,
+   "entries_per_day": 3.3,
+   "hold": 14.3,
+   "hold_random": 14.1,
+   "lift": 0.011,
+   "ci": [
+    -0.104,
+    0.137
+   ],
+   "halves": [
+    0.007,
+    0.0
+   ]
+  },
+  {
+   "set": "Prior 4pm close",
+   "turns": 15,
+   "days": 435,
+   "zones_in_play": 0.5,
+   "entries_per_day": 3.3,
+   "hold": 8.4,
+   "hold_random": 8.3,
+   "lift": 0.013,
+   "ci": [
+    -0.155,
+    0.201
+   ],
+   "halves": [
+    -0.152,
+    0.13
+   ]
+  },
+  {
+   "set": "Prior 4pm close",
+   "turns": 30,
+   "days": 435,
+   "zones_in_play": 0.5,
+   "entries_per_day": 3.3,
+   "hold": 2.7,
+   "hold_random": 2.9,
+   "lift": -0.064,
+   "ci": [
+    -0.317,
+    0.201
+   ],
+   "halves": [
+    -0.261,
+    0.053
+   ]
+  },
+  {
+   "set": "Prior full-day high / low",
+   "turns": 10,
+   "days": 435,
+   "zones_in_play": 0.5,
+   "entries_per_day": 2.5,
+   "hold": 14.9,
+   "hold_random": 15.7,
+   "lift": -0.053,
+   "ci": [
+    -0.167,
+    0.088
+   ],
+   "halves": [
+    -0.263,
+    0.08
+   ]
+  },
+  {
+   "set": "Prior full-day high / low",
+   "turns": 15,
+   "days": 435,
+   "zones_in_play": 0.5,
+   "entries_per_day": 2.5,
+   "hold": 8.0,
+   "hold_random": 9.4,
+   "lift": -0.144,
+   "ci": [
+    -0.295,
+    0.02
+   ],
+   "halves": [
+    -0.295,
+    -0.051
+   ]
+  },
+  {
+   "set": "Prior full-day high / low",
+   "turns": 30,
+   "days": 435,
+   "zones_in_play": 0.5,
+   "entries_per_day": 2.5,
+   "hold": 2.5,
+   "hold_random": 3.2,
+   "lift": -0.212,
+   "ci": [
+    -0.443,
+    0.095
+   ],
+   "halves": [
+    -0.522,
+    0.002
+   ]
+  },
+  {
+   "set": "Prior day POC",
+   "turns": 10,
+   "days": 435,
+   "zones_in_play": 0.4,
+   "entries_per_day": 2.6,
+   "hold": 14.9,
+   "hold_random": 14.9,
+   "lift": 0.001,
+   "ci": [
+    -0.162,
+    0.155
+   ],
+   "halves": [
+    -0.058,
+    0.065
+   ]
+  },
+  {
+   "set": "Prior day POC",
+   "turns": 15,
+   "days": 435,
+   "zones_in_play": 0.4,
+   "entries_per_day": 2.6,
+   "hold": 9.3,
+   "hold_random": 8.5,
+   "lift": 0.102,
+   "ci": [
+    -0.108,
+    0.304
+   ],
+   "halves": [
+    -0.126,
+    0.317
+   ]
+  },
+  {
+   "set": "Prior day POC",
+   "turns": 30,
+   "days": 435,
+   "zones_in_play": 0.4,
+   "entries_per_day": 2.6,
+   "hold": 3.4,
+   "hold_random": 2.9,
+   "lift": 0.158,
+   "ci": [
+    -0.133,
+    0.612
+   ],
+   "halves": [
+    0.138,
+    0.189
+   ]
+  },
+  {
+   "set": "Prior RTH POC",
+   "turns": 10,
+   "days": 435,
+   "zones_in_play": 0.4,
+   "entries_per_day": 2.5,
+   "hold": 14.4,
+   "hold_random": 14.6,
+   "lift": -0.013,
+   "ci": [
+    -0.156,
+    0.129
+   ],
+   "halves": [
+    -0.088,
+    0.093
+   ]
+  },
+  {
+   "set": "Prior RTH POC",
+   "turns": 15,
+   "days": 435,
+   "zones_in_play": 0.4,
+   "entries_per_day": 2.5,
+   "hold": 8.8,
+   "hold_random": 8.3,
+   "lift": 0.069,
+   "ci": [
+    -0.162,
+    0.309
+   ],
+   "halves": [
+    -0.071,
+    0.24
+   ]
+  },
+  {
+   "set": "Prior RTH POC",
+   "turns": 30,
+   "days": 435,
+   "zones_in_play": 0.4,
+   "entries_per_day": 2.5,
+   "hold": 3.2,
+   "hold_random": 2.7,
+   "lift": 0.219,
+   "ci": [
+    -0.161,
+    0.679
+   ],
+   "halves": [
+    0.112,
+    0.366
+   ]
+  },
+  {
+   "set": "1-day nodes",
+   "turns": 10,
+   "days": 435,
+   "zones_in_play": 1.6,
+   "entries_per_day": 9.5,
+   "hold": 17.7,
+   "hold_random": 16.8,
+   "lift": 0.053,
+   "ci": [
+    -0.013,
+    0.122
+   ],
+   "halves": [
+    0.068,
+    0.04
+   ]
+  },
+  {
+   "set": "1-day nodes",
+   "turns": 15,
+   "days": 435,
+   "zones_in_play": 1.6,
+   "entries_per_day": 9.5,
+   "hold": 10.5,
+   "hold_random": 9.9,
+   "lift": 0.055,
+   "ci": [
+    -0.044,
+    0.165
+   ],
+   "halves": [
+    0.045,
+    0.063
+   ]
+  },
+  {
+   "set": "1-day nodes",
+   "turns": 30,
+   "days": 435,
+   "zones_in_play": 1.6,
+   "entries_per_day": 9.5,
+   "hold": 3.6,
+   "hold_random": 3.3,
+   "lift": 0.076,
+   "ci": [
+    -0.089,
+    0.258
+   ],
+   "halves": [
+    0.101,
+    0.056
+   ]
+  },
+  {
+   "set": "3-day nodes",
+   "turns": 10,
+   "days": 435,
+   "zones_in_play": 1.1,
+   "entries_per_day": 6.4,
+   "hold": 18.0,
+   "hold_random": 16.2,
+   "lift": 0.109,
+   "ci": [
+    0.02,
+    0.191
+   ],
+   "halves": [
+    0.125,
+    0.081
+   ]
+  },
+  {
+   "set": "3-day nodes",
+   "turns": 15,
+   "days": 435,
+   "zones_in_play": 1.1,
+   "entries_per_day": 6.4,
+   "hold": 10.9,
+   "hold_random": 9.8,
+   "lift": 0.112,
+   "ci": [
+    -0.002,
+    0.228
+   ],
+   "halves": [
+    0.156,
+    0.062
+   ]
+  },
+  {
+   "set": "3-day nodes",
+   "turns": 30,
+   "days": 435,
+   "zones_in_play": 1.1,
+   "entries_per_day": 6.4,
+   "hold": 4.1,
+   "hold_random": 3.4,
+   "lift": 0.204,
+   "ci": [
+    -0.01,
+    0.447
+   ],
+   "halves": [
+    0.151,
+    0.22
+   ]
+  },
+  {
+   "set": "7-day nodes",
+   "turns": 10,
+   "days": 435,
+   "zones_in_play": 0.7,
+   "entries_per_day": 4.7,
+   "hold": 18.3,
+   "hold_random": 17.4,
+   "lift": 0.056,
+   "ci": [
+    -0.031,
+    0.167
+   ],
+   "halves": [
+    0.061,
+    0.044
+   ]
+  },
+  {
+   "set": "7-day nodes",
+   "turns": 15,
+   "days": 435,
+   "zones_in_play": 0.7,
+   "entries_per_day": 4.7,
+   "hold": 10.6,
+   "hold_random": 10.4,
+   "lift": 0.015,
+   "ci": [
+    -0.113,
+    0.149
+   ],
+   "halves": [
+    -0.103,
+    0.072
+   ]
+  },
+  {
+   "set": "7-day nodes",
+   "turns": 30,
+   "days": 435,
+   "zones_in_play": 0.7,
+   "entries_per_day": 4.7,
+   "hold": 3.6,
+   "hold_random": 3.6,
+   "lift": -0.005,
+   "ci": [
+    -0.224,
+    0.228
+   ],
+   "halves": [
+    -0.355,
+    0.196
+   ]
+  },
+  {
+   "set": "3+7-day HVN edges only",
+   "turns": 10,
+   "days": 435,
+   "zones_in_play": 1.2,
+   "entries_per_day": 7.7,
+   "hold": 19.5,
+   "hold_random": 18.4,
+   "lift": 0.058,
+   "ci": [
+    -0.018,
+    0.125
+   ],
+   "halves": [
+    0.079,
+    0.038
+   ]
+  },
+  {
+   "set": "3+7-day HVN edges only",
+   "turns": 15,
+   "days": 435,
+   "zones_in_play": 1.2,
+   "entries_per_day": 7.7,
+   "hold": 11.3,
+   "hold_random": 11.1,
+   "lift": 0.015,
+   "ci": [
+    -0.07,
+    0.097
+   ],
+   "halves": [
+    -0.01,
+    0.03
+   ]
+  },
+  {
+   "set": "3+7-day HVN edges only",
+   "turns": 30,
+   "days": 435,
+   "zones_in_play": 1.2,
+   "entries_per_day": 7.7,
+   "hold": 3.9,
+   "hold_random": 3.8,
+   "lift": 0.033,
+   "ci": [
+    -0.149,
+    0.218
+   ],
+   "halves": [
+    -0.035,
+    0.082
+   ]
+  },
+  {
+   "set": "Round 100s",
+   "turns": 10,
+   "days": 435,
+   "zones_in_play": 1.9,
+   "entries_per_day": 10.0,
+   "hold": 16.3,
+   "hold_random": 17.2,
+   "lift": -0.05,
+   "ci": [
+    -0.109,
+    0.007
+   ],
+   "halves": [
+    0.052,
+    -0.116
+   ]
+  },
+  {
+   "set": "Round 100s",
+   "turns": 15,
+   "days": 435,
+   "zones_in_play": 1.9,
+   "entries_per_day": 10.0,
+   "hold": 9.7,
+   "hold_random": 10.6,
+   "lift": -0.084,
+   "ci": [
+    -0.156,
+    -0.004
+   ],
+   "halves": [
+    0.047,
+    -0.165
+   ]
+  },
+  {
+   "set": "Round 100s",
+   "turns": 30,
+   "days": 435,
+   "zones_in_play": 1.9,
+   "entries_per_day": 10.0,
+   "hold": 3.4,
+   "hold_random": 3.8,
+   "lift": -0.118,
+   "ci": [
+    -0.23,
+    0.032
+   ],
+   "halves": [
+    -0.103,
+    -0.123
+   ]
+  },
+  {
+   "set": "Round 50s",
+   "turns": 10,
+   "days": 435,
+   "zones_in_play": 3.8,
+   "entries_per_day": 20.1,
+   "hold": 17.2,
+   "hold_random": 17.1,
+   "lift": 0.009,
+   "ci": [
+    -0.028,
+    0.048
+   ],
+   "halves": [
+    0.063,
+    -0.027
+   ]
+  },
+  {
+   "set": "Round 50s",
+   "turns": 15,
+   "days": 435,
+   "zones_in_play": 3.8,
+   "entries_per_day": 20.1,
+   "hold": 10.3,
+   "hold_random": 10.5,
+   "lift": -0.016,
+   "ci": [
+    -0.064,
+    0.036
+   ],
+   "halves": [
+    0.067,
+    -0.068
+   ]
+  },
+  {
+   "set": "Round 50s",
+   "turns": 30,
+   "days": 435,
+   "zones_in_play": 3.8,
+   "entries_per_day": 20.1,
+   "hold": 3.7,
+   "hold_random": 3.7,
+   "lift": -0.003,
+   "ci": [
+    -0.097,
+    0.09
+   ],
+   "halves": [
+    -0.022,
+    0.011
+   ]
+  },
+  {
+   "set": "Asia high / low",
+   "turns": 10,
+   "days": 435,
+   "zones_in_play": 1.2,
+   "entries_per_day": 7.7,
+   "hold": 14.7,
+   "hold_random": 14.7,
+   "lift": 0.003,
+   "ci": [
+    -0.074,
+    0.089
+   ],
+   "halves": [
+    -0.072,
+    0.086
+   ]
+  },
+  {
+   "set": "Asia high / low",
+   "turns": 15,
+   "days": 435,
+   "zones_in_play": 1.2,
+   "entries_per_day": 7.7,
+   "hold": 8.5,
+   "hold_random": 8.8,
+   "lift": -0.034,
+   "ci": [
+    -0.143,
+    0.078
+   ],
+   "halves": [
+    -0.075,
+    0.011
+   ]
+  },
+  {
+   "set": "Asia high / low",
+   "turns": 30,
+   "days": 435,
+   "zones_in_play": 1.2,
+   "entries_per_day": 7.7,
+   "hold": 2.7,
+   "hold_random": 3.0,
+   "lift": -0.113,
+   "ci": [
+    -0.326,
+    0.097
+   ],
+   "halves": [
+    -0.16,
+    -0.064
+   ]
+  },
+  {
+   "set": "Asia midpoint",
+   "turns": 10,
+   "days": 435,
+   "zones_in_play": 0.7,
+   "entries_per_day": 4.8,
+   "hold": 15.2,
+   "hold_random": 14.7,
+   "lift": 0.032,
+   "ci": [
+    -0.063,
+    0.173
+   ],
+   "halves": [
+    0.119,
+    -0.029
+   ]
+  },
+  {
+   "set": "Asia midpoint",
+   "turns": 15,
+   "days": 435,
+   "zones_in_play": 0.7,
+   "entries_per_day": 4.8,
+   "hold": 9.1,
+   "hold_random": 8.7,
+   "lift": 0.045,
+   "ci": [
+    -0.116,
+    0.195
+   ],
+   "halves": [
+    0.099,
+    0.027
+   ]
+  },
+  {
+   "set": "Asia midpoint",
+   "turns": 30,
+   "days": 435,
+   "zones_in_play": 0.7,
+   "entries_per_day": 4.8,
+   "hold": 3.3,
+   "hold_random": 2.9,
+   "lift": 0.133,
+   "ci": [
+    -0.081,
+    0.422
+   ],
+   "halves": [
+    0.253,
+    0.063
+   ]
+  },
+  {
+   "set": "3+7-day LVNs only",
+   "turns": 10,
+   "days": 413,
+   "zones_in_play": 0.4,
+   "entries_per_day": 2.4,
+   "hold": 18.1,
+   "hold_random": 17.2,
+   "lift": 0.048,
+   "ci": [
+    -0.092,
+    0.202
+   ],
+   "halves": [
+    -0.124,
+    0.13
+   ]
+  },
+  {
+   "set": "3+7-day LVNs only",
+   "turns": 15,
+   "days": 413,
+   "zones_in_play": 0.4,
+   "entries_per_day": 2.4,
+   "hold": 10.9,
+   "hold_random": 10.4,
+   "lift": 0.048,
+   "ci": [
+    -0.168,
+    0.228
+   ],
+   "halves": [
+    -0.054,
+    0.088
+   ]
+  },
+  {
+   "set": "3+7-day LVNs only",
+   "turns": 30,
+   "days": 413,
+   "zones_in_play": 0.4,
+   "entries_per_day": 2.4,
+   "hold": 4.2,
+   "hold_random": 3.7,
+   "lift": 0.132,
+   "ci": [
+    -0.196,
+    0.584
+   ],
+   "halves": [
+    0.061,
+    0.15
+   ]
+  },
+  {
+   "set": "NDX-led (yesterday's levels)",
+   "turns": 10,
+   "days": 276,
+   "zones_in_play": 4.2,
+   "entries_per_day": 26.6,
+   "hold": 20.2,
+   "hold_random": 19.6,
+   "lift": 0.033,
+   "ci": [
+    -0.009,
+    0.084
+   ],
+   "halves": [
+    0.052,
+    0.007
+   ]
+  },
+  {
+   "set": "NDX-led (yesterday's levels)",
+   "turns": 15,
+   "days": 276,
+   "zones_in_play": 4.2,
+   "entries_per_day": 26.6,
+   "hold": 11.8,
+   "hold_random": 11.5,
+   "lift": 0.023,
+   "ci": [
+    -0.031,
+    0.085
+   ],
+   "halves": [
+    0.066,
+    -0.02
+   ]
+  },
+  {
+   "set": "NDX-led (yesterday's levels)",
+   "turns": 30,
+   "days": 276,
+   "zones_in_play": 4.2,
+   "entries_per_day": 26.6,
+   "hold": 4.0,
+   "hold_random": 4.1,
+   "lift": -0.014,
+   "ci": [
+    -0.112,
+    0.099
+   ],
+   "halves": [
+    0.041,
+    -0.063
+   ]
+  },
+  {
+   "set": "NDX-led (today's - NOT available overnight)",
+   "turns": 10,
+   "days": 276,
+   "zones_in_play": 5.1,
+   "entries_per_day": 32.5,
+   "hold": 20.0,
+   "hold_random": 20.3,
+   "lift": -0.012,
+   "ci": [
+    -0.042,
+    0.026
+   ],
+   "halves": [
+    -0.006,
+    -0.007
+   ]
+  },
+  {
+   "set": "NDX-led (today's - NOT available overnight)",
+   "turns": 15,
+   "days": 276,
+   "zones_in_play": 5.1,
+   "entries_per_day": 32.5,
+   "hold": 11.8,
+   "hold_random": 11.8,
+   "lift": 0.004,
+   "ci": [
+    -0.044,
+    0.053
+   ],
+   "halves": [
+    -0.002,
+    0.02
+   ]
+  },
+  {
+   "set": "NDX-led (today's - NOT available overnight)",
+   "turns": 30,
+   "days": 276,
+   "zones_in_play": 5.1,
+   "entries_per_day": 32.5,
+   "hold": 4.2,
+   "hold_random": 4.2,
+   "lift": 0.0,
+   "ci": [
+    -0.089,
+    0.095
+   ],
+   "halves": [
+    -0.03,
+    0.034
+   ]
+  }
+ ]
+}

@@ -31,6 +31,13 @@ def one(day):
                    on=(p[overnight].max(), p[overnight].min()) if overnight.any() else None,
                    asia=(p[asia].max(), p[asia].min()) if asia.any() else None,
                    lon=(p[lon].max(), p[lon].min()) if lon.any() else None)
+    # full Globex day, 1-minute closes from 18:00 (minute 0) to 17:00 (minute 1379)
+    gm = ((hm - 18 * 60) % 1440)
+    gser = pd.Series(p).groupby(gm).last().reindex(range(1380))
+    out["gclose"] = gser.ffill().bfill().to_numpy()
+    out["ghi"] = pd.Series(p).groupby(gm).max().reindex(range(1380)).ffill().bfill().to_numpy()
+    out["glo"] = pd.Series(p).groupby(gm).min().reindex(range(1380)).ffill().bfill().to_numpy()
+    out["gcount"] = pd.Series(p).groupby(gm).size().reindex(range(1380)).fillna(0).to_numpy()
     pickle.dump(out, open(f, "wb"))
     return day
 if __name__ == "__main__":
