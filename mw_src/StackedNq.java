@@ -862,7 +862,6 @@ public class StackedNq extends Study
     TreeMap<Long, Double> qo, qc, xc, qp;
     synchronized (etfFeed.closes) { qo = new TreeMap<>(etfFeed.dailyOpen); qc = new TreeMap<>(etfFeed.daily); qp = new TreeMap<>(etfFeed.pre); }
     synchronized (ndxFeed.closes) { xc = new TreeMap<>(ndxFeed.daily); }
-    if (qo.isEmpty() && qp.isEmpty()) return;
     LocalDate d = Instant.ofEpochMilli(asOf).atZone(ET).toLocalDate();
     for (int back = 0; back < 10; back++, d = d.minusDays(1)) {
       long lockMs = ZonedDateTime.of(d, java.time.LocalTime.of(9, 30), ET).toInstant().toEpochMilli();
@@ -887,28 +886,83 @@ public class StackedNq extends Study
       }
       // 2. fallback: NQ 9:30 open / QQQ official open (older replay days with no pre-market data)
       if (Double.isNaN(r)) {
-        Double q = qo.get(key);
-        if (q == null || q <= 0) continue;
+        Double qq = qo.get(key);
         int i = barAt(ds, lockMs) + 1;
-        if (i < 0 || i >= ds.size()) continue;
-        long st = ds.getStartTime(i);
-        if (st < lockMs || st - lockMs > 5 * 60_000L) continue;
-        double nq = ds.getOpen(i);
-        if (nq <= 0) continue;
-        r = nq / q;
-        how = "locked 9:30 open";
+        if (qq != null && qq > 0 && i >= 0 && i < ds.size()) {
+          long st0 = ds.getStartTime(i);
+          double nq = ds.getOpen(i);
+          if (st0 >= lockMs && st0 - lockMs <= 5 * 60_000L && nq > 0) { r = nq / qq; how = "locked 9:30 open"; }
+        }
       }
-      ratio = r; goodRatio = r;
-      ratioInfo = how + (back > 0 ? " (" + DATE_FMT.format(Instant.ofEpochMilli(key)) + ")" : "");
-      Map.Entry<Long, Double> qy = qc.lowerEntry(key), xy = xc.lowerEntry(key);
-      String nsrc = NSRC_AUTO;
-      if ((NSRC_AUTO.equals(nsrc) || NSRC_WEB.equals(nsrc)) && qy != null && xy != null && xy.getValue() > 0
-          && key - xy.getKey() < 6L * 86_400_000L) {
-        ndxRatio = r * qy.getValue() / xy.getValue();
-        ndxInfo = how;
+      double nr = Double.NaN;
+      if (!Double.isNaN(r)) {
+        Map.Entry<Long, Double> qy = qc.lowerEntry(key), xy = xc.lowerEntry(key);
+        if (qy != null && xy != null && xy.getValue() > 0 && key - xy.getKey() < 6L * 86_400_000L) nr = r * qy.getValue() / xy.getValue();
       }
+      // one lock per day for every chart and timeframe: the best one found (pre-market on 1-minute bars
+      // beats the 9:30-open fallback) is shared and saved, so a 5m / 15m / range chart can't end up
+      // with a slightly different ratio (= every level a few points off) from the 1m chart
+      String lk = etfName + "|" + d;
+      Lock st = sharedLock(lk);
+      int q = Double.isNaN(r) ? -1 : ("locked pre-market".equals(how) ? 2 : (chartIsLinear(ctx) ? 1 : 0));
+      if (q >= 0 && (st == null || q > st.q || (q == st.q && Double.isNaN(st.nr) && !Double.isNaN(nr)))) { st = new Lock(r, nr, q, how); saveLock(lk, st); }
+      if (st == null) continue;
+      ratio = st.r; goodRatio = st.r;
+      ratioInfo = st.how + (back > 0 ? " (" + DATE_FMT.format(Instant.ofEpochMilli(key)) + ")" : "");
+      if (!Double.isNaN(st.nr)) { ndxRatio = st.nr; ndxInfo = st.how; }
       return;
     }
+  }
+
+  // ---- the day's lock, shared by every chart (same JVM) and saved to stacknq_locks.csv
+  static final class Lock
+  {
+    final double r, nr; final int q; final String how;
+    Lock(double r, double nr, int q, String how) { this.r = r; this.nr = nr; this.q = q; this.how = how; }
+  }
+  private static final Map<String, Lock> LOCKS = new java.util.concurrent.ConcurrentHashMap<>();
+  private static boolean locksLoaded = false;
+  private static File locksFile() { return new File(System.getProperty("user.home"), "MotiveWave Extensions" + File.separator + "stacknq_locks.csv"); }
+
+  private static synchronized Lock sharedLock(String key)
+  {
+    if (!locksLoaded) {
+      locksLoaded = true;
+      try {
+        File f = locksFile();
+        if (f.exists()) for (String line : Files.readAllLines(f.toPath(), StandardCharsets.UTF_8)) {
+          String[] p = line.split(",");
+          if (p.length < 6 || p[0].startsWith("#")) continue;
+          LOCKS.put(p[1] + "|" + p[0], new Lock(Double.parseDouble(p[2]), Double.parseDouble(p[3]), Integer.parseInt(p[4]), p[5]));
+        }
+      }
+      catch (Exception ignore) {}
+    }
+    return LOCKS.get(key);
+  }
+
+  private static synchronized void saveLock(String key, Lock l)
+  {
+    LOCKS.put(key, l);
+    try {
+      java.util.TreeMap<String, Lock> all = new java.util.TreeMap<>();
+      for (Map.Entry<String, Lock> e : LOCKS.entrySet()) { String[] k = e.getKey().split("\\|"); all.put(k[1] + "," + k[0], e.getValue()); }
+      StringBuilder sb = new StringBuilder("# date,etf,NQ/ETF,NQ/NDX,quality(2 pre-market 1m, 1 9:30 open),how\n");
+      int skip = Math.max(0, all.size() - 400), i = 0;
+      for (Map.Entry<String, Lock> e : all.entrySet()) {
+        if (i++ < skip) continue;
+        Lock v = e.getValue();
+        sb.append(e.getKey()).append(',').append(v.r).append(',').append(v.nr).append(',').append(v.q).append(',').append(v.how).append('\n');
+      }
+      Files.write(locksFile().toPath(), sb.toString().getBytes(StandardCharsets.UTF_8));
+    }
+    catch (Exception ignore) {}
+  }
+
+  static boolean chartIsLinear(DataContext ctx)
+  {
+    try { BarSize cb = ctx.getChartBarSize(); return cb != null && cb.isLinear(); }
+    catch (Throwable e) { return false; }
   }
 
   /** End time of the chart's last bar. In replay this is the replay time. */
@@ -1390,8 +1444,13 @@ public class StackedNq extends Study
   private volatile List<Level> vpCache = new ArrayList<>();
   private volatile String vpStatus = "";
 
+  private static final Map<String, Object[]> VP_SHARED = new java.util.concurrent.ConcurrentHashMap<>();
+  private static final Map<String, double[]> VP_ON_SHARED = new java.util.concurrent.ConcurrentHashMap<>();
+  private static final java.util.concurrent.atomic.AtomicInteger VP_VER = new java.util.concurrent.atomic.AtomicInteger();
+
   static LocalDate sessionOf(long t) { return Instant.ofEpochMilli(t).atZone(ET).plusHours(6).toLocalDate(); }
 
+  @SuppressWarnings("unchecked")
   private List<Level> vpLevels(DataContext ctx, Settings s)
   {
     DataSeries ds = pairingSeries(ctx);
@@ -1401,10 +1460,12 @@ public class StackedNq extends Study
     LocalDate cur = sessionOf(asOf - 1);
     boolean wOn = s.getBoolean(VP_ON, true), w3 = s.getBoolean(VP_3D, true), w7 = s.getBoolean(VP_7D, true);
     int end = barAt(ds, asOf);
-    String key = cur + "|" + (end / 15) + "|" + wOn + w3 + w7 + "|" + ds.size();
+    String key = cur + "|" + (end / 15) + "|" + wOn + w3 + w7 + "|" + ds.size() + "|" + VP_VER.get();
     if (key.equals(vpKey)) return vpCache;
     // walk back: overnight bars of the current session (before 9:30), and 1-min bars of up to 7 earlier sessions
     TreeMap<LocalDate, Map<Integer, Double>> prof = new TreeMap<>();
+    TreeMap<LocalDate, Long> firstBar = new TreeMap<>();
+    boolean true1m = ds != ctx.getDataSeries() || isOneMinuteChart(ctx), ranOut = true, sawPrev = false;
     double onH = -1e18, onL = 1e18;
     long open930 = ZonedDateTime.of(cur, java.time.LocalTime.of(9, 30), ET).toInstant().toEpochMilli();
     for (int i = Math.max(0, end); i >= 0; i--) {
@@ -1412,10 +1473,13 @@ public class StackedNq extends Study
       if (t >= asOf) continue;
       LocalDate sd = sessionOf(t);
       if (sd.equals(cur)) {
-        if (t < open930) { onH = Math.max(onH, ds.getHigh(i)); onL = Math.min(onL, ds.getLow(i)); }
+        long te = ds.getEndTime(i) > 0 ? ds.getEndTime(i) : t + 60_000L;
+        if (te <= open930) { onH = Math.max(onH, ds.getHigh(i)); onL = Math.min(onL, ds.getLow(i)); }
         continue;
       }
-      if (!prof.containsKey(sd) && prof.size() >= 7) break;
+      sawPrev = true;
+      if (!prof.containsKey(sd) && prof.size() >= 8) { ranOut = false; break; }
+      firstBar.put(sd, t);
       Map<Integer, Double> m = prof.computeIfAbsent(sd, k -> new HashMap<>());
       double h = ds.getHigh(i), l = ds.getLow(i); double v = ds.getVolume(i);
       if (!(v > 0) || !(h >= l)) continue;
@@ -1425,11 +1489,34 @@ public class StackedNq extends Study
     }
     List<double[]> pts = new ArrayList<>();   // {price}
     List<String> names = new ArrayList<>();
-    if (wOn && onH > -1e17) { pts.add(new double[] {onH}); names.add("ON high"); pts.add(new double[] {onL}); names.add("ON low"); }
+    // the oldest day is only used if the data reaches back to its 18:00 start (a half-loaded day
+    // made the 7-day nodes depend on how much history each chart had loaded)
+    if (ranOut && !prof.isEmpty()) {
+      LocalDate old = prof.firstKey();
+      long start = ZonedDateTime.of(old.minusDays(1), java.time.LocalTime.of(18, 0), ET).toInstant().toEpochMilli();
+      if (firstBar.get(old) - start > 30 * 60_000L) prof.remove(old);
+    }
     List<Map<Integer, Double>> days = new ArrayList<>(prof.descendingMap().values());   // newest first
     String miss = "";
-    if (w3) { if (days.size() >= 3) addNodes(sum(days.subList(0, 3)), "3D", pts, names); else miss = " · 3D needs 3 days of 1-min data"; }
-    if (w7) { if (days.size() >= 7) addNodes(sum(days.subList(0, 7)), "7D", pts, names); else miss += " · 7D needs 7 days of 1-min data (" + days.size() + " loaded)"; }
+    // shared by every chart: built only from real 1-minute bars, so 1m, 5m, 15m, range... all show the same levels
+    if (wOn) {
+      long am = asOf / 60_000L;
+      double[] sh = VP_ON_SHARED.get(cur.toString());
+      if (true1m && sawPrev && onH > -1e17) { if (sh == null || am >= (long) sh[2]) { if (sh == null || sh[0] != onH || sh[1] != onL) VP_VER.incrementAndGet(); VP_ON_SHARED.put(cur.toString(), new double[] {onH, onL, am}); } }
+      else if (sh != null) { onH = sh[0]; onL = sh[1]; }
+      // else: no chart has full 1-minute data for tonight; keep this chart's own high / low
+    }
+    if (wOn && onH > -1e17) { pts.add(new double[] {onH}); names.add("ON high"); pts.add(new double[] {onL}); names.add("ON low"); }
+    for (int nd : new int[] {3, 7}) {
+      if (nd == 3 ? !w3 : !w7) continue;
+      String tag = nd + "D", sk = cur + "|" + tag;
+      List<double[]> np = new ArrayList<>(); List<String> nn = new ArrayList<>();
+      if (true1m && days.size() >= nd) { addNodes(sum(days.subList(0, nd)), tag, np, nn); if (!VP_SHARED.containsKey(sk)) VP_VER.incrementAndGet(); VP_SHARED.put(sk, new Object[] {np, nn}); }
+      else if (VP_SHARED.containsKey(sk)) { Object[] o = VP_SHARED.get(sk); np = (List<double[]>) o[0]; nn = (List<String>) o[1]; }
+      else if (days.size() >= nd) addNodes(sum(days.subList(0, nd)), tag, np, nn);   // no 1-minute data anywhere: this chart's bars
+      else { miss += " · " + tag + " needs " + nd + " full days of 1-min data (" + days.size() + " loaded)"; continue; }
+      pts.addAll(np); names.addAll(nn);
+    }
     // merge within 5 pts -> stack (+/-5) or single (+/-2.5), like the NYL zones and the test
     Integer[] idx = new Integer[pts.size()];
     for (int i = 0; i < idx.length; i++) idx[i] = i;
