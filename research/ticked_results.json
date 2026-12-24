@@ -1,0 +1,4146 @@
+{
+ "nq_tape": [
+  {
+   "session": "NY RTH",
+   "set": "0DTE CW 1",
+   "turns": 15,
+   "days": 421,
+   "entries_per_day": 2.8,
+   "lift": 0.015,
+   "ci": [
+    -0.112,
+    0.159
+   ],
+   "halves": [
+    -0.156,
+    0.153
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "0DTE CW 1",
+   "turns": 30,
+   "days": 421,
+   "entries_per_day": 2.8,
+   "lift": -0.018,
+   "ci": [
+    -0.227,
+    0.224
+   ],
+   "halves": [
+    -0.071,
+    0.032
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "0DTE CW 1-3",
+   "turns": 15,
+   "days": 421,
+   "entries_per_day": 7.6,
+   "lift": -0.046,
+   "ci": [
+    -0.116,
+    0.046
+   ],
+   "halves": [
+    -0.022,
+    -0.062
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "0DTE CW 1-3",
+   "turns": 30,
+   "days": 421,
+   "entries_per_day": 7.6,
+   "lift": -0.073,
+   "ci": [
+    -0.199,
+    0.047
+   ],
+   "halves": [
+    0.005,
+    -0.123
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "0DTE PW 1",
+   "turns": 15,
+   "days": 422,
+   "entries_per_day": 1.8,
+   "lift": 0.146,
+   "ci": [
+    -0.015,
+    0.327
+   ],
+   "halves": [
+    0.098,
+    0.154
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "0DTE PW 1",
+   "turns": 30,
+   "days": 422,
+   "entries_per_day": 1.8,
+   "lift": 0.164,
+   "ci": [
+    -0.107,
+    0.477
+   ],
+   "halves": [
+    -0.05,
+    0.235
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "0DTE PW 1-3",
+   "turns": 15,
+   "days": 422,
+   "entries_per_day": 5.2,
+   "lift": 0.055,
+   "ci": [
+    -0.013,
+    0.153
+   ],
+   "halves": [
+    0.075,
+    0.028
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "0DTE PW 1-3",
+   "turns": 30,
+   "days": 422,
+   "entries_per_day": 5.2,
+   "lift": 0.009,
+   "ci": [
+    -0.115,
+    0.18
+   ],
+   "halves": [
+    0.061,
+    -0.038
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "0DTE +VEX 1 / -VEX 1",
+   "turns": 15,
+   "days": 425,
+   "entries_per_day": 4.8,
+   "lift": -0.029,
+   "ci": [
+    -0.119,
+    0.079
+   ],
+   "halves": [
+    -0.021,
+    -0.039
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "0DTE +VEX 1 / -VEX 1",
+   "turns": 30,
+   "days": 425,
+   "entries_per_day": 4.8,
+   "lift": -0.006,
+   "ci": [
+    -0.156,
+    0.159
+   ],
+   "halves": [
+    0.001,
+    -0.018
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "0DTE +CEX 1 / -CEX 1",
+   "turns": 15,
+   "days": 425,
+   "entries_per_day": 4.8,
+   "lift": -0.02,
+   "ci": [
+    -0.107,
+    0.081
+   ],
+   "halves": [
+    -0.019,
+    -0.027
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "0DTE +CEX 1 / -CEX 1",
+   "turns": 30,
+   "days": 425,
+   "entries_per_day": 4.8,
+   "lift": -0.003,
+   "ci": [
+    -0.152,
+    0.152
+   ],
+   "halves": [
+    -0.004,
+    -0.011
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "0DTE call OI 1 / put OI 1",
+   "turns": 15,
+   "days": 425,
+   "entries_per_day": 2.4,
+   "lift": 0.134,
+   "ci": [
+    -0.004,
+    0.303
+   ],
+   "halves": [
+    0.027,
+    0.224
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "0DTE call OI 1 / put OI 1",
+   "turns": 30,
+   "days": 425,
+   "entries_per_day": 2.4,
+   "lift": 0.206,
+   "ci": [
+    -0.065,
+    0.459
+   ],
+   "halves": [
+    -0.156,
+    0.442
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "0DTE call OI 1-3 / put OI 1-3",
+   "turns": 15,
+   "days": 425,
+   "entries_per_day": 6.4,
+   "lift": 0.028,
+   "ci": [
+    -0.053,
+    0.127
+   ],
+   "halves": [
+    -0.062,
+    0.103
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "0DTE call OI 1-3 / put OI 1-3",
+   "turns": 30,
+   "days": 425,
+   "entries_per_day": 6.4,
+   "lift": 0.103,
+   "ci": [
+    -0.058,
+    0.274
+   ],
+   "halves": [
+    0.034,
+    0.151
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "ADTE CW 1",
+   "turns": 15,
+   "days": 425,
+   "entries_per_day": 1.5,
+   "lift": 0.053,
+   "ci": [
+    -0.137,
+    0.263
+   ],
+   "halves": [
+    0.109,
+    0.018
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "ADTE CW 1",
+   "turns": 30,
+   "days": 425,
+   "entries_per_day": 1.5,
+   "lift": 0.083,
+   "ci": [
+    -0.236,
+    0.478
+   ],
+   "halves": [
+    0.457,
+    -0.19
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "ADTE CW 1-3",
+   "turns": 15,
+   "days": 425,
+   "entries_per_day": 3.9,
+   "lift": -0.129,
+   "ci": [
+    -0.244,
+    -0.017
+   ],
+   "halves": [
+    -0.176,
+    -0.083
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "ADTE CW 1-3",
+   "turns": 30,
+   "days": 425,
+   "entries_per_day": 3.9,
+   "lift": -0.168,
+   "ci": [
+    -0.351,
+    0.03
+   ],
+   "halves": [
+    -0.138,
+    -0.179
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "ADTE PW 1",
+   "turns": 15,
+   "days": 425,
+   "entries_per_day": 1.0,
+   "lift": 0.179,
+   "ci": [
+    0.002,
+    0.392
+   ],
+   "halves": [
+    0.358,
+    0.05
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "ADTE PW 1",
+   "turns": 30,
+   "days": 425,
+   "entries_per_day": 1.0,
+   "lift": 0.254,
+   "ci": [
+    -0.069,
+    0.614
+   ],
+   "halves": [
+    0.544,
+    0.079
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "ADTE PW 1-3",
+   "turns": 15,
+   "days": 425,
+   "entries_per_day": 2.5,
+   "lift": 0.113,
+   "ci": [
+    -0.002,
+    0.228
+   ],
+   "halves": [
+    0.201,
+    0.045
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "ADTE PW 1-3",
+   "turns": 30,
+   "days": 425,
+   "entries_per_day": 2.5,
+   "lift": 0.021,
+   "ci": [
+    -0.174,
+    0.245
+   ],
+   "halves": [
+    0.18,
+    -0.081
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "ADTE +VEX 1 / -VEX 1",
+   "turns": 15,
+   "days": 425,
+   "entries_per_day": 1.3,
+   "lift": 0.136,
+   "ci": [
+    -0.04,
+    0.359
+   ],
+   "halves": [
+    0.26,
+    0.063
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "ADTE +VEX 1 / -VEX 1",
+   "turns": 30,
+   "days": 425,
+   "entries_per_day": 1.3,
+   "lift": 0.183,
+   "ci": [
+    -0.097,
+    0.528
+   ],
+   "halves": [
+    0.54,
+    -0.014
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "ADTE +CEX 1 / -CEX 1",
+   "turns": 15,
+   "days": 425,
+   "entries_per_day": 4.2,
+   "lift": -0.035,
+   "ci": [
+    -0.139,
+    0.076
+   ],
+   "halves": [
+    -0.008,
+    -0.049
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "ADTE +CEX 1 / -CEX 1",
+   "turns": 30,
+   "days": 425,
+   "entries_per_day": 4.2,
+   "lift": -0.087,
+   "ci": [
+    -0.252,
+    0.086
+   ],
+   "halves": [
+    -0.064,
+    -0.095
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "ADTE call OI 1 / put OI 1",
+   "turns": 15,
+   "days": 425,
+   "entries_per_day": 1.1,
+   "lift": 0.081,
+   "ci": [
+    -0.087,
+    0.307
+   ],
+   "halves": [
+    0.058,
+    0.076
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "ADTE call OI 1 / put OI 1",
+   "turns": 30,
+   "days": 425,
+   "entries_per_day": 1.1,
+   "lift": 0.19,
+   "ci": [
+    -0.163,
+    0.594
+   ],
+   "halves": [
+    0.416,
+    0.082
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "ADTE call OI 1-3 / put OI 1-3",
+   "turns": 15,
+   "days": 425,
+   "entries_per_day": 2.5,
+   "lift": 0.047,
+   "ci": [
+    -0.078,
+    0.182
+   ],
+   "halves": [
+    0.011,
+    0.07
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "ADTE call OI 1-3 / put OI 1-3",
+   "turns": 30,
+   "days": 425,
+   "entries_per_day": 2.5,
+   "lift": 0.226,
+   "ci": [
+    0.029,
+    0.467
+   ],
+   "halves": [
+    0.467,
+    0.119
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "Max pain",
+   "turns": 15,
+   "days": 425,
+   "entries_per_day": 1.8,
+   "lift": -0.076,
+   "ci": [
+    -0.211,
+    0.066
+   ],
+   "halves": [
+    -0.082,
+    -0.072
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "Max pain",
+   "turns": 30,
+   "days": 425,
+   "entries_per_day": 1.8,
+   "lift": -0.154,
+   "ci": [
+    -0.329,
+    0.091
+   ],
+   "halves": [
+    -0.087,
+    -0.198
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "Gamma flip",
+   "turns": 15,
+   "days": 413,
+   "entries_per_day": 1.4,
+   "lift": -0.106,
+   "ci": [
+    -0.261,
+    0.075
+   ],
+   "halves": [
+    -0.151,
+    -0.07
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "Gamma flip",
+   "turns": 30,
+   "days": 413,
+   "entries_per_day": 1.4,
+   "lift": -0.113,
+   "ci": [
+    -0.365,
+    0.204
+   ],
+   "halves": [
+    -0.079,
+    -0.143
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "0DTE IV peak hi / lo",
+   "turns": 15,
+   "days": 425,
+   "entries_per_day": 0.5,
+   "lift": 0.113,
+   "ci": [
+    -0.129,
+    0.398
+   ],
+   "halves": [
+    0.775,
+    -0.057
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "0DTE IV peak hi / lo",
+   "turns": 30,
+   "days": 425,
+   "entries_per_day": 0.5,
+   "lift": 0.034,
+   "ci": [
+    -0.383,
+    0.561
+   ],
+   "halves": [
+    0.583,
+    -0.098
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "IV edge hi / lo (1-day IV range)",
+   "turns": 15,
+   "days": 425,
+   "entries_per_day": 1.4,
+   "lift": 0.053,
+   "ci": [
+    -0.148,
+    0.261
+   ],
+   "halves": [
+    -0.158,
+    0.315
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "IV edge hi / lo (1-day IV range)",
+   "turns": 30,
+   "days": 425,
+   "entries_per_day": 1.4,
+   "lift": -0.2,
+   "ci": [
+    -0.437,
+    0.076
+   ],
+   "halves": [
+    -0.452,
+    0.08
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "ALL Ticked-style levels (zones)",
+   "turns": 15,
+   "days": 425,
+   "entries_per_day": 24.2,
+   "lift": 0.006,
+   "ci": [
+    -0.032,
+    0.045
+   ],
+   "halves": [
+    0.034,
+    -0.016
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "ALL Ticked-style levels (zones)",
+   "turns": 30,
+   "days": 425,
+   "entries_per_day": 24.2,
+   "lift": -0.048,
+   "ci": [
+    -0.113,
+    0.016
+   ],
+   "halves": [
+    -0.012,
+    -0.073
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "Confluence: 2+ types line up",
+   "turns": 15,
+   "days": 425,
+   "entries_per_day": 14.5,
+   "lift": -0.006,
+   "ci": [
+    -0.051,
+    0.039
+   ],
+   "halves": [
+    0.025,
+    -0.032
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "Confluence: 2+ types line up",
+   "turns": 30,
+   "days": 425,
+   "entries_per_day": 14.5,
+   "lift": -0.061,
+   "ci": [
+    -0.139,
+    0.021
+   ],
+   "halves": [
+    -0.006,
+    -0.099
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "Confluence: 3+ types line up",
+   "turns": 15,
+   "days": 425,
+   "entries_per_day": 8.3,
+   "lift": 0.002,
+   "ci": [
+    -0.055,
+    0.068
+   ],
+   "halves": [
+    0.058,
+    -0.043
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "Confluence: 3+ types line up",
+   "turns": 30,
+   "days": 425,
+   "entries_per_day": 8.3,
+   "lift": -0.062,
+   "ci": [
+    -0.18,
+    0.052
+   ],
+   "halves": [
+    0.024,
+    -0.12
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "Single type only (no confluence)",
+   "turns": 15,
+   "days": 425,
+   "entries_per_day": 9.7,
+   "lift": 0.027,
+   "ci": [
+    -0.039,
+    0.095
+   ],
+   "halves": [
+    0.053,
+    0.009
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "Single type only (no confluence)",
+   "turns": 30,
+   "days": 425,
+   "entries_per_day": 9.7,
+   "lift": -0.026,
+   "ci": [
+    -0.127,
+    0.082
+   ],
+   "halves": [
+    -0.024,
+    -0.025
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "IV walls (QQQ, layer 12)",
+   "turns": 15,
+   "days": 425,
+   "entries_per_day": 20.8,
+   "lift": 0.056,
+   "ci": [
+    0.014,
+    0.103
+   ],
+   "halves": [
+    0.037,
+    0.067
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "IV walls (QQQ, layer 12)",
+   "turns": 30,
+   "days": 425,
+   "entries_per_day": 20.8,
+   "lift": 0.046,
+   "ci": [
+    -0.023,
+    0.116
+   ],
+   "halves": [
+    0.029,
+    0.055
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "Gamma/vanna/charm/OI/IV-wall stack: 2+ of 5 line up",
+   "turns": 15,
+   "days": 425,
+   "entries_per_day": 18.0,
+   "lift": 0.032,
+   "ci": [
+    -0.013,
+    0.08
+   ],
+   "halves": [
+    0.086,
+    -0.011
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "Gamma/vanna/charm/OI/IV-wall stack: 2+ of 5 line up",
+   "turns": 30,
+   "days": 425,
+   "entries_per_day": 18.0,
+   "lift": -0.006,
+   "ci": [
+    -0.077,
+    0.071
+   ],
+   "halves": [
+    0.057,
+    -0.05
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "Gamma/vanna/charm/OI/IV-wall stack: 3+ of 5 line up",
+   "turns": 15,
+   "days": 425,
+   "entries_per_day": 8.0,
+   "lift": 0.031,
+   "ci": [
+    -0.031,
+    0.105
+   ],
+   "halves": [
+    0.113,
+    -0.032
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "Gamma/vanna/charm/OI/IV-wall stack: 3+ of 5 line up",
+   "turns": 30,
+   "days": 425,
+   "entries_per_day": 8.0,
+   "lift": 0.016,
+   "ci": [
+    -0.097,
+    0.128
+   ],
+   "halves": [
+    0.117,
+    -0.054
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "Gamma/vanna/charm/OI/IV-wall stack: 4+ of 5 line up",
+   "turns": 15,
+   "days": 388,
+   "entries_per_day": 4.7,
+   "lift": 0.009,
+   "ci": [
+    -0.069,
+    0.097
+   ],
+   "halves": [
+    0.042,
+    -0.025
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "Gamma/vanna/charm/OI/IV-wall stack: 4+ of 5 line up",
+   "turns": 30,
+   "days": 388,
+   "entries_per_day": 4.7,
+   "lift": -0.042,
+   "ci": [
+    -0.186,
+    0.116
+   ],
+   "halves": [
+    0.075,
+    -0.123
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "Gamma/vanna/charm/OI/IV-wall stack: 5+ of 5 line up",
+   "turns": 15,
+   "days": 157,
+   "entries_per_day": 3.8,
+   "lift": 0.061,
+   "ci": [
+    -0.087,
+    0.217
+   ],
+   "halves": [
+    0.326,
+    -0.137
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "Gamma/vanna/charm/OI/IV-wall stack: 5+ of 5 line up",
+   "turns": 30,
+   "days": 157,
+   "entries_per_day": 3.8,
+   "lift": -0.091,
+   "ci": [
+    -0.31,
+    0.185
+   ],
+   "halves": [
+    0.187,
+    -0.258
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "Same 5 categories, any (no stacking needed)",
+   "turns": 15,
+   "days": 425,
+   "entries_per_day": 32.8,
+   "lift": 0.014,
+   "ci": [
+    -0.015,
+    0.051
+   ],
+   "halves": [
+    0.03,
+    0.003
+   ]
+  },
+  {
+   "session": "NY RTH",
+   "set": "Same 5 categories, any (no stacking needed)",
+   "turns": 30,
+   "days": 425,
+   "entries_per_day": 32.8,
+   "lift": -0.012,
+   "ci": [
+    -0.065,
+    0.042
+   ],
+   "halves": [
+    0.028,
+    -0.038
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "0DTE CW 1",
+   "turns": 15,
+   "days": 412,
+   "entries_per_day": 1.6,
+   "lift": -0.092,
+   "ci": [
+    -0.352,
+    0.183
+   ],
+   "halves": [
+    0.124,
+    -0.238
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "0DTE CW 1",
+   "turns": 30,
+   "days": 412,
+   "entries_per_day": 1.6,
+   "lift": -0.35,
+   "ci": [
+    -0.691,
+    0.147
+   ],
+   "halves": [
+    -0.354,
+    -0.363
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "0DTE CW 1-3",
+   "turns": 15,
+   "days": 412,
+   "entries_per_day": 4.9,
+   "lift": -0.039,
+   "ci": [
+    -0.191,
+    0.117
+   ],
+   "halves": [
+    0.039,
+    -0.076
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "0DTE CW 1-3",
+   "turns": 30,
+   "days": 412,
+   "entries_per_day": 4.9,
+   "lift": 0.001,
+   "ci": [
+    -0.294,
+    0.306
+   ],
+   "halves": [
+    0.005,
+    0.005
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "0DTE PW 1",
+   "turns": 15,
+   "days": 413,
+   "entries_per_day": 1.6,
+   "lift": -0.067,
+   "ci": [
+    -0.284,
+    0.237
+   ],
+   "halves": [
+    -0.263,
+    -0.025
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "0DTE PW 1",
+   "turns": 30,
+   "days": 413,
+   "entries_per_day": 1.6,
+   "lift": 0.022,
+   "ci": [
+    -0.317,
+    0.425
+   ],
+   "halves": [
+    -0.062,
+    0.015
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "0DTE PW 1-3",
+   "turns": 15,
+   "days": 413,
+   "entries_per_day": 3.9,
+   "lift": -0.039,
+   "ci": [
+    -0.183,
+    0.106
+   ],
+   "halves": [
+    -0.129,
+    0.012
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "0DTE PW 1-3",
+   "turns": 30,
+   "days": 413,
+   "entries_per_day": 3.9,
+   "lift": -0.047,
+   "ci": [
+    -0.296,
+    0.226
+   ],
+   "halves": [
+    -0.475,
+    0.148
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "0DTE +VEX 1 / -VEX 1",
+   "turns": 15,
+   "days": 416,
+   "entries_per_day": 3.3,
+   "lift": -0.267,
+   "ci": [
+    -0.408,
+    -0.11
+   ],
+   "halves": [
+    -0.36,
+    -0.143
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "0DTE +VEX 1 / -VEX 1",
+   "turns": 30,
+   "days": 416,
+   "entries_per_day": 3.3,
+   "lift": -0.376,
+   "ci": [
+    -0.595,
+    -0.107
+   ],
+   "halves": [
+    -0.517,
+    -0.218
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "0DTE +CEX 1 / -CEX 1",
+   "turns": 15,
+   "days": 416,
+   "entries_per_day": 3.4,
+   "lift": -0.263,
+   "ci": [
+    -0.403,
+    -0.112
+   ],
+   "halves": [
+    -0.392,
+    -0.127
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "0DTE +CEX 1 / -CEX 1",
+   "turns": 30,
+   "days": 416,
+   "entries_per_day": 3.4,
+   "lift": -0.35,
+   "ci": [
+    -0.557,
+    -0.087
+   ],
+   "halves": [
+    -0.573,
+    -0.145
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "0DTE call OI 1 / put OI 1",
+   "turns": 15,
+   "days": 416,
+   "entries_per_day": 1.6,
+   "lift": -0.102,
+   "ci": [
+    -0.3,
+    0.147
+   ],
+   "halves": [
+    -0.009,
+    -0.182
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "0DTE call OI 1 / put OI 1",
+   "turns": 30,
+   "days": 416,
+   "entries_per_day": 1.6,
+   "lift": -0.159,
+   "ci": [
+    -0.49,
+    0.262
+   ],
+   "halves": [
+    -0.183,
+    -0.21
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "0DTE call OI 1-3 / put OI 1-3",
+   "turns": 15,
+   "days": 416,
+   "entries_per_day": 4.8,
+   "lift": -0.094,
+   "ci": [
+    -0.225,
+    0.054
+   ],
+   "halves": [
+    -0.031,
+    -0.114
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "0DTE call OI 1-3 / put OI 1-3",
+   "turns": 30,
+   "days": 416,
+   "entries_per_day": 4.8,
+   "lift": -0.154,
+   "ci": [
+    -0.368,
+    0.096
+   ],
+   "halves": [
+    -0.152,
+    -0.119
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "ADTE CW 1",
+   "turns": 15,
+   "days": 416,
+   "entries_per_day": 1.0,
+   "lift": 0.096,
+   "ci": [
+    -0.24,
+    0.496
+   ],
+   "halves": [
+    0.087,
+    0.142
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "ADTE CW 1",
+   "turns": 30,
+   "days": 416,
+   "entries_per_day": 1.0,
+   "lift": 0.217,
+   "ci": [
+    -0.388,
+    0.936
+   ],
+   "halves": [
+    -0.219,
+    0.657
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "ADTE CW 1-3",
+   "turns": 15,
+   "days": 416,
+   "entries_per_day": 2.9,
+   "lift": -0.177,
+   "ci": [
+    -0.359,
+    0.051
+   ],
+   "halves": [
+    -0.089,
+    -0.22
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "ADTE CW 1-3",
+   "turns": 30,
+   "days": 416,
+   "entries_per_day": 2.9,
+   "lift": -0.144,
+   "ci": [
+    -0.469,
+    0.24
+   ],
+   "halves": [
+    0.114,
+    -0.252
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "ADTE PW 1",
+   "turns": 15,
+   "days": 416,
+   "entries_per_day": 0.8,
+   "lift": -0.455,
+   "ci": [
+    -0.652,
+    -0.211
+   ],
+   "halves": [
+    -0.445,
+    -0.394
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "ADTE PW 1",
+   "turns": 30,
+   "days": 416,
+   "entries_per_day": 0.8,
+   "lift": -0.414,
+   "ci": [
+    -0.748,
+    0.063
+   ],
+   "halves": [
+    -0.48,
+    -0.301
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "ADTE PW 1-3",
+   "turns": 15,
+   "days": 416,
+   "entries_per_day": 1.9,
+   "lift": -0.052,
+   "ci": [
+    -0.25,
+    0.182
+   ],
+   "halves": [
+    0.018,
+    -0.065
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "ADTE PW 1-3",
+   "turns": 30,
+   "days": 416,
+   "entries_per_day": 1.9,
+   "lift": 0.108,
+   "ci": [
+    -0.223,
+    0.525
+   ],
+   "halves": [
+    0.302,
+    0.051
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "ADTE +VEX 1 / -VEX 1",
+   "turns": 15,
+   "days": 416,
+   "entries_per_day": 1.1,
+   "lift": -0.072,
+   "ci": [
+    -0.268,
+    0.155
+   ],
+   "halves": [
+    0.17,
+    -0.161
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "ADTE +VEX 1 / -VEX 1",
+   "turns": 30,
+   "days": 416,
+   "entries_per_day": 1.1,
+   "lift": 0.036,
+   "ci": [
+    -0.387,
+    0.631
+   ],
+   "halves": [
+    0.01,
+    0.08
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "ADTE +CEX 1 / -CEX 1",
+   "turns": 15,
+   "days": 416,
+   "entries_per_day": 2.9,
+   "lift": -0.18,
+   "ci": [
+    -0.337,
+    0.003
+   ],
+   "halves": [
+    -0.24,
+    -0.131
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "ADTE +CEX 1 / -CEX 1",
+   "turns": 30,
+   "days": 416,
+   "entries_per_day": 2.9,
+   "lift": -0.222,
+   "ci": [
+    -0.488,
+    0.097
+   ],
+   "halves": [
+    -0.44,
+    -0.093
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "ADTE call OI 1 / put OI 1",
+   "turns": 15,
+   "days": 416,
+   "entries_per_day": 0.5,
+   "lift": -0.144,
+   "ci": [
+    -0.519,
+    0.365
+   ],
+   "halves": [
+    -0.181,
+    -0.015
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "ADTE call OI 1 / put OI 1",
+   "turns": 30,
+   "days": 416,
+   "entries_per_day": 0.5,
+   "lift": -0.044,
+   "ci": [
+    -0.588,
+    0.825
+   ],
+   "halves": [
+    -1.0,
+    0.445
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "ADTE call OI 1-3 / put OI 1-3",
+   "turns": 15,
+   "days": 416,
+   "entries_per_day": 2.0,
+   "lift": -0.15,
+   "ci": [
+    -0.345,
+    0.066
+   ],
+   "halves": [
+    0.11,
+    -0.271
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "ADTE call OI 1-3 / put OI 1-3",
+   "turns": 30,
+   "days": 416,
+   "entries_per_day": 2.0,
+   "lift": -0.114,
+   "ci": [
+    -0.41,
+    0.241
+   ],
+   "halves": [
+    -0.052,
+    -0.149
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "Max pain",
+   "turns": 15,
+   "days": 416,
+   "entries_per_day": 1.2,
+   "lift": 0.296,
+   "ci": [
+    0.015,
+    0.688
+   ],
+   "halves": [
+    0.662,
+    0.053
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "Max pain",
+   "turns": 30,
+   "days": 416,
+   "entries_per_day": 1.2,
+   "lift": 0.392,
+   "ci": [
+    -0.138,
+    0.989
+   ],
+   "halves": [
+    1.054,
+    0.017
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "Gamma flip",
+   "turns": 15,
+   "days": 404,
+   "entries_per_day": 1.0,
+   "lift": -0.2,
+   "ci": [
+    -0.534,
+    0.115
+   ],
+   "halves": [
+    -0.256,
+    -0.166
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "Gamma flip",
+   "turns": 30,
+   "days": 404,
+   "entries_per_day": 1.0,
+   "lift": -0.107,
+   "ci": [
+    -0.526,
+    0.464
+   ],
+   "halves": [
+    -0.108,
+    -0.095
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "0DTE IV peak hi / lo",
+   "turns": 15,
+   "days": 416,
+   "entries_per_day": 0.4,
+   "lift": 0.235,
+   "ci": [
+    -0.32,
+    1.174
+   ],
+   "halves": [
+    -0.502,
+    0.466
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "0DTE IV peak hi / lo",
+   "turns": 30,
+   "days": 416,
+   "entries_per_day": 0.4,
+   "lift": 0.239,
+   "ci": [
+    -0.79,
+    1.711
+   ],
+   "halves": [
+    -1.0,
+    0.594
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "IV edge hi / lo (1-day IV range)",
+   "turns": 15,
+   "days": 416,
+   "entries_per_day": 1.7,
+   "lift": 0.027,
+   "ci": [
+    -0.232,
+    0.284
+   ],
+   "halves": [
+    -0.382,
+    0.156
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "IV edge hi / lo (1-day IV range)",
+   "turns": 30,
+   "days": 416,
+   "entries_per_day": 1.7,
+   "lift": -0.106,
+   "ci": [
+    -0.474,
+    0.264
+   ],
+   "halves": [
+    -0.449,
+    -0.013
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "ALL Ticked-style levels (zones)",
+   "turns": 15,
+   "days": 416,
+   "entries_per_day": 16.1,
+   "lift": -0.022,
+   "ci": [
+    -0.087,
+    0.044
+   ],
+   "halves": [
+    -0.09,
+    0.033
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "ALL Ticked-style levels (zones)",
+   "turns": 30,
+   "days": 416,
+   "entries_per_day": 16.1,
+   "lift": -0.035,
+   "ci": [
+    -0.158,
+    0.082
+   ],
+   "halves": [
+    -0.19,
+    0.066
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "Confluence: 2+ types line up",
+   "turns": 15,
+   "days": 416,
+   "entries_per_day": 7.6,
+   "lift": -0.03,
+   "ci": [
+    -0.119,
+    0.06
+   ],
+   "halves": [
+    -0.099,
+    0.024
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "Confluence: 2+ types line up",
+   "turns": 30,
+   "days": 416,
+   "entries_per_day": 7.6,
+   "lift": 0.011,
+   "ci": [
+    -0.15,
+    0.17
+   ],
+   "halves": [
+    -0.159,
+    0.125
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "Confluence: 3+ types line up",
+   "turns": 15,
+   "days": 416,
+   "entries_per_day": 4.8,
+   "lift": -0.131,
+   "ci": [
+    -0.257,
+    -0.01
+   ],
+   "halves": [
+    -0.268,
+    -0.024
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "Confluence: 3+ types line up",
+   "turns": 30,
+   "days": 416,
+   "entries_per_day": 4.8,
+   "lift": -0.127,
+   "ci": [
+    -0.313,
+    0.089
+   ],
+   "halves": [
+    -0.452,
+    0.096
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "Single type only (no confluence)",
+   "turns": 15,
+   "days": 416,
+   "entries_per_day": 8.5,
+   "lift": 0.004,
+   "ci": [
+    -0.108,
+    0.119
+   ],
+   "halves": [
+    -0.047,
+    0.055
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "Single type only (no confluence)",
+   "turns": 30,
+   "days": 416,
+   "entries_per_day": 8.5,
+   "lift": -0.086,
+   "ci": [
+    -0.261,
+    0.098
+   ],
+   "halves": [
+    -0.212,
+    -0.002
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "IV walls (QQQ, layer 12)",
+   "turns": 15,
+   "days": 416,
+   "entries_per_day": 17.0,
+   "lift": 0.007,
+   "ci": [
+    -0.06,
+    0.083
+   ],
+   "halves": [
+    0.125,
+    -0.037
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "IV walls (QQQ, layer 12)",
+   "turns": 30,
+   "days": 416,
+   "entries_per_day": 17.0,
+   "lift": -0.078,
+   "ci": [
+    -0.189,
+    0.053
+   ],
+   "halves": [
+    0.182,
+    -0.167
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "Gamma/vanna/charm/OI/IV-wall stack: 2+ of 5 line up",
+   "turns": 15,
+   "days": 416,
+   "entries_per_day": 10.6,
+   "lift": -0.011,
+   "ci": [
+    -0.096,
+    0.064
+   ],
+   "halves": [
+    -0.036,
+    0.031
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "Gamma/vanna/charm/OI/IV-wall stack: 2+ of 5 line up",
+   "turns": 30,
+   "days": 416,
+   "entries_per_day": 10.6,
+   "lift": -0.028,
+   "ci": [
+    -0.175,
+    0.101
+   ],
+   "halves": [
+    -0.12,
+    0.054
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "Gamma/vanna/charm/OI/IV-wall stack: 3+ of 5 line up",
+   "turns": 15,
+   "days": 416,
+   "entries_per_day": 4.5,
+   "lift": -0.095,
+   "ci": [
+    -0.207,
+    0.023
+   ],
+   "halves": [
+    -0.189,
+    -0.021
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "Gamma/vanna/charm/OI/IV-wall stack: 3+ of 5 line up",
+   "turns": 30,
+   "days": 416,
+   "entries_per_day": 4.5,
+   "lift": -0.113,
+   "ci": [
+    -0.294,
+    0.108
+   ],
+   "halves": [
+    -0.346,
+    0.039
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "Gamma/vanna/charm/OI/IV-wall stack: 4+ of 5 line up",
+   "turns": 15,
+   "days": 380,
+   "entries_per_day": 2.7,
+   "lift": -0.109,
+   "ci": [
+    -0.253,
+    0.036
+   ],
+   "halves": [
+    -0.15,
+    -0.056
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "Gamma/vanna/charm/OI/IV-wall stack: 4+ of 5 line up",
+   "turns": 30,
+   "days": 380,
+   "entries_per_day": 2.7,
+   "lift": -0.173,
+   "ci": [
+    -0.428,
+    0.119
+   ],
+   "halves": [
+    -0.283,
+    -0.081
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "Gamma/vanna/charm/OI/IV-wall stack: 5+ of 5 line up",
+   "turns": 15,
+   "days": 154,
+   "entries_per_day": 2.0,
+   "lift": -0.13,
+   "ci": [
+    -0.382,
+    0.083
+   ],
+   "halves": [
+    -0.056,
+    -0.17
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "Gamma/vanna/charm/OI/IV-wall stack: 5+ of 5 line up",
+   "turns": 30,
+   "days": 154,
+   "entries_per_day": 2.0,
+   "lift": -0.399,
+   "ci": [
+    -0.724,
+    -0.051
+   ],
+   "halves": [
+    -0.348,
+    -0.42
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "Same 5 categories, any (no stacking needed)",
+   "turns": 15,
+   "days": 416,
+   "entries_per_day": 23.4,
+   "lift": -0.018,
+   "ci": [
+    -0.069,
+    0.036
+   ],
+   "halves": [
+    0.019,
+    -0.024
+   ]
+  },
+  {
+   "session": "Asia (yesterday's levels)",
+   "set": "Same 5 categories, any (no stacking needed)",
+   "turns": 30,
+   "days": 416,
+   "entries_per_day": 23.4,
+   "lift": -0.062,
+   "ci": [
+    -0.147,
+    0.028
+   ],
+   "halves": [
+    -0.026,
+    -0.066
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "0DTE CW 1",
+   "turns": 15,
+   "days": 412,
+   "entries_per_day": 1.3,
+   "lift": 0.085,
+   "ci": [
+    -0.164,
+    0.344
+   ],
+   "halves": [
+    -0.29,
+    0.269
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "0DTE CW 1",
+   "turns": 30,
+   "days": 412,
+   "entries_per_day": 1.3,
+   "lift": 0.235,
+   "ci": [
+    -0.28,
+    0.834
+   ],
+   "halves": [
+    -0.47,
+    0.549
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "0DTE CW 1-3",
+   "turns": 15,
+   "days": 412,
+   "entries_per_day": 4.1,
+   "lift": 0.138,
+   "ci": [
+    -0.045,
+    0.326
+   ],
+   "halves": [
+    0.269,
+    0.038
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "0DTE CW 1-3",
+   "turns": 30,
+   "days": 412,
+   "entries_per_day": 4.1,
+   "lift": 0.227,
+   "ci": [
+    -0.087,
+    0.539
+   ],
+   "halves": [
+    0.303,
+    0.151
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "0DTE PW 1",
+   "turns": 15,
+   "days": 413,
+   "entries_per_day": 1.0,
+   "lift": 0.041,
+   "ci": [
+    -0.22,
+    0.363
+   ],
+   "halves": [
+    0.068,
+    0.041
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "0DTE PW 1",
+   "turns": 30,
+   "days": 413,
+   "entries_per_day": 1.0,
+   "lift": -0.088,
+   "ci": [
+    -0.514,
+    0.379
+   ],
+   "halves": [
+    -0.23,
+    0.021
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "0DTE PW 1-3",
+   "turns": 15,
+   "days": 413,
+   "entries_per_day": 3.2,
+   "lift": -0.067,
+   "ci": [
+    -0.21,
+    0.112
+   ],
+   "halves": [
+    0.079,
+    -0.151
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "0DTE PW 1-3",
+   "turns": 30,
+   "days": 413,
+   "entries_per_day": 3.2,
+   "lift": -0.119,
+   "ci": [
+    -0.342,
+    0.172
+   ],
+   "halves": [
+    0.024,
+    -0.205
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "0DTE +VEX 1 / -VEX 1",
+   "turns": 15,
+   "days": 416,
+   "entries_per_day": 2.6,
+   "lift": -0.017,
+   "ci": [
+    -0.19,
+    0.205
+   ],
+   "halves": [
+    -0.048,
+    0.007
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "0DTE +VEX 1 / -VEX 1",
+   "turns": 30,
+   "days": 416,
+   "entries_per_day": 2.6,
+   "lift": -0.175,
+   "ci": [
+    -0.431,
+    0.144
+   ],
+   "halves": [
+    -0.238,
+    -0.131
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "0DTE +CEX 1 / -CEX 1",
+   "turns": 15,
+   "days": 416,
+   "entries_per_day": 2.6,
+   "lift": 0.023,
+   "ci": [
+    -0.155,
+    0.256
+   ],
+   "halves": [
+    -0.032,
+    0.065
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "0DTE +CEX 1 / -CEX 1",
+   "turns": 30,
+   "days": 416,
+   "entries_per_day": 2.6,
+   "lift": -0.134,
+   "ci": [
+    -0.406,
+    0.208
+   ],
+   "halves": [
+    -0.215,
+    -0.079
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "0DTE call OI 1 / put OI 1",
+   "turns": 15,
+   "days": 416,
+   "entries_per_day": 1.3,
+   "lift": -0.093,
+   "ci": [
+    -0.329,
+    0.183
+   ],
+   "halves": [
+    -0.2,
+    -0.031
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "0DTE call OI 1 / put OI 1",
+   "turns": 30,
+   "days": 416,
+   "entries_per_day": 1.3,
+   "lift": -0.204,
+   "ci": [
+    -0.628,
+    0.29
+   ],
+   "halves": [
+    -0.394,
+    -0.062
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "0DTE call OI 1-3 / put OI 1-3",
+   "turns": 15,
+   "days": 416,
+   "entries_per_day": 4.0,
+   "lift": -0.076,
+   "ci": [
+    -0.227,
+    0.081
+   ],
+   "halves": [
+    -0.257,
+    0.014
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "0DTE call OI 1-3 / put OI 1-3",
+   "turns": 30,
+   "days": 416,
+   "entries_per_day": 4.0,
+   "lift": -0.039,
+   "ci": [
+    -0.279,
+    0.252
+   ],
+   "halves": [
+    -0.388,
+    0.143
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "ADTE CW 1",
+   "turns": 15,
+   "days": 416,
+   "entries_per_day": 0.9,
+   "lift": 0.262,
+   "ci": [
+    -0.095,
+    0.669
+   ],
+   "halves": [
+    0.187,
+    0.396
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "ADTE CW 1",
+   "turns": 30,
+   "days": 416,
+   "entries_per_day": 0.9,
+   "lift": -0.198,
+   "ci": [
+    -0.639,
+    0.378
+   ],
+   "halves": [
+    -0.757,
+    0.369
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "ADTE CW 1-3",
+   "turns": 15,
+   "days": 416,
+   "entries_per_day": 2.3,
+   "lift": -0.048,
+   "ci": [
+    -0.259,
+    0.151
+   ],
+   "halves": [
+    0.037,
+    -0.12
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "ADTE CW 1-3",
+   "turns": 30,
+   "days": 416,
+   "entries_per_day": 2.3,
+   "lift": -0.135,
+   "ci": [
+    -0.425,
+    0.196
+   ],
+   "halves": [
+    -0.282,
+    -0.109
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "ADTE PW 1",
+   "turns": 15,
+   "days": 416,
+   "entries_per_day": 0.6,
+   "lift": 0.191,
+   "ci": [
+    -0.233,
+    0.7
+   ],
+   "halves": [
+    -0.178,
+    0.441
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "ADTE PW 1",
+   "turns": 30,
+   "days": 416,
+   "entries_per_day": 0.6,
+   "lift": 0.27,
+   "ci": [
+    -0.369,
+    1.064
+   ],
+   "halves": [
+    -0.119,
+    0.55
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "ADTE PW 1-3",
+   "turns": 15,
+   "days": 416,
+   "entries_per_day": 1.3,
+   "lift": 0.061,
+   "ci": [
+    -0.178,
+    0.382
+   ],
+   "halves": [
+    0.205,
+    -0.02
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "ADTE PW 1-3",
+   "turns": 30,
+   "days": 416,
+   "entries_per_day": 1.3,
+   "lift": -0.055,
+   "ci": [
+    -0.368,
+    0.407
+   ],
+   "halves": [
+    -0.195,
+    0.017
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "ADTE +VEX 1 / -VEX 1",
+   "turns": 15,
+   "days": 416,
+   "entries_per_day": 1.0,
+   "lift": 0.105,
+   "ci": [
+    -0.176,
+    0.479
+   ],
+   "halves": [
+    -0.125,
+    0.082
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "ADTE +VEX 1 / -VEX 1",
+   "turns": 30,
+   "days": 416,
+   "entries_per_day": 1.0,
+   "lift": -0.077,
+   "ci": [
+    -0.479,
+    0.474
+   ],
+   "halves": [
+    -0.192,
+    -0.11
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "ADTE +CEX 1 / -CEX 1",
+   "turns": 15,
+   "days": 416,
+   "entries_per_day": 2.2,
+   "lift": 0.123,
+   "ci": [
+    -0.073,
+    0.358
+   ],
+   "halves": [
+    -0.088,
+    0.247
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "ADTE +CEX 1 / -CEX 1",
+   "turns": 30,
+   "days": 416,
+   "entries_per_day": 2.2,
+   "lift": -0.049,
+   "ci": [
+    -0.334,
+    0.324
+   ],
+   "halves": [
+    -0.409,
+    0.149
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "ADTE call OI 1 / put OI 1",
+   "turns": 15,
+   "days": 416,
+   "entries_per_day": 0.7,
+   "lift": -0.04,
+   "ci": [
+    -0.333,
+    0.356
+   ],
+   "halves": [
+    -0.032,
+    -0.09
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "ADTE call OI 1 / put OI 1",
+   "turns": 30,
+   "days": 416,
+   "entries_per_day": 0.7,
+   "lift": -0.072,
+   "ci": [
+    -0.529,
+    0.661
+   ],
+   "halves": [
+    -0.474,
+    0.097
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "ADTE call OI 1-3 / put OI 1-3",
+   "turns": 15,
+   "days": 416,
+   "entries_per_day": 1.9,
+   "lift": 0.0,
+   "ci": [
+    -0.184,
+    0.255
+   ],
+   "halves": [
+    -0.041,
+    -0.02
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "ADTE call OI 1-3 / put OI 1-3",
+   "turns": 30,
+   "days": 416,
+   "entries_per_day": 1.9,
+   "lift": -0.149,
+   "ci": [
+    -0.436,
+    0.235
+   ],
+   "halves": [
+    -0.392,
+    -0.059
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "Max pain",
+   "turns": 15,
+   "days": 416,
+   "entries_per_day": 1.1,
+   "lift": 0.049,
+   "ci": [
+    -0.196,
+    0.358
+   ],
+   "halves": [
+    0.103,
+    0.038
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "Max pain",
+   "turns": 30,
+   "days": 416,
+   "entries_per_day": 1.1,
+   "lift": -0.09,
+   "ci": [
+    -0.503,
+    0.41
+   ],
+   "halves": [
+    -0.317,
+    0.119
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "Gamma flip",
+   "turns": 15,
+   "days": 404,
+   "entries_per_day": 0.8,
+   "lift": -0.293,
+   "ci": [
+    -0.513,
+    -0.005
+   ],
+   "halves": [
+    -0.253,
+    -0.31
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "Gamma flip",
+   "turns": 30,
+   "days": 404,
+   "entries_per_day": 0.8,
+   "lift": -0.282,
+   "ci": [
+    -0.727,
+    0.369
+   ],
+   "halves": [
+    0.103,
+    -0.459
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "0DTE IV peak hi / lo",
+   "turns": 15,
+   "days": 416,
+   "entries_per_day": 0.4,
+   "lift": 0.148,
+   "ci": [
+    -0.192,
+    0.516
+   ],
+   "halves": [
+    0.578,
+    -0.034
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "0DTE IV peak hi / lo",
+   "turns": 30,
+   "days": 416,
+   "entries_per_day": 0.4,
+   "lift": 0.252,
+   "ci": [
+    -0.538,
+    1.389
+   ],
+   "halves": [
+    1.356,
+    -0.455
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "IV edge hi / lo (1-day IV range)",
+   "turns": 15,
+   "days": 416,
+   "entries_per_day": 1.2,
+   "lift": 0.027,
+   "ci": [
+    -0.203,
+    0.279
+   ],
+   "halves": [
+    0.121,
+    -0.013
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "IV edge hi / lo (1-day IV range)",
+   "turns": 30,
+   "days": 416,
+   "entries_per_day": 1.2,
+   "lift": 0.332,
+   "ci": [
+    -0.18,
+    0.809
+   ],
+   "halves": [
+    0.214,
+    0.434
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "ALL Ticked-style levels (zones)",
+   "turns": 15,
+   "days": 416,
+   "entries_per_day": 13.6,
+   "lift": -0.023,
+   "ci": [
+    -0.085,
+    0.06
+   ],
+   "halves": [
+    -0.017,
+    -0.037
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "ALL Ticked-style levels (zones)",
+   "turns": 30,
+   "days": 416,
+   "entries_per_day": 13.6,
+   "lift": 0.023,
+   "ci": [
+    -0.097,
+    0.146
+   ],
+   "halves": [
+    0.037,
+    0.003
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "Confluence: 2+ types line up",
+   "turns": 15,
+   "days": 416,
+   "entries_per_day": 6.6,
+   "lift": -0.039,
+   "ci": [
+    -0.12,
+    0.069
+   ],
+   "halves": [
+    -0.083,
+    -0.027
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "Confluence: 2+ types line up",
+   "turns": 30,
+   "days": 416,
+   "entries_per_day": 6.6,
+   "lift": 0.017,
+   "ci": [
+    -0.141,
+    0.188
+   ],
+   "halves": [
+    -0.095,
+    0.066
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "Confluence: 3+ types line up",
+   "turns": 15,
+   "days": 416,
+   "entries_per_day": 3.8,
+   "lift": 0.057,
+   "ci": [
+    -0.07,
+    0.215
+   ],
+   "halves": [
+    -0.082,
+    0.126
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "Confluence: 3+ types line up",
+   "turns": 30,
+   "days": 416,
+   "entries_per_day": 3.8,
+   "lift": 0.021,
+   "ci": [
+    -0.202,
+    0.284
+   ],
+   "halves": [
+    -0.252,
+    0.159
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "Single type only (no confluence)",
+   "turns": 15,
+   "days": 416,
+   "entries_per_day": 6.9,
+   "lift": 0.014,
+   "ci": [
+    -0.091,
+    0.125
+   ],
+   "halves": [
+    0.1,
+    -0.038
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "Single type only (no confluence)",
+   "turns": 30,
+   "days": 416,
+   "entries_per_day": 6.9,
+   "lift": 0.048,
+   "ci": [
+    -0.138,
+    0.256
+   ],
+   "halves": [
+    0.258,
+    -0.067
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "IV walls (QQQ, layer 12)",
+   "turns": 15,
+   "days": 416,
+   "entries_per_day": 14.4,
+   "lift": 0.082,
+   "ci": [
+    0.017,
+    0.162
+   ],
+   "halves": [
+    0.116,
+    0.062
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "IV walls (QQQ, layer 12)",
+   "turns": 30,
+   "days": 416,
+   "entries_per_day": 14.4,
+   "lift": 0.086,
+   "ci": [
+    -0.029,
+    0.227
+   ],
+   "halves": [
+    0.243,
+    0.013
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "Gamma/vanna/charm/OI/IV-wall stack: 2+ of 5 line up",
+   "turns": 15,
+   "days": 416,
+   "entries_per_day": 9.0,
+   "lift": -0.042,
+   "ci": [
+    -0.121,
+    0.06
+   ],
+   "halves": [
+    -0.046,
+    -0.055
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "Gamma/vanna/charm/OI/IV-wall stack: 2+ of 5 line up",
+   "turns": 30,
+   "days": 416,
+   "entries_per_day": 9.0,
+   "lift": -0.043,
+   "ci": [
+    -0.178,
+    0.122
+   ],
+   "halves": [
+    0.024,
+    -0.096
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "Gamma/vanna/charm/OI/IV-wall stack: 3+ of 5 line up",
+   "turns": 15,
+   "days": 416,
+   "entries_per_day": 4.0,
+   "lift": -0.064,
+   "ci": [
+    -0.185,
+    0.108
+   ],
+   "halves": [
+    -0.197,
+    0.01
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "Gamma/vanna/charm/OI/IV-wall stack: 3+ of 5 line up",
+   "turns": 30,
+   "days": 416,
+   "entries_per_day": 4.0,
+   "lift": -0.109,
+   "ci": [
+    -0.299,
+    0.157
+   ],
+   "halves": [
+    -0.349,
+    0.028
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "Gamma/vanna/charm/OI/IV-wall stack: 4+ of 5 line up",
+   "turns": 15,
+   "days": 380,
+   "entries_per_day": 2.5,
+   "lift": -0.137,
+   "ci": [
+    -0.266,
+    0.024
+   ],
+   "halves": [
+    -0.306,
+    -0.047
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "Gamma/vanna/charm/OI/IV-wall stack: 4+ of 5 line up",
+   "turns": 30,
+   "days": 380,
+   "entries_per_day": 2.5,
+   "lift": -0.261,
+   "ci": [
+    -0.452,
+    0.003
+   ],
+   "halves": [
+    -0.531,
+    -0.111
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "Gamma/vanna/charm/OI/IV-wall stack: 5+ of 5 line up",
+   "turns": 15,
+   "days": 154,
+   "entries_per_day": 2.3,
+   "lift": 0.116,
+   "ci": [
+    -0.127,
+    0.384
+   ],
+   "halves": [
+    -0.209,
+    0.283
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "Gamma/vanna/charm/OI/IV-wall stack: 5+ of 5 line up",
+   "turns": 30,
+   "days": 154,
+   "entries_per_day": 2.3,
+   "lift": -0.02,
+   "ci": [
+    -0.429,
+    0.433
+   ],
+   "halves": [
+    -0.564,
+    0.332
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "Same 5 categories, any (no stacking needed)",
+   "turns": 15,
+   "days": 416,
+   "entries_per_day": 19.8,
+   "lift": 0.006,
+   "ci": [
+    -0.05,
+    0.073
+   ],
+   "halves": [
+    -0.019,
+    0.012
+   ]
+  },
+  {
+   "session": "London (yesterday's levels)",
+   "set": "Same 5 categories, any (no stacking needed)",
+   "turns": 30,
+   "days": 416,
+   "entries_per_day": 19.8,
+   "lift": 0.004,
+   "ci": [
+    -0.081,
+    0.102
+   ],
+   "halves": [
+    0.056,
+    -0.029
+   ]
+  }
+ ],
+ "qqq_path": [
+  {
+   "set": "0DTE CW 1",
+   "turns": "t15",
+   "zones_in_play": 0.6,
+   "capture": 0.8,
+   "capture_shifted": 0.7,
+   "cap_lift": 1.054,
+   "cap_lift_ci": [
+    0.926,
+    1.198
+   ],
+   "precision": 15.88,
+   "precision_shifted": 15.94,
+   "prec_lift": 0.996,
+   "prec_lift_ci": [
+    0.885,
+    1.139
+   ],
+   "prec_lift_y1": 0.851,
+   "prec_lift_y2": 1.172
+  },
+  {
+   "set": "0DTE CW 1",
+   "turns": "t30",
+   "zones_in_play": 0.6,
+   "capture": 0.7,
+   "capture_shifted": 0.7,
+   "cap_lift": 1.032,
+   "cap_lift_ci": [
+    0.846,
+    1.222
+   ],
+   "precision": 6.72,
+   "precision_shifted": 6.89,
+   "prec_lift": 0.975,
+   "prec_lift_ci": [
+    0.793,
+    1.152
+   ],
+   "prec_lift_y1": 0.713,
+   "prec_lift_y2": 1.262
+  },
+  {
+   "set": "0DTE CW 1-3",
+   "turns": "t15",
+   "zones_in_play": 1.7,
+   "capture": 2.0,
+   "capture_shifted": 1.9,
+   "cap_lift": 1.05,
+   "cap_lift_ci": [
+    0.981,
+    1.122
+   ],
+   "precision": 15.47,
+   "precision_shifted": 15.56,
+   "prec_lift": 0.994,
+   "prec_lift_ci": [
+    0.928,
+    1.066
+   ],
+   "prec_lift_y1": 0.914,
+   "prec_lift_y2": 1.075
+  },
+  {
+   "set": "0DTE CW 1-3",
+   "turns": "t30",
+   "zones_in_play": 1.7,
+   "capture": 1.8,
+   "capture_shifted": 1.8,
+   "cap_lift": 0.992,
+   "cap_lift_ci": [
+    0.877,
+    1.109
+   ],
+   "precision": 6.23,
+   "precision_shifted": 6.64,
+   "prec_lift": 0.939,
+   "prec_lift_ci": [
+    0.822,
+    1.052
+   ],
+   "prec_lift_y1": 0.791,
+   "prec_lift_y2": 1.074
+  },
+  {
+   "set": "0DTE PW 1",
+   "turns": "t15",
+   "zones_in_play": 0.5,
+   "capture": 0.6,
+   "capture_shifted": 0.7,
+   "cap_lift": 0.872,
+   "cap_lift_ci": [
+    0.753,
+    0.988
+   ],
+   "precision": 18.56,
+   "precision_shifted": 19.59,
+   "prec_lift": 0.947,
+   "prec_lift_ci": [
+    0.822,
+    1.081
+   ],
+   "prec_lift_y1": 0.78,
+   "prec_lift_y2": 1.146
+  },
+  {
+   "set": "0DTE PW 1",
+   "turns": "t30",
+   "zones_in_play": 0.5,
+   "capture": 0.6,
+   "capture_shifted": 0.7,
+   "cap_lift": 0.807,
+   "cap_lift_ci": [
+    0.666,
+    0.955
+   ],
+   "precision": 8.22,
+   "precision_shifted": 9.38,
+   "prec_lift": 0.877,
+   "prec_lift_ci": [
+    0.731,
+    1.056
+   ],
+   "prec_lift_y1": 0.688,
+   "prec_lift_y2": 1.103
+  },
+  {
+   "set": "0DTE PW 1-3",
+   "turns": "t15",
+   "zones_in_play": 1.5,
+   "capture": 1.9,
+   "capture_shifted": 1.9,
+   "cap_lift": 0.969,
+   "cap_lift_ci": [
+    0.893,
+    1.038
+   ],
+   "precision": 19.5,
+   "precision_shifted": 19.14,
+   "prec_lift": 1.019,
+   "prec_lift_ci": [
+    0.946,
+    1.087
+   ],
+   "prec_lift_y1": 0.937,
+   "prec_lift_y2": 1.095
+  },
+  {
+   "set": "0DTE PW 1-3",
+   "turns": "t30",
+   "zones_in_play": 1.5,
+   "capture": 2.0,
+   "capture_shifted": 2.0,
+   "cap_lift": 0.994,
+   "cap_lift_ci": [
+    0.898,
+    1.103
+   ],
+   "precision": 9.46,
+   "precision_shifted": 9.05,
+   "prec_lift": 1.045,
+   "prec_lift_ci": [
+    0.938,
+    1.16
+   ],
+   "prec_lift_y1": 0.98,
+   "prec_lift_y2": 1.106
+  },
+  {
+   "set": "0DTE +VEX 1 / -VEX 1",
+   "turns": "t15",
+   "zones_in_play": 1.1,
+   "capture": 1.3,
+   "capture_shifted": 1.4,
+   "cap_lift": 0.911,
+   "cap_lift_ci": [
+    0.822,
+    1.009
+   ],
+   "precision": 14.97,
+   "precision_shifted": 16.86,
+   "prec_lift": 0.888,
+   "prec_lift_ci": [
+    0.806,
+    0.988
+   ],
+   "prec_lift_y1": 0.813,
+   "prec_lift_y2": 0.964
+  },
+  {
+   "set": "0DTE +VEX 1 / -VEX 1",
+   "turns": "t30",
+   "zones_in_play": 1.1,
+   "capture": 1.2,
+   "capture_shifted": 1.4,
+   "cap_lift": 0.86,
+   "cap_lift_ci": [
+    0.752,
+    0.978
+   ],
+   "precision": 6.51,
+   "precision_shifted": 7.76,
+   "prec_lift": 0.838,
+   "prec_lift_ci": [
+    0.721,
+    0.971
+   ],
+   "prec_lift_y1": 0.731,
+   "prec_lift_y2": 0.943
+  },
+  {
+   "set": "0DTE +CEX 1 / -CEX 1",
+   "turns": "t15",
+   "zones_in_play": 1.1,
+   "capture": 1.3,
+   "capture_shifted": 1.4,
+   "cap_lift": 0.914,
+   "cap_lift_ci": [
+    0.834,
+    1.0
+   ],
+   "precision": 14.94,
+   "precision_shifted": 16.97,
+   "prec_lift": 0.88,
+   "prec_lift_ci": [
+    0.792,
+    0.966
+   ],
+   "prec_lift_y1": 0.82,
+   "prec_lift_y2": 0.939
+  },
+  {
+   "set": "0DTE +CEX 1 / -CEX 1",
+   "turns": "t30",
+   "zones_in_play": 1.1,
+   "capture": 1.2,
+   "capture_shifted": 1.4,
+   "cap_lift": 0.859,
+   "cap_lift_ci": [
+    0.734,
+    0.997
+   ],
+   "precision": 6.47,
+   "precision_shifted": 7.82,
+   "prec_lift": 0.827,
+   "prec_lift_ci": [
+    0.711,
+    0.96
+   ],
+   "prec_lift_y1": 0.748,
+   "prec_lift_y2": 0.9
+  },
+  {
+   "set": "0DTE call OI 1 / put OI 1",
+   "turns": "t15",
+   "zones_in_play": 0.5,
+   "capture": 0.7,
+   "capture_shifted": 0.7,
+   "cap_lift": 1.027,
+   "cap_lift_ci": [
+    0.887,
+    1.167
+   ],
+   "precision": 17.76,
+   "precision_shifted": 17.76,
+   "prec_lift": 1.0,
+   "prec_lift_ci": [
+    0.883,
+    1.131
+   ],
+   "prec_lift_y1": 0.783,
+   "prec_lift_y2": 1.212
+  },
+  {
+   "set": "0DTE call OI 1 / put OI 1",
+   "turns": "t30",
+   "zones_in_play": 0.5,
+   "capture": 0.6,
+   "capture_shifted": 0.7,
+   "cap_lift": 0.95,
+   "cap_lift_ci": [
+    0.781,
+    1.126
+   ],
+   "precision": 7.38,
+   "precision_shifted": 7.99,
+   "prec_lift": 0.924,
+   "prec_lift_ci": [
+    0.744,
+    1.124
+   ],
+   "prec_lift_y1": 0.675,
+   "prec_lift_y2": 1.164
+  },
+  {
+   "set": "0DTE call OI 1-3 / put OI 1-3",
+   "turns": "t15",
+   "zones_in_play": 1.5,
+   "capture": 1.8,
+   "capture_shifted": 1.8,
+   "cap_lift": 0.963,
+   "cap_lift_ci": [
+    0.89,
+    1.043
+   ],
+   "precision": 16.15,
+   "precision_shifted": 16.94,
+   "prec_lift": 0.953,
+   "prec_lift_ci": [
+    0.875,
+    1.028
+   ],
+   "prec_lift_y1": 0.819,
+   "prec_lift_y2": 1.117
+  },
+  {
+   "set": "0DTE call OI 1-3 / put OI 1-3",
+   "turns": "t30",
+   "zones_in_play": 1.5,
+   "capture": 1.6,
+   "capture_shifted": 1.8,
+   "cap_lift": 0.895,
+   "cap_lift_ci": [
+    0.793,
+    1.005
+   ],
+   "precision": 6.87,
+   "precision_shifted": 7.75,
+   "prec_lift": 0.885,
+   "prec_lift_ci": [
+    0.771,
+    1.004
+   ],
+   "prec_lift_y1": 0.678,
+   "prec_lift_y2": 1.126
+  },
+  {
+   "set": "ADTE CW 1",
+   "turns": "t15",
+   "zones_in_play": 0.3,
+   "capture": 0.3,
+   "capture_shifted": 0.4,
+   "cap_lift": 0.897,
+   "cap_lift_ci": [
+    0.738,
+    1.065
+   ],
+   "precision": 12.5,
+   "precision_shifted": 14.86,
+   "prec_lift": 0.841,
+   "prec_lift_ci": [
+    0.676,
+    1.008
+   ],
+   "prec_lift_y1": 0.678,
+   "prec_lift_y2": 1.052
+  },
+  {
+   "set": "ADTE CW 1",
+   "turns": "t30",
+   "zones_in_play": 0.3,
+   "capture": 0.2,
+   "capture_shifted": 0.3,
+   "cap_lift": 0.753,
+   "cap_lift_ci": [
+    0.548,
+    0.95
+   ],
+   "precision": 4.35,
+   "precision_shifted": 6.16,
+   "prec_lift": 0.706,
+   "prec_lift_ci": [
+    0.526,
+    0.907
+   ],
+   "prec_lift_y1": 0.502,
+   "prec_lift_y2": 0.959
+  },
+  {
+   "set": "ADTE CW 1-3",
+   "turns": "t15",
+   "zones_in_play": 0.8,
+   "capture": 1.0,
+   "capture_shifted": 0.9,
+   "cap_lift": 1.116,
+   "cap_lift_ci": [
+    0.994,
+    1.237
+   ],
+   "precision": 14.63,
+   "precision_shifted": 15.0,
+   "prec_lift": 0.975,
+   "prec_lift_ci": [
+    0.862,
+    1.104
+   ],
+   "prec_lift_y1": 0.916,
+   "prec_lift_y2": 1.047
+  },
+  {
+   "set": "ADTE CW 1-3",
+   "turns": "t30",
+   "zones_in_play": 0.8,
+   "capture": 0.8,
+   "capture_shifted": 0.8,
+   "cap_lift": 1.057,
+   "cap_lift_ci": [
+    0.891,
+    1.219
+   ],
+   "precision": 5.62,
+   "precision_shifted": 6.08,
+   "prec_lift": 0.924,
+   "prec_lift_ci": [
+    0.78,
+    1.084
+   ],
+   "prec_lift_y1": 0.841,
+   "prec_lift_y2": 1.012
+  },
+  {
+   "set": "ADTE PW 1",
+   "turns": "t15",
+   "zones_in_play": 0.3,
+   "capture": 0.3,
+   "capture_shifted": 0.4,
+   "cap_lift": 0.854,
+   "cap_lift_ci": [
+    0.7,
+    1.022
+   ],
+   "precision": 19.38,
+   "precision_shifted": 19.97,
+   "prec_lift": 0.971,
+   "prec_lift_ci": [
+    0.807,
+    1.161
+   ],
+   "prec_lift_y1": 0.821,
+   "prec_lift_y2": 1.104
+  },
+  {
+   "set": "ADTE PW 1",
+   "turns": "t30",
+   "zones_in_play": 0.3,
+   "capture": 0.4,
+   "capture_shifted": 0.4,
+   "cap_lift": 0.888,
+   "cap_lift_ci": [
+    0.692,
+    1.073
+   ],
+   "precision": 9.69,
+   "precision_shifted": 9.6,
+   "prec_lift": 1.01,
+   "prec_lift_ci": [
+    0.792,
+    1.258
+   ],
+   "prec_lift_y1": 0.688,
+   "prec_lift_y2": 1.291
+  },
+  {
+   "set": "ADTE PW 1-3",
+   "turns": "t15",
+   "zones_in_play": 0.7,
+   "capture": 0.9,
+   "capture_shifted": 1.0,
+   "cap_lift": 0.933,
+   "cap_lift_ci": [
+    0.824,
+    1.037
+   ],
+   "precision": 20.34,
+   "precision_shifted": 20.55,
+   "prec_lift": 0.99,
+   "prec_lift_ci": [
+    0.88,
+    1.088
+   ],
+   "prec_lift_y1": 0.952,
+   "prec_lift_y2": 1.032
+  },
+  {
+   "set": "ADTE PW 1-3",
+   "turns": "t30",
+   "zones_in_play": 0.7,
+   "capture": 0.9,
+   "capture_shifted": 1.0,
+   "cap_lift": 0.943,
+   "cap_lift_ci": [
+    0.822,
+    1.086
+   ],
+   "precision": 9.64,
+   "precision_shifted": 9.63,
+   "prec_lift": 1.001,
+   "prec_lift_ci": [
+    0.856,
+    1.166
+   ],
+   "prec_lift_y1": 0.963,
+   "prec_lift_y2": 1.044
+  },
+  {
+   "set": "ADTE +VEX 1 / -VEX 1",
+   "turns": "t15",
+   "zones_in_play": 0.4,
+   "capture": 0.4,
+   "capture_shifted": 0.5,
+   "cap_lift": 0.806,
+   "cap_lift_ci": [
+    0.677,
+    0.954
+   ],
+   "precision": 14.43,
+   "precision_shifted": 17.83,
+   "prec_lift": 0.809,
+   "prec_lift_ci": [
+    0.649,
+    0.98
+   ],
+   "prec_lift_y1": 0.768,
+   "prec_lift_y2": 0.851
+  },
+  {
+   "set": "ADTE +VEX 1 / -VEX 1",
+   "turns": "t30",
+   "zones_in_play": 0.4,
+   "capture": 0.3,
+   "capture_shifted": 0.5,
+   "cap_lift": 0.696,
+   "cap_lift_ci": [
+    0.515,
+    0.908
+   ],
+   "precision": 5.74,
+   "precision_shifted": 8.22,
+   "prec_lift": 0.698,
+   "prec_lift_ci": [
+    0.487,
+    0.93
+   ],
+   "prec_lift_y1": 0.6,
+   "prec_lift_y2": 0.801
+  },
+  {
+   "set": "ADTE +CEX 1 / -CEX 1",
+   "turns": "t15",
+   "zones_in_play": 1.0,
+   "capture": 1.1,
+   "capture_shifted": 1.2,
+   "cap_lift": 0.91,
+   "cap_lift_ci": [
+    0.824,
+    1.002
+   ],
+   "precision": 14.45,
+   "precision_shifted": 17.13,
+   "prec_lift": 0.844,
+   "prec_lift_ci": [
+    0.766,
+    0.932
+   ],
+   "prec_lift_y1": 0.752,
+   "prec_lift_y2": 0.933
+  },
+  {
+   "set": "ADTE +CEX 1 / -CEX 1",
+   "turns": "t30",
+   "zones_in_play": 1.0,
+   "capture": 1.0,
+   "capture_shifted": 1.2,
+   "cap_lift": 0.832,
+   "cap_lift_ci": [
+    0.711,
+    0.967
+   ],
+   "precision": 6.05,
+   "precision_shifted": 7.84,
+   "prec_lift": 0.771,
+   "prec_lift_ci": [
+    0.654,
+    0.921
+   ],
+   "prec_lift_y1": 0.715,
+   "prec_lift_y2": 0.823
+  },
+  {
+   "set": "ADTE call OI 1 / put OI 1",
+   "turns": "t15",
+   "zones_in_play": 0.2,
+   "capture": 0.3,
+   "capture_shifted": 0.3,
+   "cap_lift": 1.168,
+   "cap_lift_ci": [
+    0.972,
+    1.393
+   ],
+   "precision": 19.14,
+   "precision_shifted": 18.41,
+   "prec_lift": 1.04,
+   "prec_lift_ci": [
+    0.84,
+    1.267
+   ],
+   "prec_lift_y1": 0.837,
+   "prec_lift_y2": 1.307
+  },
+  {
+   "set": "ADTE call OI 1 / put OI 1",
+   "turns": "t30",
+   "zones_in_play": 0.2,
+   "capture": 0.3,
+   "capture_shifted": 0.3,
+   "cap_lift": 1.17,
+   "cap_lift_ci": [
+    0.898,
+    1.443
+   ],
+   "precision": 8.64,
+   "precision_shifted": 8.3,
+   "prec_lift": 1.042,
+   "prec_lift_ci": [
+    0.774,
+    1.369
+   ],
+   "prec_lift_y1": 0.639,
+   "prec_lift_y2": 1.549
+  },
+  {
+   "set": "ADTE call OI 1-3 / put OI 1-3",
+   "turns": "t15",
+   "zones_in_play": 0.7,
+   "capture": 0.8,
+   "capture_shifted": 0.8,
+   "cap_lift": 1.07,
+   "cap_lift_ci": [
+    0.947,
+    1.192
+   ],
+   "precision": 19.1,
+   "precision_shifted": 17.81,
+   "prec_lift": 1.072,
+   "prec_lift_ci": [
+    0.944,
+    1.208
+   ],
+   "prec_lift_y1": 0.854,
+   "prec_lift_y2": 1.293
+  },
+  {
+   "set": "ADTE call OI 1-3 / put OI 1-3",
+   "turns": "t30",
+   "zones_in_play": 0.7,
+   "capture": 0.8,
+   "capture_shifted": 0.8,
+   "cap_lift": 1.026,
+   "cap_lift_ci": [
+    0.831,
+    1.224
+   ],
+   "precision": 8.27,
+   "precision_shifted": 8.04,
+   "prec_lift": 1.028,
+   "prec_lift_ci": [
+    0.826,
+    1.222
+   ],
+   "prec_lift_y1": 0.576,
+   "prec_lift_y2": 1.511
+  },
+  {
+   "set": "Max pain",
+   "turns": "t15",
+   "zones_in_play": 0.5,
+   "capture": 0.6,
+   "capture_shifted": 0.6,
+   "cap_lift": 0.964,
+   "cap_lift_ci": [
+    0.835,
+    1.101
+   ],
+   "precision": 16.84,
+   "precision_shifted": 18.9,
+   "prec_lift": 0.891,
+   "prec_lift_ci": [
+    0.782,
+    1.012
+   ],
+   "prec_lift_y1": 0.797,
+   "prec_lift_y2": 1.0
+  },
+  {
+   "set": "Max pain",
+   "turns": "t30",
+   "zones_in_play": 0.5,
+   "capture": 0.6,
+   "capture_shifted": 0.6,
+   "cap_lift": 1.084,
+   "cap_lift_ci": [
+    0.854,
+    1.298
+   ],
+   "precision": 8.16,
+   "precision_shifted": 8.15,
+   "prec_lift": 1.002,
+   "prec_lift_ci": [
+    0.8,
+    1.226
+   ],
+   "prec_lift_y1": 0.757,
+   "prec_lift_y2": 1.28
+  },
+  {
+   "set": "Gamma flip",
+   "turns": "t15",
+   "zones_in_play": 0.4,
+   "capture": 0.5,
+   "capture_shifted": 0.5,
+   "cap_lift": 0.949,
+   "cap_lift_ci": [
+    0.792,
+    1.109
+   ],
+   "precision": 17.4,
+   "precision_shifted": 17.91,
+   "prec_lift": 0.972,
+   "prec_lift_ci": [
+    0.817,
+    1.126
+   ],
+   "prec_lift_y1": 1.103,
+   "prec_lift_y2": 0.834
+  },
+  {
+   "set": "Gamma flip",
+   "turns": "t30",
+   "zones_in_play": 0.4,
+   "capture": 0.4,
+   "capture_shifted": 0.5,
+   "cap_lift": 0.96,
+   "cap_lift_ci": [
+    0.749,
+    1.174
+   ],
+   "precision": 7.67,
+   "precision_shifted": 7.81,
+   "prec_lift": 0.982,
+   "prec_lift_ci": [
+    0.745,
+    1.242
+   ],
+   "prec_lift_y1": 1.13,
+   "prec_lift_y2": 0.834
+  },
+  {
+   "set": "0DTE IV peak hi / lo",
+   "turns": "t15",
+   "zones_in_play": 0.2,
+   "capture": 0.2,
+   "capture_shifted": 0.2,
+   "cap_lift": 0.804,
+   "cap_lift_ci": [
+    0.603,
+    0.971
+   ],
+   "precision": 17.41,
+   "precision_shifted": 19.04,
+   "prec_lift": 0.914,
+   "prec_lift_ci": [
+    0.726,
+    1.099
+   ],
+   "prec_lift_y1": 0.833,
+   "prec_lift_y2": 0.949
+  },
+  {
+   "set": "0DTE IV peak hi / lo",
+   "turns": "t30",
+   "zones_in_play": 0.2,
+   "capture": 0.1,
+   "capture_shifted": 0.2,
+   "cap_lift": 0.622,
+   "cap_lift_ci": [
+    0.395,
+    0.907
+   ],
+   "precision": 6.67,
+   "precision_shifted": 9.43,
+   "prec_lift": 0.707,
+   "prec_lift_ci": [
+    0.47,
+    0.999
+   ],
+   "prec_lift_y1": 0.855,
+   "prec_lift_y2": 0.697
+  },
+  {
+   "set": "IV edge hi / lo (1-day IV range)",
+   "turns": "t15",
+   "zones_in_play": 0.4,
+   "capture": 0.4,
+   "capture_shifted": 0.4,
+   "cap_lift": 0.9,
+   "cap_lift_ci": [
+    0.773,
+    1.048
+   ],
+   "precision": 13.41,
+   "precision_shifted": 17.01,
+   "prec_lift": 0.788,
+   "prec_lift_ci": [
+    0.676,
+    0.932
+   ],
+   "prec_lift_y1": 0.759,
+   "prec_lift_y2": 0.827
+  },
+  {
+   "set": "IV edge hi / lo (1-day IV range)",
+   "turns": "t30",
+   "zones_in_play": 0.4,
+   "capture": 0.2,
+   "capture_shifted": 0.4,
+   "cap_lift": 0.589,
+   "cap_lift_ci": [
+    0.442,
+    0.761
+   ],
+   "precision": 4.04,
+   "precision_shifted": 7.82,
+   "prec_lift": 0.516,
+   "prec_lift_ci": [
+    0.373,
+    0.671
+   ],
+   "prec_lift_y1": 0.538,
+   "prec_lift_y2": 0.476
+  },
+  {
+   "set": "ALL Ticked-style levels (zones)",
+   "turns": "t15",
+   "zones_in_play": 5.0,
+   "capture": 8.9,
+   "capture_shifted": 9.1,
+   "cap_lift": 0.973,
+   "cap_lift_ci": [
+    0.943,
+    1.004
+   ],
+   "precision": 19.66,
+   "precision_shifted": 20.7,
+   "prec_lift": 0.95,
+   "prec_lift_ci": [
+    0.923,
+    0.978
+   ],
+   "prec_lift_y1": 0.906,
+   "prec_lift_y2": 0.995
+  },
+  {
+   "set": "ALL Ticked-style levels (zones)",
+   "turns": "t30",
+   "zones_in_play": 5.0,
+   "capture": 8.3,
+   "capture_shifted": 8.8,
+   "cap_lift": 0.944,
+   "cap_lift_ci": [
+    0.904,
+    0.999
+   ],
+   "precision": 8.55,
+   "precision_shifted": 9.29,
+   "prec_lift": 0.921,
+   "prec_lift_ci": [
+    0.879,
+    0.972
+   ],
+   "prec_lift_y1": 0.87,
+   "prec_lift_y2": 0.972
+  },
+  {
+   "set": "Confluence: 2+ types line up",
+   "turns": "t15",
+   "zones_in_play": 2.4,
+   "capture": 5.6,
+   "capture_shifted": 5.9,
+   "cap_lift": 0.958,
+   "cap_lift_ci": [
+    0.92,
+    0.998
+   ],
+   "precision": 21.27,
+   "precision_shifted": 22.92,
+   "prec_lift": 0.928,
+   "prec_lift_ci": [
+    0.889,
+    0.966
+   ],
+   "prec_lift_y1": 0.874,
+   "prec_lift_y2": 0.985
+  },
+  {
+   "set": "Confluence: 2+ types line up",
+   "turns": "t30",
+   "zones_in_play": 2.4,
+   "capture": 5.3,
+   "capture_shifted": 5.6,
+   "cap_lift": 0.942,
+   "cap_lift_ci": [
+    0.881,
+    1.007
+   ],
+   "precision": 9.32,
+   "precision_shifted": 10.22,
+   "prec_lift": 0.912,
+   "prec_lift_ci": [
+    0.85,
+    0.982
+   ],
+   "prec_lift_y1": 0.84,
+   "prec_lift_y2": 0.986
+  },
+  {
+   "set": "Confluence: 3+ types line up",
+   "turns": "t15",
+   "zones_in_play": 1.3,
+   "capture": 3.3,
+   "capture_shifted": 3.4,
+   "cap_lift": 0.971,
+   "cap_lift_ci": [
+    0.914,
+    1.03
+   ],
+   "precision": 21.66,
+   "precision_shifted": 23.11,
+   "prec_lift": 0.937,
+   "prec_lift_ci": [
+    0.886,
+    0.99
+   ],
+   "prec_lift_y1": 0.856,
+   "prec_lift_y2": 1.015
+  },
+  {
+   "set": "Confluence: 3+ types line up",
+   "turns": "t30",
+   "zones_in_play": 1.3,
+   "capture": 3.1,
+   "capture_shifted": 3.3,
+   "cap_lift": 0.939,
+   "cap_lift_ci": [
+    0.859,
+    1.016
+   ],
+   "precision": 9.48,
+   "precision_shifted": 10.46,
+   "prec_lift": 0.906,
+   "prec_lift_ci": [
+    0.823,
+    0.988
+   ],
+   "prec_lift_y1": 0.831,
+   "prec_lift_y2": 0.974
+  },
+  {
+   "set": "Single type only (no confluence)",
+   "turns": "t15",
+   "zones_in_play": 2.7,
+   "capture": 3.2,
+   "capture_shifted": 3.2,
+   "cap_lift": 1.003,
+   "cap_lift_ci": [
+    0.949,
+    1.057
+   ],
+   "precision": 17.47,
+   "precision_shifted": 17.65,
+   "prec_lift": 0.99,
+   "prec_lift_ci": [
+    0.935,
+    1.048
+   ],
+   "prec_lift_y1": 0.969,
+   "prec_lift_y2": 1.01
+  },
+  {
+   "set": "Single type only (no confluence)",
+   "turns": "t30",
+   "zones_in_play": 2.7,
+   "capture": 3.0,
+   "capture_shifted": 3.2,
+   "cap_lift": 0.949,
+   "cap_lift_ci": [
+    0.861,
+    1.031
+   ],
+   "precision": 7.5,
+   "precision_shifted": 8.01,
+   "prec_lift": 0.937,
+   "prec_lift_ci": [
+    0.85,
+    1.031
+   ],
+   "prec_lift_y1": 0.933,
+   "prec_lift_y2": 0.941
+  },
+  {
+   "set": "IV walls (QQQ, layer 12)",
+   "turns": "t15",
+   "zones_in_play": 5.9,
+   "capture": 7.2,
+   "capture_shifted": 7.2,
+   "cap_lift": 0.995,
+   "cap_lift_ci": [
+    0.954,
+    1.033
+   ],
+   "precision": 18.0,
+   "precision_shifted": 18.25,
+   "prec_lift": 0.986,
+   "prec_lift_ci": [
+    0.946,
+    1.024
+   ],
+   "prec_lift_y1": 0.901,
+   "prec_lift_y2": 1.055
+  },
+  {
+   "set": "IV walls (QQQ, layer 12)",
+   "turns": "t30",
+   "zones_in_play": 5.9,
+   "capture": 6.9,
+   "capture_shifted": 7.1,
+   "cap_lift": 0.982,
+   "cap_lift_ci": [
+    0.924,
+    1.043
+   ],
+   "precision": 8.1,
+   "precision_shifted": 8.32,
+   "prec_lift": 0.974,
+   "prec_lift_ci": [
+    0.917,
+    1.035
+   ],
+   "prec_lift_y1": 0.868,
+   "prec_lift_y2": 1.057
+  },
+  {
+   "set": "Gamma/vanna/charm/OI/IV-wall stack: 2+ of 5 line up",
+   "turns": "t15",
+   "zones_in_play": 3.1,
+   "capture": 7.3,
+   "capture_shifted": 7.6,
+   "cap_lift": 0.965,
+   "cap_lift_ci": [
+    0.932,
+    0.999
+   ],
+   "precision": 21.93,
+   "precision_shifted": 23.05,
+   "prec_lift": 0.952,
+   "prec_lift_ci": [
+    0.92,
+    0.985
+   ],
+   "prec_lift_y1": 0.906,
+   "prec_lift_y2": 1.001
+  },
+  {
+   "set": "Gamma/vanna/charm/OI/IV-wall stack: 2+ of 5 line up",
+   "turns": "t30",
+   "zones_in_play": 3.1,
+   "capture": 6.9,
+   "capture_shifted": 7.3,
+   "cap_lift": 0.943,
+   "cap_lift_ci": [
+    0.896,
+    0.993
+   ],
+   "precision": 9.59,
+   "precision_shifted": 10.31,
+   "prec_lift": 0.93,
+   "prec_lift_ci": [
+    0.879,
+    0.982
+   ],
+   "prec_lift_y1": 0.859,
+   "prec_lift_y2": 1.005
+  },
+  {
+   "set": "Gamma/vanna/charm/OI/IV-wall stack: 3+ of 5 line up",
+   "turns": "t15",
+   "zones_in_play": 1.3,
+   "capture": 3.2,
+   "capture_shifted": 3.3,
+   "cap_lift": 0.971,
+   "cap_lift_ci": [
+    0.906,
+    1.035
+   ],
+   "precision": 21.51,
+   "precision_shifted": 22.79,
+   "prec_lift": 0.944,
+   "prec_lift_ci": [
+    0.889,
+    1.005
+   ],
+   "prec_lift_y1": 0.865,
+   "prec_lift_y2": 1.014
+  },
+  {
+   "set": "Gamma/vanna/charm/OI/IV-wall stack: 3+ of 5 line up",
+   "turns": "t30",
+   "zones_in_play": 1.3,
+   "capture": 3.1,
+   "capture_shifted": 3.2,
+   "cap_lift": 0.954,
+   "cap_lift_ci": [
+    0.875,
+    1.036
+   ],
+   "precision": 9.58,
+   "precision_shifted": 10.33,
+   "prec_lift": 0.927,
+   "prec_lift_ci": [
+    0.83,
+    1.021
+   ],
+   "prec_lift_y1": 0.839,
+   "prec_lift_y2": 1.003
+  },
+  {
+   "set": "Gamma/vanna/charm/OI/IV-wall stack: 4+ of 5 line up",
+   "turns": "t15",
+   "zones_in_play": 0.7,
+   "capture": 1.6,
+   "capture_shifted": 1.7,
+   "cap_lift": 0.964,
+   "cap_lift_ci": [
+    0.887,
+    1.047
+   ],
+   "precision": 20.64,
+   "precision_shifted": 22.95,
+   "prec_lift": 0.9,
+   "prec_lift_ci": [
+    0.823,
+    0.985
+   ],
+   "prec_lift_y1": 0.806,
+   "prec_lift_y2": 0.989
+  },
+  {
+   "set": "Gamma/vanna/charm/OI/IV-wall stack: 4+ of 5 line up",
+   "turns": "t30",
+   "zones_in_play": 0.7,
+   "capture": 1.4,
+   "capture_shifted": 1.7,
+   "cap_lift": 0.866,
+   "cap_lift_ci": [
+    0.753,
+    0.987
+   ],
+   "precision": 8.45,
+   "precision_shifted": 10.46,
+   "prec_lift": 0.808,
+   "prec_lift_ci": [
+    0.682,
+    0.937
+   ],
+   "prec_lift_y1": 0.738,
+   "prec_lift_y2": 0.874
+  },
+  {
+   "set": "Gamma/vanna/charm/OI/IV-wall stack: 5+ of 5 line up",
+   "turns": "t15",
+   "zones_in_play": 0.2,
+   "capture": 0.6,
+   "capture_shifted": 0.5,
+   "cap_lift": 1.054,
+   "cap_lift_ci": [
+    0.923,
+    1.202
+   ],
+   "precision": 22.21,
+   "precision_shifted": 23.76,
+   "prec_lift": 0.935,
+   "prec_lift_ci": [
+    0.824,
+    1.071
+   ],
+   "prec_lift_y1": 0.871,
+   "prec_lift_y2": 1.017
+  },
+  {
+   "set": "Gamma/vanna/charm/OI/IV-wall stack: 5+ of 5 line up",
+   "turns": "t30",
+   "zones_in_play": 0.2,
+   "capture": 0.5,
+   "capture_shifted": 0.5,
+   "cap_lift": 0.875,
+   "cap_lift_ci": [
+    0.689,
+    1.089
+   ],
+   "precision": 8.42,
+   "precision_shifted": 10.86,
+   "prec_lift": 0.775,
+   "prec_lift_ci": [
+    0.586,
+    1.035
+   ],
+   "prec_lift_y1": 0.69,
+   "prec_lift_y2": 0.886
+  },
+  {
+   "set": "Same 5 categories, any (no stacking needed)",
+   "turns": "t15",
+   "zones_in_play": 7.4,
+   "capture": 12.6,
+   "capture_shifted": 12.8,
+   "cap_lift": 0.98,
+   "cap_lift_ci": [
+    0.954,
+    1.005
+   ],
+   "precision": 20.37,
+   "precision_shifted": 20.96,
+   "prec_lift": 0.972,
+   "prec_lift_ci": [
+    0.95,
+    0.999
+   ],
+   "prec_lift_y1": 0.914,
+   "prec_lift_y2": 1.024
+  },
+  {
+   "set": "Same 5 categories, any (no stacking needed)",
+   "turns": "t30",
+   "zones_in_play": 7.4,
+   "capture": 12.1,
+   "capture_shifted": 12.5,
+   "cap_lift": 0.967,
+   "cap_lift_ci": [
+    0.927,
+    1.006
+   ],
+   "precision": 9.13,
+   "precision_shifted": 9.52,
+   "prec_lift": 0.959,
+   "prec_lift_ci": [
+    0.918,
+    1.0
+   ],
+   "prec_lift_y1": 0.87,
+   "prec_lift_y2": 1.038
+  }
+ ]
+}
