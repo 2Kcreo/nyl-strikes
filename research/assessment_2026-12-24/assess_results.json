@@ -1,0 +1,6500 @@
+{
+ "period": [
+  "2024-11-18",
+  "2026-07-31"
+ ],
+ "days": 346,
+ "split_date": "2025-09-24",
+ "vol_cut_pts": [
+  251.6,
+  334.0
+ ],
+ "results": {
+  "NDX-only (NDX-led zones)": {
+   "level_t15": {
+    "lift": 0.002,
+    "ci": [
+     -0.027,
+     0.032
+    ],
+    "days": 346,
+    "entries_day": 45.4
+   },
+   "level_t15_first_half": {
+    "lift": 0.028,
+    "ci": [
+     -0.015,
+     0.067
+    ],
+    "days": 173,
+    "entries_day": 47.6
+   },
+   "level_t15_second_half": {
+    "lift": -0.021,
+    "ci": [
+     -0.059,
+     0.019
+    ],
+    "days": 173,
+    "entries_day": 43.2
+   },
+   "level_t30": {
+    "lift": -0.0,
+    "ci": [
+     -0.044,
+     0.038
+    ],
+    "days": 346,
+    "entries_day": 45.4
+   },
+   "level_t30_first_half": {
+    "lift": 0.015,
+    "ci": [
+     -0.047,
+     0.08
+    ],
+    "days": 173,
+    "entries_day": 47.6
+   },
+   "level_t30_second_half": {
+    "lift": -0.013,
+    "ci": [
+     -0.065,
+     0.039
+    ],
+    "days": 173,
+    "entries_day": 43.2
+   },
+   "reject1.0": {
+    "n": 2019,
+    "trades_day": 5.84,
+    "win": 42.0,
+    "meanR": -0.215,
+    "meanR_ci": [
+     -0.255,
+     -0.175
+    ],
+    "usd_per_trade": -41.9,
+    "randomR": -0.235,
+    "edgeR": 0.02,
+    "edge_ci": [
+     -0.016,
+     0.055
+    ]
+   },
+   "reject1.0_first_half": {
+    "n": 996,
+    "trades_day": 5.76,
+    "win": 40.4,
+    "meanR": -0.253,
+    "meanR_ci": [
+     -0.308,
+     -0.197
+    ],
+    "usd_per_trade": -49.7,
+    "randomR": -0.239,
+    "edgeR": -0.014,
+    "edge_ci": [
+     -0.065,
+     0.033
+    ]
+   },
+   "reject1.0_second_half": {
+    "n": 1023,
+    "trades_day": 5.91,
+    "win": 43.6,
+    "meanR": -0.177,
+    "meanR_ci": [
+     -0.232,
+     -0.113
+    ],
+    "usd_per_trade": -34.2,
+    "randomR": -0.232,
+    "edgeR": 0.054,
+    "edge_ci": [
+     0.007,
+     0.109
+    ]
+   },
+   "reject1.0_by_regime": {
+    "low vol": {
+     "n": 676,
+     "trades_day": 6.04,
+     "win": 45.4,
+     "meanR": -0.148,
+     "meanR_ci": [
+      -0.207,
+      -0.081
+     ],
+     "usd_per_trade": -31.6,
+     "randomR": -0.193,
+     "edgeR": 0.046,
+     "edge_ci": [
+      -0.017,
+      0.112
+     ]
+    },
+    "mid vol": {
+     "n": 637,
+     "trades_day": 5.69,
+     "win": 39.2,
+     "meanR": -0.272,
+     "meanR_ci": [
+      -0.343,
+      -0.208
+     ],
+     "usd_per_trade": -54.7,
+     "randomR": -0.248,
+     "edgeR": -0.024,
+     "edge_ci": [
+      -0.083,
+      0.032
+     ]
+    },
+    "high vol": {
+     "n": 653,
+     "trades_day": 5.83,
+     "win": 42.7,
+     "meanR": -0.196,
+     "meanR_ci": [
+      -0.269,
+      -0.126
+     ],
+     "usd_per_trade": -30.9,
+     "randomR": -0.257,
+     "edgeR": 0.062,
+     "edge_ci": [
+      -0.009,
+      0.126
+     ]
+    }
+   },
+   "reject1.0_by_quarter": {
+    "2024Q4": {
+     "n": 134,
+     "trades_day": 5.83,
+     "win": 41.0,
+     "meanR": -0.243,
+     "meanR_ci": [
+      -0.409,
+      -0.052
+     ],
+     "usd_per_trade": -52.9,
+     "randomR": -0.216,
+     "edgeR": -0.027,
+     "edge_ci": [
+      -0.159,
+      0.107
+     ]
+    },
+    "2025Q1": {
+     "n": 270,
+     "trades_day": 5.74,
+     "win": 37.4,
+     "meanR": -0.312,
+     "meanR_ci": [
+      -0.409,
+      -0.218
+     ],
+     "usd_per_trade": -59.1,
+     "randomR": -0.26,
+     "edgeR": -0.052,
+     "edge_ci": [
+      -0.15,
+      0.037
+     ]
+    },
+    "2025Q2": {
+     "n": 270,
+     "trades_day": 5.4,
+     "win": 37.4,
+     "meanR": -0.315,
+     "meanR_ci": [
+      -0.417,
+      -0.214
+     ],
+     "usd_per_trade": -53.0,
+     "randomR": -0.286,
+     "edgeR": -0.028,
+     "edge_ci": [
+      -0.139,
+      0.072
+     ]
+    },
+    "2025Q3": {
+     "n": 355,
+     "trades_day": 6.12,
+     "win": 46.8,
+     "meanR": -0.12,
+     "meanR_ci": [
+      -0.209,
+      -0.025
+     ],
+     "usd_per_trade": -28.3,
+     "randomR": -0.181,
+     "edgeR": 0.06,
+     "edge_ci": [
+      -0.029,
+      0.149
+     ]
+    },
+    "2025Q4": {
+     "n": 281,
+     "trades_day": 5.73,
+     "win": 44.5,
+     "meanR": -0.158,
+     "meanR_ci": [
+      -0.26,
+      -0.058
+     ],
+     "usd_per_trade": -33.3,
+     "randomR": -0.231,
+     "edgeR": 0.073,
+     "edge_ci": [
+      -0.017,
+      0.159
+     ]
+    },
+    "2026Q1": {
+     "n": 259,
+     "trades_day": 5.89,
+     "win": 43.6,
+     "meanR": -0.177,
+     "meanR_ci": [
+      -0.275,
+      -0.059
+     ],
+     "usd_per_trade": -35.5,
+     "randomR": -0.212,
+     "edgeR": 0.035,
+     "edge_ci": [
+      -0.052,
+      0.134
+     ]
+    },
+    "2026Q2": {
+     "n": 319,
+     "trades_day": 6.02,
+     "win": 41.4,
+     "meanR": -0.223,
+     "meanR_ci": [
+      -0.332,
+      -0.125
+     ],
+     "usd_per_trade": -45.9,
+     "randomR": -0.237,
+     "edgeR": 0.014,
+     "edge_ci": [
+      -0.085,
+      0.104
+     ]
+    },
+    "2026Q3": {
+     "n": 131,
+     "trades_day": 5.95,
+     "win": 42.0,
+     "meanR": -0.213,
+     "meanR_ci": [
+      -0.379,
+      -0.044
+     ],
+     "usd_per_trade": -30.0,
+     "randomR": -0.294,
+     "edgeR": 0.081,
+     "edge_ci": [
+      -0.078,
+      0.237
+     ]
+    }
+   },
+   "reject2.0": {
+    "n": 2019,
+    "trades_day": 5.84,
+    "win": 31.0,
+    "meanR": -0.134,
+    "meanR_ci": [
+     -0.188,
+     -0.076
+    ],
+    "usd_per_trade": -19.9,
+    "randomR": -0.179,
+    "edgeR": 0.045,
+    "edge_ci": [
+     -0.008,
+     0.103
+    ]
+   },
+   "reject2.0_first_half": {
+    "n": 996,
+    "trades_day": 5.76,
+    "win": 28.3,
+    "meanR": -0.223,
+    "meanR_ci": [
+     -0.303,
+     -0.142
+    ],
+    "usd_per_trade": -43.8,
+    "randomR": -0.225,
+    "edgeR": 0.002,
+    "edge_ci": [
+     -0.073,
+     0.073
+    ]
+   },
+   "reject2.0_second_half": {
+    "n": 1023,
+    "trades_day": 5.91,
+    "win": 33.5,
+    "meanR": -0.047,
+    "meanR_ci": [
+     -0.118,
+     0.039
+    ],
+    "usd_per_trade": 3.4,
+    "randomR": -0.135,
+    "edgeR": 0.088,
+    "edge_ci": [
+     0.021,
+     0.168
+    ]
+   },
+   "reject2.0_by_regime": {
+    "low vol": {
+     "n": 676,
+     "trades_day": 6.04,
+     "win": 33.6,
+     "meanR": -0.063,
+     "meanR_ci": [
+      -0.157,
+      0.034
+     ],
+     "usd_per_trade": -10.7,
+     "randomR": -0.161,
+     "edgeR": 0.098,
+     "edge_ci": [
+      0.005,
+      0.188
+     ]
+    },
+    "mid vol": {
+     "n": 637,
+     "trades_day": 5.69,
+     "win": 28.4,
+     "meanR": -0.209,
+     "meanR_ci": [
+      -0.305,
+      -0.114
+     ],
+     "usd_per_trade": -37.9,
+     "randomR": -0.191,
+     "edgeR": -0.018,
+     "edge_ci": [
+      -0.102,
+      0.059
+     ]
+    },
+    "high vol": {
+     "n": 653,
+     "trades_day": 5.83,
+     "win": 31.9,
+     "meanR": -0.098,
+     "meanR_ci": [
+      -0.199,
+      -0.004
+     ],
+     "usd_per_trade": -1.2,
+     "randomR": -0.172,
+     "edgeR": 0.074,
+     "edge_ci": [
+      -0.019,
+      0.162
+     ]
+    }
+   },
+   "reject2.0_by_quarter": {
+    "2024Q4": {
+     "n": 134,
+     "trades_day": 5.83,
+     "win": 31.3,
+     "meanR": -0.137,
+     "meanR_ci": [
+      -0.307,
+      0.029
+     ],
+     "usd_per_trade": -31.9,
+     "randomR": -0.191,
+     "edgeR": 0.054,
+     "edge_ci": [
+      -0.076,
+      0.191
+     ]
+    },
+    "2025Q1": {
+     "n": 270,
+     "trades_day": 5.74,
+     "win": 24.8,
+     "meanR": -0.321,
+     "meanR_ci": [
+      -0.457,
+      -0.18
+     ],
+     "usd_per_trade": -64.2,
+     "randomR": -0.221,
+     "edgeR": -0.1,
+     "edge_ci": [
+      -0.244,
+      0.04
+     ]
+    },
+    "2025Q2": {
+     "n": 270,
+     "trades_day": 5.4,
+     "win": 24.1,
+     "meanR": -0.351,
+     "meanR_ci": [
+      -0.49,
+      -0.212
+     ],
+     "usd_per_trade": -57.2,
+     "randomR": -0.305,
+     "edgeR": -0.046,
+     "edge_ci": [
+      -0.185,
+      0.104
+     ]
+    },
+    "2025Q3": {
+     "n": 355,
+     "trades_day": 6.12,
+     "win": 35.2,
+     "meanR": -0.016,
+     "meanR_ci": [
+      -0.153,
+      0.135
+     ],
+     "usd_per_trade": -7.6,
+     "randomR": -0.157,
+     "edgeR": 0.141,
+     "edge_ci": [
+      0.003,
+      0.284
+     ]
+    },
+    "2025Q4": {
+     "n": 281,
+     "trades_day": 5.73,
+     "win": 32.7,
+     "meanR": -0.072,
+     "meanR_ci": [
+      -0.21,
+      0.054
+     ],
+     "usd_per_trade": -9.4,
+     "randomR": -0.16,
+     "edgeR": 0.088,
+     "edge_ci": [
+      -0.034,
+      0.204
+     ]
+    },
+    "2026Q1": {
+     "n": 259,
+     "trades_day": 5.89,
+     "win": 35.5,
+     "meanR": 0.015,
+     "meanR_ci": [
+      -0.149,
+      0.168
+     ],
+     "usd_per_trade": 16.3,
+     "randomR": -0.099,
+     "edgeR": 0.114,
+     "edge_ci": [
+      -0.057,
+      0.261
+     ]
+    },
+    "2026Q2": {
+     "n": 319,
+     "trades_day": 6.02,
+     "win": 32.3,
+     "meanR": -0.085,
+     "meanR_ci": [
+      -0.21,
+      0.035
+     ],
+     "usd_per_trade": -0.1,
+     "randomR": -0.135,
+     "edgeR": 0.05,
+     "edge_ci": [
+      -0.062,
+      0.165
+     ]
+    },
+    "2026Q3": {
+     "n": 131,
+     "trades_day": 5.95,
+     "win": 29.8,
+     "meanR": -0.163,
+     "meanR_ci": [
+      -0.379,
+      0.087
+     ],
+     "usd_per_trade": -14.8,
+     "randomR": -0.189,
+     "edgeR": 0.026,
+     "edge_ci": [
+      -0.174,
+      0.254
+     ]
+    }
+   },
+   "reclaim2.0": {
+    "n": 488,
+    "trades_day": 1.41,
+    "win": 34.2,
+    "meanR": -0.062,
+    "meanR_ci": [
+     -0.166,
+     0.046
+    ],
+    "usd_per_trade": -24.8,
+    "randomR": -0.006,
+    "edgeR": -0.056,
+    "edge_ci": [
+     -0.159,
+     0.051
+    ]
+   },
+   "reclaim2.0_first_half": {
+    "n": 273,
+    "trades_day": 1.58,
+    "win": 33.0,
+    "meanR": -0.118,
+    "meanR_ci": [
+     -0.248,
+     0.041
+    ],
+    "usd_per_trade": -52.2,
+    "randomR": -0.021,
+    "edgeR": -0.097,
+    "edge_ci": [
+     -0.219,
+     0.053
+    ]
+   },
+   "reclaim2.0_second_half": {
+    "n": 215,
+    "trades_day": 1.24,
+    "win": 35.8,
+    "meanR": 0.01,
+    "meanR_ci": [
+     -0.132,
+     0.164
+    ],
+    "usd_per_trade": 10.1,
+    "randomR": 0.016,
+    "edgeR": -0.006,
+    "edge_ci": [
+     -0.142,
+     0.142
+    ]
+   },
+   "reclaim2.0_by_regime": {
+    "low vol": {
+     "n": 198,
+     "trades_day": 1.77,
+     "win": 34.3,
+     "meanR": -0.071,
+     "meanR_ci": [
+      -0.243,
+      0.099
+     ],
+     "usd_per_trade": -29.0,
+     "randomR": -0.044,
+     "edgeR": -0.027,
+     "edge_ci": [
+      -0.195,
+      0.134
+     ]
+    },
+    "mid vol": {
+     "n": 160,
+     "trades_day": 1.43,
+     "win": 30.0,
+     "meanR": -0.19,
+     "meanR_ci": [
+      -0.376,
+      -0.003
+     ],
+     "usd_per_trade": -77.2,
+     "randomR": -0.034,
+     "edgeR": -0.155,
+     "edge_ci": [
+      -0.31,
+      0.012
+     ]
+    },
+    "high vol": {
+     "n": 113,
+     "trades_day": 1.01,
+     "win": 38.1,
+     "meanR": 0.069,
+     "meanR_ci": [
+      -0.13,
+      0.28
+     ],
+     "usd_per_trade": 35.2,
+     "randomR": 0.099,
+     "edgeR": -0.03,
+     "edge_ci": [
+      -0.226,
+      0.18
+     ]
+    }
+   },
+   "reclaim2.0_by_quarter": {
+    "2024Q4": {
+     "n": 47,
+     "trades_day": 2.04,
+     "win": 27.7,
+     "meanR": -0.336,
+     "meanR_ci": [
+      -0.678,
+      0.03
+     ],
+     "usd_per_trade": -138.3,
+     "randomR": -0.085,
+     "edgeR": -0.252,
+     "edge_ci": [
+      -0.566,
+      0.082
+     ]
+    },
+    "2025Q1": {
+     "n": 68,
+     "trades_day": 1.45,
+     "win": 33.8,
+     "meanR": -0.129,
+     "meanR_ci": [
+      -0.375,
+      0.128
+     ],
+     "usd_per_trade": -58.5,
+     "randomR": 0.031,
+     "edgeR": -0.159,
+     "edge_ci": [
+      -0.36,
+      0.029
+     ]
+    },
+    "2025Q2": {
+     "n": 66,
+     "trades_day": 1.32,
+     "win": 37.9,
+     "meanR": 0.023,
+     "meanR_ci": [
+      -0.28,
+      0.302
+     ],
+     "usd_per_trade": -8.9,
+     "randomR": -0.048,
+     "edgeR": 0.07,
+     "edge_ci": [
+      -0.24,
+      0.358
+     ]
+    },
+    "2025Q3": {
+     "n": 103,
+     "trades_day": 1.78,
+     "win": 30.1,
+     "meanR": -0.147,
+     "meanR_ci": [
+      -0.435,
+      0.154
+     ],
+     "usd_per_trade": -58.7,
+     "randomR": 0.011,
+     "edgeR": -0.158,
+     "edge_ci": [
+      -0.412,
+      0.138
+     ]
+    },
+    "2025Q4": {
+     "n": 70,
+     "trades_day": 1.43,
+     "win": 35.7,
+     "meanR": -0.026,
+     "meanR_ci": [
+      -0.289,
+      0.235
+     ],
+     "usd_per_trade": -8.7,
+     "randomR": -0.061,
+     "edgeR": 0.035,
+     "edge_ci": [
+      -0.217,
+      0.308
+     ]
+    },
+    "2026Q1": {
+     "n": 65,
+     "trades_day": 1.48,
+     "win": 41.5,
+     "meanR": 0.207,
+     "meanR_ci": [
+      -0.036,
+      0.475
+     ],
+     "usd_per_trade": 104.6,
+     "randomR": 0.079,
+     "edgeR": 0.129,
+     "edge_ci": [
+      -0.101,
+      0.391
+     ]
+    },
+    "2026Q2": {
+     "n": 53,
+     "trades_day": 1.0,
+     "win": 28.3,
+     "meanR": -0.196,
+     "meanR_ci": [
+      -0.543,
+      0.184
+     ],
+     "usd_per_trade": -89.9,
+     "randomR": -0.02,
+     "edgeR": -0.177,
+     "edge_ci": [
+      -0.506,
+      0.18
+     ]
+    },
+    "2026Q3": {
+     "n": 16,
+     "trades_day": 0.73,
+     "win": 50.0,
+     "meanR": 0.427,
+     "meanR_ci": [
+      -0.135,
+      0.895
+     ],
+     "usd_per_trade": 225.3,
+     "randomR": 0.056,
+     "edgeR": 0.371,
+     "edge_ci": [
+      -0.247,
+      0.986
+     ]
+    }
+   }
+  },
+  "NDX + QQQ layer 5 (Main options levels)": {
+   "level_t15": {
+    "lift": -0.001,
+    "ci": [
+     -0.025,
+     0.024
+    ],
+    "days": 346,
+    "entries_day": 62.2
+   },
+   "level_t15_first_half": {
+    "lift": 0.011,
+    "ci": [
+     -0.027,
+     0.045
+    ],
+    "days": 173,
+    "entries_day": 65.2
+   },
+   "level_t15_second_half": {
+    "lift": -0.013,
+    "ci": [
+     -0.049,
+     0.021
+    ],
+    "days": 173,
+    "entries_day": 59.3
+   },
+   "level_t30": {
+    "lift": -0.018,
+    "ci": [
+     -0.056,
+     0.018
+    ],
+    "days": 346,
+    "entries_day": 62.2
+   },
+   "level_t30_first_half": {
+    "lift": -0.008,
+    "ci": [
+     -0.054,
+     0.038
+    ],
+    "days": 173,
+    "entries_day": 65.2
+   },
+   "level_t30_second_half": {
+    "lift": -0.028,
+    "ci": [
+     -0.081,
+     0.021
+    ],
+    "days": 173,
+    "entries_day": 59.3
+   },
+   "reject1.0": {
+    "n": 2938,
+    "trades_day": 8.49,
+    "win": 42.1,
+    "meanR": -0.213,
+    "meanR_ci": [
+     -0.247,
+     -0.178
+    ],
+    "usd_per_trade": -41.8,
+    "randomR": -0.234,
+    "edgeR": 0.021,
+    "edge_ci": [
+     -0.01,
+     0.053
+    ]
+   },
+   "reject1.0_first_half": {
+    "n": 1436,
+    "trades_day": 8.3,
+    "win": 40.9,
+    "meanR": -0.243,
+    "meanR_ci": [
+     -0.287,
+     -0.193
+    ],
+    "usd_per_trade": -47.4,
+    "randomR": -0.239,
+    "edgeR": -0.004,
+    "edge_ci": [
+     -0.045,
+     0.039
+    ]
+   },
+   "reject1.0_second_half": {
+    "n": 1502,
+    "trades_day": 8.68,
+    "win": 43.2,
+    "meanR": -0.185,
+    "meanR_ci": [
+     -0.23,
+     -0.138
+    ],
+    "usd_per_trade": -36.5,
+    "randomR": -0.23,
+    "edgeR": 0.044,
+    "edge_ci": [
+     0.002,
+     0.088
+    ]
+   },
+   "reject1.0_by_regime": {
+    "low vol": {
+     "n": 921,
+     "trades_day": 8.22,
+     "win": 45.1,
+     "meanR": -0.156,
+     "meanR_ci": [
+      -0.22,
+      -0.098
+     ],
+     "usd_per_trade": -30.7,
+     "randomR": -0.2,
+     "edgeR": 0.044,
+     "edge_ci": [
+      -0.015,
+      0.1
+     ]
+    },
+    "mid vol": {
+     "n": 937,
+     "trades_day": 8.37,
+     "win": 39.2,
+     "meanR": -0.273,
+     "meanR_ci": [
+      -0.322,
+      -0.215
+     ],
+     "usd_per_trade": -58.5,
+     "randomR": -0.239,
+     "edgeR": -0.034,
+     "edge_ci": [
+      -0.085,
+      0.02
+     ]
+    },
+    "high vol": {
+     "n": 1002,
+     "trades_day": 8.95,
+     "win": 43.0,
+     "meanR": -0.189,
+     "meanR_ci": [
+      -0.252,
+      -0.131
+     ],
+     "usd_per_trade": -30.8,
+     "randomR": -0.254,
+     "edgeR": 0.065,
+     "edge_ci": [
+      0.01,
+      0.121
+     ]
+    }
+   },
+   "reject1.0_by_quarter": {
+    "2024Q4": {
+     "n": 183,
+     "trades_day": 7.96,
+     "win": 43.7,
+     "meanR": -0.188,
+     "meanR_ci": [
+      -0.329,
+      -0.041
+     ],
+     "usd_per_trade": -39.1,
+     "randomR": -0.221,
+     "edgeR": 0.032,
+     "edge_ci": [
+      -0.079,
+      0.13
+     ]
+    },
+    "2025Q1": {
+     "n": 418,
+     "trades_day": 8.89,
+     "win": 40.4,
+     "meanR": -0.248,
+     "meanR_ci": [
+      -0.331,
+      -0.176
+     ],
+     "usd_per_trade": -44.7,
+     "randomR": -0.263,
+     "edgeR": 0.015,
+     "edge_ci": [
+      -0.061,
+      0.088
+     ]
+    },
+    "2025Q2": {
+     "n": 396,
+     "trades_day": 7.92,
+     "win": 37.4,
+     "meanR": -0.316,
+     "meanR_ci": [
+      -0.391,
+      -0.24
+     ],
+     "usd_per_trade": -56.4,
+     "randomR": -0.284,
+     "edgeR": -0.033,
+     "edge_ci": [
+      -0.111,
+      0.044
+     ]
+    },
+    "2025Q3": {
+     "n": 482,
+     "trades_day": 8.31,
+     "win": 44.6,
+     "meanR": -0.166,
+     "meanR_ci": [
+      -0.248,
+      -0.077
+     ],
+     "usd_per_trade": -37.7,
+     "randomR": -0.181,
+     "edgeR": 0.015,
+     "edge_ci": [
+      -0.066,
+      0.09
+     ]
+    },
+    "2025Q4": {
+     "n": 391,
+     "trades_day": 7.98,
+     "win": 46.0,
+     "meanR": -0.127,
+     "meanR_ci": [
+      -0.22,
+      -0.039
+     ],
+     "usd_per_trade": -21.6,
+     "randomR": -0.229,
+     "edgeR": 0.102,
+     "edge_ci": [
+      0.016,
+      0.174
+     ]
+    },
+    "2026Q1": {
+     "n": 385,
+     "trades_day": 8.75,
+     "win": 42.6,
+     "meanR": -0.199,
+     "meanR_ci": [
+      -0.279,
+      -0.112
+     ],
+     "usd_per_trade": -39.5,
+     "randomR": -0.191,
+     "edgeR": -0.008,
+     "edge_ci": [
+      -0.092,
+      0.074
+     ]
+    },
+    "2026Q2": {
+     "n": 483,
+     "trades_day": 9.11,
+     "win": 40.4,
+     "meanR": -0.243,
+     "meanR_ci": [
+      -0.331,
+      -0.159
+     ],
+     "usd_per_trade": -54.6,
+     "randomR": -0.237,
+     "edgeR": -0.006,
+     "edge_ci": [
+      -0.083,
+      0.065
+     ]
+    },
+    "2026Q3": {
+     "n": 200,
+     "trades_day": 9.09,
+     "win": 42.5,
+     "meanR": -0.201,
+     "meanR_ci": [
+      -0.326,
+      -0.058
+     ],
+     "usd_per_trade": -32.4,
+     "randomR": -0.304,
+     "edgeR": 0.103,
+     "edge_ci": [
+      0.009,
+      0.228
+     ]
+    }
+   },
+   "reject2.0": {
+    "n": 2938,
+    "trades_day": 8.49,
+    "win": 30.7,
+    "meanR": -0.143,
+    "meanR_ci": [
+     -0.187,
+     -0.101
+    ],
+    "usd_per_trade": -23.8,
+    "randomR": -0.177,
+    "edgeR": 0.035,
+    "edge_ci": [
+     -0.005,
+     0.076
+    ]
+   },
+   "reject2.0_first_half": {
+    "n": 1436,
+    "trades_day": 8.3,
+    "win": 28.3,
+    "meanR": -0.222,
+    "meanR_ci": [
+     -0.288,
+     -0.155
+    ],
+    "usd_per_trade": -44.4,
+    "randomR": -0.223,
+    "edgeR": 0.002,
+    "edge_ci": [
+     -0.06,
+     0.069
+    ]
+   },
+   "reject2.0_second_half": {
+    "n": 1502,
+    "trades_day": 8.68,
+    "win": 33.0,
+    "meanR": -0.067,
+    "meanR_ci": [
+     -0.131,
+     -0.0
+    ],
+    "usd_per_trade": -4.1,
+    "randomR": -0.134,
+    "edgeR": 0.067,
+    "edge_ci": [
+     0.007,
+     0.124
+    ]
+   },
+   "reject2.0_by_regime": {
+    "low vol": {
+     "n": 921,
+     "trades_day": 8.22,
+     "win": 32.4,
+     "meanR": -0.103,
+     "meanR_ci": [
+      -0.183,
+      -0.024
+     ],
+     "usd_per_trade": -17.3,
+     "randomR": -0.167,
+     "edgeR": 0.064,
+     "edge_ci": [
+      -0.011,
+      0.137
+     ]
+    },
+    "mid vol": {
+     "n": 937,
+     "trades_day": 8.37,
+     "win": 28.4,
+     "meanR": -0.21,
+     "meanR_ci": [
+      -0.279,
+      -0.142
+     ],
+     "usd_per_trade": -43.3,
+     "randomR": -0.181,
+     "edgeR": -0.029,
+     "edge_ci": [
+      -0.102,
+      0.039
+     ]
+    },
+    "high vol": {
+     "n": 1002,
+     "trades_day": 8.95,
+     "win": 32.1,
+     "meanR": -0.091,
+     "meanR_ci": [
+      -0.158,
+      -0.022
+     ],
+     "usd_per_trade": -3.3,
+     "randomR": -0.174,
+     "edgeR": 0.083,
+     "edge_ci": [
+      0.015,
+      0.147
+     ]
+    }
+   },
+   "reject2.0_by_quarter": {
+    "2024Q4": {
+     "n": 183,
+     "trades_day": 7.96,
+     "win": 31.1,
+     "meanR": -0.14,
+     "meanR_ci": [
+      -0.309,
+      0.02
+     ],
+     "usd_per_trade": -41.9,
+     "randomR": -0.199,
+     "edgeR": 0.059,
+     "edge_ci": [
+      -0.11,
+      0.231
+     ]
+    },
+    "2025Q1": {
+     "n": 418,
+     "trades_day": 8.89,
+     "win": 28.0,
+     "meanR": -0.222,
+     "meanR_ci": [
+      -0.326,
+      -0.116
+     ],
+     "usd_per_trade": -38.1,
+     "randomR": -0.234,
+     "edgeR": 0.012,
+     "edge_ci": [
+      -0.098,
+      0.115
+     ]
+    },
+    "2025Q2": {
+     "n": 396,
+     "trades_day": 7.92,
+     "win": 24.5,
+     "meanR": -0.34,
+     "meanR_ci": [
+      -0.451,
+      -0.238
+     ],
+     "usd_per_trade": -60.9,
+     "randomR": -0.286,
+     "edgeR": -0.055,
+     "edge_ci": [
+      -0.163,
+      0.054
+     ]
+    },
+    "2025Q3": {
+     "n": 482,
+     "trades_day": 8.31,
+     "win": 32.2,
+     "meanR": -0.111,
+     "meanR_ci": [
+      -0.233,
+      0.014
+     ],
+     "usd_per_trade": -27.7,
+     "randomR": -0.157,
+     "edgeR": 0.046,
+     "edge_ci": [
+      -0.069,
+      0.157
+     ]
+    },
+    "2025Q4": {
+     "n": 391,
+     "trades_day": 7.98,
+     "win": 33.5,
+     "meanR": -0.052,
+     "meanR_ci": [
+      -0.179,
+      0.09
+     ],
+     "usd_per_trade": 1.4,
+     "randomR": -0.157,
+     "edgeR": 0.105,
+     "edge_ci": [
+      -0.005,
+      0.239
+     ]
+    },
+    "2026Q1": {
+     "n": 385,
+     "trades_day": 8.75,
+     "win": 34.5,
+     "meanR": -0.021,
+     "meanR_ci": [
+      -0.141,
+      0.102
+     ],
+     "usd_per_trade": 3.2,
+     "randomR": -0.085,
+     "edgeR": 0.064,
+     "edge_ci": [
+      -0.068,
+      0.195
+     ]
+    },
+    "2026Q2": {
+     "n": 483,
+     "trades_day": 9.11,
+     "win": 31.3,
+     "meanR": -0.116,
+     "meanR_ci": [
+      -0.219,
+      0.001
+     ],
+     "usd_per_trade": -13.6,
+     "randomR": -0.132,
+     "edgeR": 0.016,
+     "edge_ci": [
+      -0.08,
+      0.111
+     ]
+    },
+    "2026Q3": {
+     "n": 200,
+     "trades_day": 9.09,
+     "win": 30.5,
+     "meanR": -0.14,
+     "meanR_ci": [
+      -0.296,
+      0.02
+     ],
+     "usd_per_trade": -20.3,
+     "randomR": -0.21,
+     "edgeR": 0.07,
+     "edge_ci": [
+      -0.06,
+      0.22
+     ]
+    }
+   },
+   "reclaim2.0": {
+    "n": 790,
+    "trades_day": 2.28,
+    "win": 34.8,
+    "meanR": -0.031,
+    "meanR_ci": [
+     -0.119,
+     0.07
+    ],
+    "usd_per_trade": -11.6,
+    "randomR": -0.02,
+    "edgeR": -0.011,
+    "edge_ci": [
+     -0.094,
+     0.072
+    ]
+   },
+   "reclaim2.0_first_half": {
+    "n": 446,
+    "trades_day": 2.58,
+    "win": 34.5,
+    "meanR": -0.057,
+    "meanR_ci": [
+     -0.181,
+     0.062
+    ],
+    "usd_per_trade": -23.3,
+    "randomR": -0.034,
+    "edgeR": -0.023,
+    "edge_ci": [
+     -0.138,
+     0.073
+    ]
+   },
+   "reclaim2.0_second_half": {
+    "n": 344,
+    "trades_day": 1.99,
+    "win": 35.2,
+    "meanR": 0.003,
+    "meanR_ci": [
+     -0.114,
+     0.131
+    ],
+    "usd_per_trade": 3.5,
+    "randomR": -0.001,
+    "edgeR": 0.004,
+    "edge_ci": [
+     -0.111,
+     0.129
+    ]
+   },
+   "reclaim2.0_by_regime": {
+    "low vol": {
+     "n": 308,
+     "trades_day": 2.75,
+     "win": 33.4,
+     "meanR": -0.092,
+     "meanR_ci": [
+      -0.228,
+      0.04
+     ],
+     "usd_per_trade": -34.4,
+     "randomR": -0.027,
+     "edgeR": -0.065,
+     "edge_ci": [
+      -0.185,
+      0.057
+     ]
+    },
+    "mid vol": {
+     "n": 260,
+     "trades_day": 2.32,
+     "win": 33.5,
+     "meanR": -0.066,
+     "meanR_ci": [
+      -0.226,
+      0.095
+     ],
+     "usd_per_trade": -30.0,
+     "randomR": -0.029,
+     "edgeR": -0.037,
+     "edge_ci": [
+      -0.181,
+      0.111
+     ]
+    },
+    "high vol": {
+     "n": 196,
+     "trades_day": 1.75,
+     "win": 37.8,
+     "meanR": 0.075,
+     "meanR_ci": [
+      -0.084,
+      0.229
+     ],
+     "usd_per_trade": 38.6,
+     "randomR": -0.002,
+     "edgeR": 0.077,
+     "edge_ci": [
+      -0.088,
+      0.245
+     ]
+    }
+   },
+   "reclaim2.0_by_quarter": {
+    "2024Q4": {
+     "n": 67,
+     "trades_day": 2.91,
+     "win": 29.9,
+     "meanR": -0.216,
+     "meanR_ci": [
+      -0.512,
+      0.115
+     ],
+     "usd_per_trade": -95.3,
+     "randomR": -0.102,
+     "edgeR": -0.114,
+     "edge_ci": [
+      -0.341,
+      0.137
+     ]
+    },
+    "2025Q1": {
+     "n": 118,
+     "trades_day": 2.51,
+     "win": 36.4,
+     "meanR": 0.0,
+     "meanR_ci": [
+      -0.237,
+      0.231
+     ],
+     "usd_per_trade": -6.2,
+     "randomR": -0.032,
+     "edgeR": 0.032,
+     "edge_ci": [
+      -0.21,
+      0.239
+     ]
+    },
+    "2025Q2": {
+     "n": 106,
+     "trades_day": 2.12,
+     "win": 36.8,
+     "meanR": 0.014,
+     "meanR_ci": [
+      -0.193,
+      0.252
+     ],
+     "usd_per_trade": 7.5,
+     "randomR": -0.054,
+     "edgeR": 0.068,
+     "edge_ci": [
+      -0.156,
+      0.297
+     ]
+    },
+    "2025Q3": {
+     "n": 171,
+     "trades_day": 2.95,
+     "win": 31.6,
+     "meanR": -0.139,
+     "meanR_ci": [
+      -0.32,
+      0.065
+     ],
+     "usd_per_trade": -53.2,
+     "randomR": 0.019,
+     "edgeR": -0.158,
+     "edge_ci": [
+      -0.324,
+      0.019
+     ]
+    },
+    "2025Q4": {
+     "n": 110,
+     "trades_day": 2.24,
+     "win": 34.5,
+     "meanR": -0.041,
+     "meanR_ci": [
+      -0.255,
+      0.168
+     ],
+     "usd_per_trade": -20.8,
+     "randomR": 0.02,
+     "edgeR": -0.061,
+     "edge_ci": [
+      -0.236,
+      0.116
+     ]
+    },
+    "2026Q1": {
+     "n": 97,
+     "trades_day": 2.2,
+     "win": 39.2,
+     "meanR": 0.156,
+     "meanR_ci": [
+      -0.069,
+      0.415
+     ],
+     "usd_per_trade": 74.5,
+     "randomR": 0.091,
+     "edgeR": 0.065,
+     "edge_ci": [
+      -0.127,
+      0.284
+     ]
+    },
+    "2026Q2": {
+     "n": 96,
+     "trades_day": 1.81,
+     "win": 35.4,
+     "meanR": 0.012,
+     "meanR_ci": [
+      -0.219,
+      0.23
+     ],
+     "usd_per_trade": 5.5,
+     "randomR": -0.129,
+     "edgeR": 0.141,
+     "edge_ci": [
+      -0.091,
+      0.367
+     ]
+    },
+    "2026Q3": {
+     "n": 25,
+     "trades_day": 1.14,
+     "win": 36.0,
+     "meanR": 0.022,
+     "meanR_ci": [
+      -0.43,
+      0.479
+     ],
+     "usd_per_trade": 31.0,
+     "randomR": -0.119,
+     "edgeR": 0.141,
+     "edge_ci": [
+      -0.323,
+      0.677
+     ]
+    }
+   }
+  },
+  "Main options levels, stacks only": {
+   "level_t15": {
+    "lift": -0.008,
+    "ci": [
+     -0.046,
+     0.028
+    ],
+    "days": 343,
+    "entries_day": 27.0
+   },
+   "level_t15_first_half": {
+    "lift": 0.025,
+    "ci": [
+     -0.029,
+     0.08
+    ],
+    "days": 170,
+    "entries_day": 27.2
+   },
+   "level_t15_second_half": {
+    "lift": -0.031,
+    "ci": [
+     -0.078,
+     0.019
+    ],
+    "days": 173,
+    "entries_day": 26.8
+   },
+   "level_t30": {
+    "lift": -0.016,
+    "ci": [
+     -0.076,
+     0.044
+    ],
+    "days": 343,
+    "entries_day": 27.0
+   },
+   "level_t30_first_half": {
+    "lift": 0.018,
+    "ci": [
+     -0.069,
+     0.107
+    ],
+    "days": 170,
+    "entries_day": 27.2
+   },
+   "level_t30_second_half": {
+    "lift": -0.032,
+    "ci": [
+     -0.105,
+     0.044
+    ],
+    "days": 173,
+    "entries_day": 26.8
+   },
+   "reject1.0": {
+    "n": 1017,
+    "trades_day": 2.94,
+    "win": 41.2,
+    "meanR": -0.233,
+    "meanR_ci": [
+     -0.283,
+     -0.182
+    ],
+    "usd_per_trade": -44.2,
+    "randomR": -0.216,
+    "edgeR": -0.017,
+    "edge_ci": [
+     -0.067,
+     0.035
+    ]
+   },
+   "reject1.0_first_half": {
+    "n": 472,
+    "trades_day": 2.73,
+    "win": 38.6,
+    "meanR": -0.294,
+    "meanR_ci": [
+     -0.364,
+     -0.227
+    ],
+    "usd_per_trade": -61.8,
+    "randomR": -0.213,
+    "edgeR": -0.081,
+    "edge_ci": [
+     -0.149,
+     -0.009
+    ]
+   },
+   "reject1.0_second_half": {
+    "n": 545,
+    "trades_day": 3.15,
+    "win": 43.5,
+    "meanR": -0.18,
+    "meanR_ci": [
+     -0.254,
+     -0.11
+    ],
+    "usd_per_trade": -29.0,
+    "randomR": -0.219,
+    "edgeR": 0.039,
+    "edge_ci": [
+     -0.033,
+     0.109
+    ]
+   },
+   "reject1.0_by_regime": {
+    "low vol": {
+     "n": 367,
+     "trades_day": 3.28,
+     "win": 40.9,
+     "meanR": -0.243,
+     "meanR_ci": [
+      -0.328,
+      -0.173
+     ],
+     "usd_per_trade": -49.5,
+     "randomR": -0.179,
+     "edgeR": -0.064,
+     "edge_ci": [
+      -0.149,
+      0.022
+     ]
+    },
+    "mid vol": {
+     "n": 305,
+     "trades_day": 2.72,
+     "win": 41.0,
+     "meanR": -0.237,
+     "meanR_ci": [
+      -0.34,
+      -0.146
+     ],
+     "usd_per_trade": -48.5,
+     "randomR": -0.252,
+     "edgeR": 0.015,
+     "edge_ci": [
+      -0.085,
+      0.105
+     ]
+    },
+    "high vol": {
+     "n": 322,
+     "trades_day": 2.88,
+     "win": 43.8,
+     "meanR": -0.173,
+     "meanR_ci": [
+      -0.272,
+      -0.079
+     ],
+     "usd_per_trade": -25.0,
+     "randomR": -0.225,
+     "edgeR": 0.051,
+     "edge_ci": [
+      -0.044,
+      0.154
+     ]
+    }
+   },
+   "reject1.0_by_quarter": {
+    "2024Q4": {
+     "n": 59,
+     "trades_day": 2.57,
+     "win": 30.5,
+     "meanR": -0.467,
+     "meanR_ci": [
+      -0.651,
+      -0.277
+     ],
+     "usd_per_trade": -78.3,
+     "randomR": -0.136,
+     "edgeR": -0.33,
+     "edge_ci": [
+      -0.494,
+      -0.156
+     ]
+    },
+    "2025Q1": {
+     "n": 103,
+     "trades_day": 2.19,
+     "win": 44.7,
+     "meanR": -0.165,
+     "meanR_ci": [
+      -0.329,
+      -0.012
+     ],
+     "usd_per_trade": -30.6,
+     "randomR": -0.287,
+     "edgeR": 0.122,
+     "edge_ci": [
+      -0.035,
+      0.275
+     ]
+    },
+    "2025Q2": {
+     "n": 118,
+     "trades_day": 2.36,
+     "win": 32.2,
+     "meanR": -0.421,
+     "meanR_ci": [
+      -0.562,
+      -0.279
+     ],
+     "usd_per_trade": -90.5,
+     "randomR": -0.209,
+     "edgeR": -0.212,
+     "edge_ci": [
+      -0.381,
+      -0.062
+     ]
+    },
+    "2025Q3": {
+     "n": 210,
+     "trades_day": 3.62,
+     "win": 43.8,
+     "meanR": -0.186,
+     "meanR_ci": [
+      -0.285,
+      -0.092
+     ],
+     "usd_per_trade": -43.0,
+     "randomR": -0.183,
+     "edgeR": -0.003,
+     "edge_ci": [
+      -0.109,
+      0.106
+     ]
+    },
+    "2025Q4": {
+     "n": 153,
+     "trades_day": 3.12,
+     "win": 40.5,
+     "meanR": -0.237,
+     "meanR_ci": [
+      -0.359,
+      -0.087
+     ],
+     "usd_per_trade": -49.2,
+     "randomR": -0.201,
+     "edgeR": -0.037,
+     "edge_ci": [
+      -0.162,
+      0.114
+     ]
+    },
+    "2026Q1": {
+     "n": 119,
+     "trades_day": 2.7,
+     "win": 46.2,
+     "meanR": -0.123,
+     "meanR_ci": [
+      -0.249,
+      0.018
+     ],
+     "usd_per_trade": -19.5,
+     "randomR": -0.197,
+     "edgeR": 0.074,
+     "edge_ci": [
+      -0.077,
+      0.213
+     ]
+    },
+    "2026Q2": {
+     "n": 189,
+     "trades_day": 3.57,
+     "win": 41.8,
+     "meanR": -0.215,
+     "meanR_ci": [
+      -0.351,
+      -0.086
+     ],
+     "usd_per_trade": -38.0,
+     "randomR": -0.242,
+     "edgeR": 0.027,
+     "edge_ci": [
+      -0.106,
+      0.155
+     ]
+    },
+    "2026Q3": {
+     "n": 66,
+     "trades_day": 3.0,
+     "win": 43.9,
+     "meanR": -0.178,
+     "meanR_ci": [
+      -0.422,
+      0.071
+     ],
+     "usd_per_trade": -6.9,
+     "randomR": -0.287,
+     "edgeR": 0.109,
+     "edge_ci": [
+      -0.153,
+      0.361
+     ]
+    }
+   },
+   "reject2.0": {
+    "n": 1017,
+    "trades_day": 2.94,
+    "win": 30.8,
+    "meanR": -0.142,
+    "meanR_ci": [
+     -0.213,
+     -0.067
+    ],
+    "usd_per_trade": -16.4,
+    "randomR": -0.161,
+    "edgeR": 0.02,
+    "edge_ci": [
+     -0.051,
+     0.091
+    ]
+   },
+   "reject2.0_first_half": {
+    "n": 472,
+    "trades_day": 2.73,
+    "win": 27.1,
+    "meanR": -0.264,
+    "meanR_ci": [
+     -0.361,
+     -0.167
+    ],
+    "usd_per_trade": -54.3,
+    "randomR": -0.199,
+    "edgeR": -0.065,
+    "edge_ci": [
+     -0.161,
+     0.036
+    ]
+   },
+   "reject2.0_second_half": {
+    "n": 545,
+    "trades_day": 3.15,
+    "win": 33.9,
+    "meanR": -0.036,
+    "meanR_ci": [
+     -0.146,
+     0.075
+    ],
+    "usd_per_trade": 16.5,
+    "randomR": -0.13,
+    "edgeR": 0.094,
+    "edge_ci": [
+     -0.008,
+     0.201
+    ]
+   },
+   "reject2.0_by_regime": {
+    "low vol": {
+     "n": 367,
+     "trades_day": 3.28,
+     "win": 31.9,
+     "meanR": -0.119,
+     "meanR_ci": [
+      -0.231,
+      0.001
+     ],
+     "usd_per_trade": -20.1,
+     "randomR": -0.148,
+     "edgeR": 0.029,
+     "edge_ci": [
+      -0.089,
+      0.152
+     ]
+    },
+    "mid vol": {
+     "n": 305,
+     "trades_day": 2.72,
+     "win": 28.9,
+     "meanR": -0.196,
+     "meanR_ci": [
+      -0.324,
+      -0.072
+     ],
+     "usd_per_trade": -30.5,
+     "randomR": -0.185,
+     "edgeR": -0.012,
+     "edge_ci": [
+      -0.141,
+      0.119
+     ]
+    },
+    "high vol": {
+     "n": 322,
+     "trades_day": 2.88,
+     "win": 32.9,
+     "meanR": -0.065,
+     "meanR_ci": [
+      -0.226,
+      0.085
+     ],
+     "usd_per_trade": 13.0,
+     "randomR": -0.147,
+     "edgeR": 0.082,
+     "edge_ci": [
+      -0.067,
+      0.227
+     ]
+    }
+   },
+   "reject2.0_by_quarter": {
+    "2024Q4": {
+     "n": 59,
+     "trades_day": 2.57,
+     "win": 23.7,
+     "meanR": -0.387,
+     "meanR_ci": [
+      -0.588,
+      -0.17
+     ],
+     "usd_per_trade": -61.5,
+     "randomR": -0.126,
+     "edgeR": -0.262,
+     "edge_ci": [
+      -0.497,
+      -0.033
+     ]
+    },
+    "2025Q1": {
+     "n": 103,
+     "trades_day": 2.19,
+     "win": 28.2,
+     "meanR": -0.221,
+     "meanR_ci": [
+      -0.435,
+      0.012
+     ],
+     "usd_per_trade": -50.0,
+     "randomR": -0.212,
+     "edgeR": -0.009,
+     "edge_ci": [
+      -0.252,
+      0.237
+     ]
+    },
+    "2025Q2": {
+     "n": 118,
+     "trades_day": 2.36,
+     "win": 17.8,
+     "meanR": -0.538,
+     "meanR_ci": [
+      -0.694,
+      -0.354
+     ],
+     "usd_per_trade": -109.2,
+     "randomR": -0.236,
+     "edgeR": -0.302,
+     "edge_ci": [
+      -0.493,
+      -0.103
+     ]
+    },
+    "2025Q3": {
+     "n": 210,
+     "trades_day": 3.62,
+     "win": 35.2,
+     "meanR": -0.02,
+     "meanR_ci": [
+      -0.181,
+      0.154
+     ],
+     "usd_per_trade": -5.5,
+     "randomR": -0.165,
+     "edgeR": 0.145,
+     "edge_ci": [
+      0.002,
+      0.306
+     ]
+    },
+    "2025Q4": {
+     "n": 153,
+     "trades_day": 3.12,
+     "win": 30.1,
+     "meanR": -0.153,
+     "meanR_ci": [
+      -0.335,
+      0.007
+     ],
+     "usd_per_trade": -29.0,
+     "randomR": -0.115,
+     "edgeR": -0.038,
+     "edge_ci": [
+      -0.217,
+      0.123
+     ]
+    },
+    "2026Q1": {
+     "n": 119,
+     "trades_day": 2.7,
+     "win": 37.0,
+     "meanR": 0.059,
+     "meanR_ci": [
+      -0.15,
+      0.313
+     ],
+     "usd_per_trade": 37.5,
+     "randomR": -0.116,
+     "edgeR": 0.174,
+     "edge_ci": [
+      -0.046,
+      0.424
+     ]
+    },
+    "2026Q2": {
+     "n": 189,
+     "trades_day": 3.57,
+     "win": 32.3,
+     "meanR": -0.087,
+     "meanR_ci": [
+      -0.282,
+      0.089
+     ],
+     "usd_per_trade": 11.3,
+     "randomR": -0.146,
+     "edgeR": 0.06,
+     "edge_ci": [
+      -0.13,
+      0.244
+     ]
+    },
+    "2026Q3": {
+     "n": 66,
+     "trades_day": 3.0,
+     "win": 36.4,
+     "meanR": 0.032,
+     "meanR_ci": [
+      -0.295,
+      0.348
+     ],
+     "usd_per_trade": 60.6,
+     "randomR": -0.207,
+     "edgeR": 0.239,
+     "edge_ci": [
+      -0.079,
+      0.535
+     ]
+    }
+   },
+   "reclaim2.0": {
+    "n": 183,
+    "trades_day": 0.53,
+    "win": 35.5,
+    "meanR": -0.046,
+    "meanR_ci": [
+     -0.224,
+     0.136
+    ],
+    "usd_per_trade": -13.1,
+    "randomR": -0.042,
+    "edgeR": -0.003,
+    "edge_ci": [
+     -0.184,
+     0.185
+    ]
+   },
+   "reclaim2.0_first_half": {
+    "n": 94,
+    "trades_day": 0.54,
+    "win": 30.9,
+    "meanR": -0.201,
+    "meanR_ci": [
+     -0.427,
+     0.041
+    ],
+    "usd_per_trade": -77.9,
+    "randomR": -0.105,
+    "edgeR": -0.096,
+    "edge_ci": [
+     -0.33,
+     0.157
+    ]
+   },
+   "reclaim2.0_second_half": {
+    "n": 89,
+    "trades_day": 0.51,
+    "win": 40.4,
+    "meanR": 0.119,
+    "meanR_ci": [
+     -0.139,
+     0.379
+    ],
+    "usd_per_trade": 55.3,
+    "randomR": 0.035,
+    "edgeR": 0.084,
+    "edge_ci": [
+     -0.189,
+     0.355
+    ]
+   },
+   "reclaim2.0_by_regime": {
+    "low vol": {
+     "n": 88,
+     "trades_day": 0.79,
+     "win": 34.1,
+     "meanR": -0.089,
+     "meanR_ci": [
+      -0.323,
+      0.14
+     ],
+     "usd_per_trade": -31.4,
+     "randomR": -0.034,
+     "edgeR": -0.056,
+     "edge_ci": [
+      -0.312,
+      0.182
+     ]
+    },
+    "mid vol": {
+     "n": 48,
+     "trades_day": 0.43,
+     "win": 27.1,
+     "meanR": -0.326,
+     "meanR_ci": [
+      -0.652,
+      0.037
+     ],
+     "usd_per_trade": -134.5,
+     "randomR": -0.111,
+     "edgeR": -0.215,
+     "edge_ci": [
+      -0.552,
+      0.135
+     ]
+    },
+    "high vol": {
+     "n": 43,
+     "trades_day": 0.38,
+     "win": 46.5,
+     "meanR": 0.308,
+     "meanR_ci": [
+      -0.117,
+      0.721
+     ],
+     "usd_per_trade": 137.7,
+     "randomR": 0.085,
+     "edgeR": 0.223,
+     "edge_ci": [
+      -0.158,
+      0.655
+     ]
+    }
+   },
+   "reclaim2.0_by_quarter": {
+    "2024Q4": {
+     "n": 11,
+     "trades_day": 0.48,
+     "win": 45.5,
+     "meanR": -0.018,
+     "meanR_ci": [
+      -0.795,
+      0.693
+     ],
+     "usd_per_trade": 4.1,
+     "randomR": -0.304,
+     "edgeR": 0.287,
+     "edge_ci": [
+      -0.62,
+      0.976
+     ]
+    },
+    "2025Q1": {
+     "n": 15,
+     "trades_day": 0.32,
+     "win": 6.7,
+     "meanR": -0.959,
+     "meanR_ci": [
+      -1.037,
+      -0.805
+     ],
+     "usd_per_trade": -406.7,
+     "randomR": -0.077,
+     "edgeR": -0.881,
+     "edge_ci": [
+      -1.078,
+      -0.713
+     ]
+    },
+    "2025Q2": {
+     "n": 20,
+     "trades_day": 0.4,
+     "win": 45.0,
+     "meanR": 0.096,
+     "meanR_ci": [
+      -0.376,
+      0.591
+     ],
+     "usd_per_trade": 63.2,
+     "randomR": -0.126,
+     "edgeR": 0.221,
+     "edge_ci": [
+      -0.259,
+      0.742
+     ]
+    },
+    "2025Q3": {
+     "n": 52,
+     "trades_day": 0.9,
+     "win": 28.8,
+     "meanR": -0.153,
+     "meanR_ci": [
+      -0.454,
+      0.161
+     ],
+     "usd_per_trade": -62.9,
+     "randomR": -0.04,
+     "edgeR": -0.113,
+     "edge_ci": [
+      -0.464,
+      0.222
+     ]
+    },
+    "2025Q4": {
+     "n": 36,
+     "trades_day": 0.73,
+     "win": 38.9,
+     "meanR": 0.048,
+     "meanR_ci": [
+      -0.391,
+      0.487
+     ],
+     "usd_per_trade": 25.7,
+     "randomR": -0.037,
+     "edgeR": 0.084,
+     "edge_ci": [
+      -0.344,
+      0.512
+     ]
+    },
+    "2026Q1": {
+     "n": 19,
+     "trades_day": 0.43,
+     "win": 47.4,
+     "meanR": 0.322,
+     "meanR_ci": [
+      -0.133,
+      0.774
+     ],
+     "usd_per_trade": 165.8,
+     "randomR": 0.032,
+     "edgeR": 0.29,
+     "edge_ci": [
+      -0.266,
+      0.789
+     ]
+    },
+    "2026Q2": {
+     "n": 25,
+     "trades_day": 0.47,
+     "win": 40.0,
+     "meanR": 0.142,
+     "meanR_ci": [
+      -0.408,
+      0.748
+     ],
+     "usd_per_trade": 45.8,
+     "randomR": 0.107,
+     "edgeR": 0.034,
+     "edge_ci": [
+      -0.546,
+      0.641
+     ]
+    },
+    "2026Q3": {
+     "n": 5,
+     "trades_day": 0.23,
+     "win": 40.0,
+     "meanR": 0.174,
+     "meanR_ci": [
+      -1.037,
+      1.232
+     ],
+     "usd_per_trade": 88.0,
+     "randomR": 0.186,
+     "edgeR": -0.012,
+     "edge_ci": [
+      -0.926,
+      1.102
+     ]
+    }
+   }
+  },
+  "Main options levels + EM filter": {
+   "level_t15": {
+    "lift": -0.001,
+    "ci": [
+     -0.025,
+     0.026
+    ],
+    "days": 346,
+    "entries_day": 58.1
+   },
+   "level_t15_first_half": {
+    "lift": 0.009,
+    "ci": [
+     -0.028,
+     0.045
+    ],
+    "days": 173,
+    "entries_day": 61.0
+   },
+   "level_t15_second_half": {
+    "lift": -0.011,
+    "ci": [
+     -0.046,
+     0.027
+    ],
+    "days": 173,
+    "entries_day": 55.1
+   },
+   "level_t30": {
+    "lift": -0.009,
+    "ci": [
+     -0.045,
+     0.029
+    ],
+    "days": 346,
+    "entries_day": 58.1
+   },
+   "level_t30_first_half": {
+    "lift": 0.01,
+    "ci": [
+     -0.046,
+     0.066
+    ],
+    "days": 173,
+    "entries_day": 61.0
+   },
+   "level_t30_second_half": {
+    "lift": -0.025,
+    "ci": [
+     -0.07,
+     0.027
+    ],
+    "days": 173,
+    "entries_day": 55.1
+   },
+   "reject1.0": {
+    "n": 2800,
+    "trades_day": 8.09,
+    "win": 42.1,
+    "meanR": -0.213,
+    "meanR_ci": [
+     -0.247,
+     -0.18
+    ],
+    "usd_per_trade": -41.2,
+    "randomR": -0.234,
+    "edgeR": 0.021,
+    "edge_ci": [
+     -0.013,
+     0.054
+    ]
+   },
+   "reject1.0_first_half": {
+    "n": 1360,
+    "trades_day": 7.86,
+    "win": 40.9,
+    "meanR": -0.242,
+    "meanR_ci": [
+     -0.285,
+     -0.193
+    ],
+    "usd_per_trade": -46.4,
+    "randomR": -0.241,
+    "edgeR": -0.001,
+    "edge_ci": [
+     -0.042,
+     0.042
+    ]
+   },
+   "reject1.0_second_half": {
+    "n": 1440,
+    "trades_day": 8.32,
+    "win": 43.2,
+    "meanR": -0.186,
+    "meanR_ci": [
+     -0.234,
+     -0.14
+    ],
+    "usd_per_trade": -36.4,
+    "randomR": -0.228,
+    "edgeR": 0.042,
+    "edge_ci": [
+     -0.005,
+     0.085
+    ]
+   },
+   "reject1.0_by_regime": {
+    "low vol": {
+     "n": 859,
+     "trades_day": 7.67,
+     "win": 45.1,
+     "meanR": -0.157,
+     "meanR_ci": [
+      -0.213,
+      -0.096
+     ],
+     "usd_per_trade": -29.7,
+     "randomR": -0.202,
+     "edgeR": 0.045,
+     "edge_ci": [
+      -0.012,
+      0.102
+     ]
+    },
+    "mid vol": {
+     "n": 894,
+     "trades_day": 7.98,
+     "win": 39.3,
+     "meanR": -0.271,
+     "meanR_ci": [
+      -0.324,
+      -0.219
+     ],
+     "usd_per_trade": -57.6,
+     "randomR": -0.238,
+     "edgeR": -0.033,
+     "edge_ci": [
+      -0.083,
+      0.021
+     ]
+    },
+    "high vol": {
+     "n": 976,
+     "trades_day": 8.71,
+     "win": 43.0,
+     "meanR": -0.189,
+     "meanR_ci": [
+      -0.251,
+      -0.131
+     ],
+     "usd_per_trade": -30.4,
+     "randomR": -0.251,
+     "edgeR": 0.062,
+     "edge_ci": [
+      0.006,
+      0.117
+     ]
+    }
+   },
+   "reject1.0_by_quarter": {
+    "2024Q4": {
+     "n": 169,
+     "trades_day": 7.35,
+     "win": 43.8,
+     "meanR": -0.184,
+     "meanR_ci": [
+      -0.325,
+      -0.017
+     ],
+     "usd_per_trade": -39.2,
+     "randomR": -0.232,
+     "edgeR": 0.048,
+     "edge_ci": [
+      -0.064,
+      0.171
+     ]
+    },
+    "2025Q1": {
+     "n": 386,
+     "trades_day": 8.21,
+     "win": 40.2,
+     "meanR": -0.254,
+     "meanR_ci": [
+      -0.337,
+      -0.173
+     ],
+     "usd_per_trade": -45.4,
+     "randomR": -0.269,
+     "edgeR": 0.015,
+     "edge_ci": [
+      -0.066,
+      0.097
+     ]
+    },
+    "2025Q2": {
+     "n": 389,
+     "trades_day": 7.78,
+     "win": 37.5,
+     "meanR": -0.314,
+     "meanR_ci": [
+      -0.403,
+      -0.235
+     ],
+     "usd_per_trade": -53.4,
+     "randomR": -0.281,
+     "edgeR": -0.033,
+     "edge_ci": [
+      -0.11,
+      0.042
+     ]
+    },
+    "2025Q3": {
+     "n": 456,
+     "trades_day": 7.86,
+     "win": 44.7,
+     "meanR": -0.163,
+     "meanR_ci": [
+      -0.244,
+      -0.065
+     ],
+     "usd_per_trade": -36.8,
+     "randomR": -0.18,
+     "edgeR": 0.017,
+     "edge_ci": [
+      -0.068,
+      0.111
+     ]
+    },
+    "2025Q4": {
+     "n": 374,
+     "trades_day": 7.63,
+     "win": 46.0,
+     "meanR": -0.129,
+     "meanR_ci": [
+      -0.225,
+      -0.043
+     ],
+     "usd_per_trade": -22.2,
+     "randomR": -0.23,
+     "edgeR": 0.101,
+     "edge_ci": [
+      0.001,
+      0.177
+     ]
+    },
+    "2026Q1": {
+     "n": 360,
+     "trades_day": 8.18,
+     "win": 42.8,
+     "meanR": -0.194,
+     "meanR_ci": [
+      -0.276,
+      -0.114
+     ],
+     "usd_per_trade": -40.0,
+     "randomR": -0.181,
+     "edgeR": -0.014,
+     "edge_ci": [
+      -0.103,
+      0.073
+     ]
+    },
+    "2026Q2": {
+     "n": 471,
+     "trades_day": 8.89,
+     "win": 40.3,
+     "meanR": -0.244,
+     "meanR_ci": [
+      -0.332,
+      -0.161
+     ],
+     "usd_per_trade": -53.2,
+     "randomR": -0.239,
+     "edgeR": -0.004,
+     "edge_ci": [
+      -0.086,
+      0.075
+     ]
+    },
+    "2026Q3": {
+     "n": 195,
+     "trades_day": 8.86,
+     "win": 42.6,
+     "meanR": -0.2,
+     "meanR_ci": [
+      -0.333,
+      -0.062
+     ],
+     "usd_per_trade": -31.4,
+     "randomR": -0.295,
+     "edgeR": 0.095,
+     "edge_ci": [
+      -0.029,
+      0.225
+     ]
+    }
+   },
+   "reject2.0": {
+    "n": 2800,
+    "trades_day": 8.09,
+    "win": 30.6,
+    "meanR": -0.146,
+    "meanR_ci": [
+     -0.191,
+     -0.098
+    ],
+    "usd_per_trade": -23.6,
+    "randomR": -0.182,
+    "edgeR": 0.037,
+    "edge_ci": [
+     -0.008,
+     0.082
+    ]
+   },
+   "reject2.0_first_half": {
+    "n": 1360,
+    "trades_day": 7.86,
+    "win": 28.2,
+    "meanR": -0.227,
+    "meanR_ci": [
+     -0.29,
+     -0.162
+    ],
+    "usd_per_trade": -44.9,
+    "randomR": -0.232,
+    "edgeR": 0.005,
+    "edge_ci": [
+     -0.061,
+     0.069
+    ]
+   },
+   "reject2.0_second_half": {
+    "n": 1440,
+    "trades_day": 8.32,
+    "win": 32.9,
+    "meanR": -0.068,
+    "meanR_ci": [
+     -0.132,
+     -0.004
+    ],
+    "usd_per_trade": -3.6,
+    "randomR": -0.136,
+    "edgeR": 0.068,
+    "edge_ci": [
+     0.01,
+     0.128
+    ]
+   },
+   "reject2.0_by_regime": {
+    "low vol": {
+     "n": 859,
+     "trades_day": 7.67,
+     "win": 32.0,
+     "meanR": -0.115,
+     "meanR_ci": [
+      -0.206,
+      -0.027
+     ],
+     "usd_per_trade": -18.3,
+     "randomR": -0.181,
+     "edgeR": 0.067,
+     "edge_ci": [
+      -0.022,
+      0.149
+     ]
+    },
+    "mid vol": {
+     "n": 894,
+     "trades_day": 7.98,
+     "win": 28.4,
+     "meanR": -0.21,
+     "meanR_ci": [
+      -0.284,
+      -0.132
+     ],
+     "usd_per_trade": -43.4,
+     "randomR": -0.185,
+     "edgeR": -0.025,
+     "edge_ci": [
+      -0.102,
+      0.049
+     ]
+    },
+    "high vol": {
+     "n": 976,
+     "trades_day": 8.71,
+     "win": 32.2,
+     "meanR": -0.089,
+     "meanR_ci": [
+      -0.168,
+      -0.004
+     ],
+     "usd_per_trade": -2.0,
+     "randomR": -0.17,
+     "edgeR": 0.08,
+     "edge_ci": [
+      0.01,
+      0.149
+     ]
+    }
+   },
+   "reject2.0_by_quarter": {
+    "2024Q4": {
+     "n": 169,
+     "trades_day": 7.35,
+     "win": 31.4,
+     "meanR": -0.131,
+     "meanR_ci": [
+      -0.308,
+      0.021
+     ],
+     "usd_per_trade": -40.2,
+     "randomR": -0.203,
+     "edgeR": 0.072,
+     "edge_ci": [
+      -0.093,
+      0.219
+     ]
+    },
+    "2025Q1": {
+     "n": 386,
+     "trades_day": 8.21,
+     "win": 27.7,
+     "meanR": -0.231,
+     "meanR_ci": [
+      -0.332,
+      -0.119
+     ],
+     "usd_per_trade": -41.0,
+     "randomR": -0.254,
+     "edgeR": 0.023,
+     "edge_ci": [
+      -0.082,
+      0.137
+     ]
+    },
+    "2025Q2": {
+     "n": 389,
+     "trades_day": 7.78,
+     "win": 24.4,
+     "meanR": -0.343,
+     "meanR_ci": [
+      -0.453,
+      -0.24
+     ],
+     "usd_per_trade": -59.0,
+     "randomR": -0.283,
+     "edgeR": -0.06,
+     "edge_ci": [
+      -0.164,
+      0.047
+     ]
+    },
+    "2025Q3": {
+     "n": 456,
+     "trades_day": 7.86,
+     "win": 32.0,
+     "meanR": -0.115,
+     "meanR_ci": [
+      -0.24,
+      0.019
+     ],
+     "usd_per_trade": -28.0,
+     "randomR": -0.167,
+     "edgeR": 0.051,
+     "edge_ci": [
+      -0.07,
+      0.174
+     ]
+    },
+    "2025Q4": {
+     "n": 374,
+     "trades_day": 7.63,
+     "win": 33.2,
+     "meanR": -0.064,
+     "meanR_ci": [
+      -0.193,
+      0.081
+     ],
+     "usd_per_trade": -1.5,
+     "randomR": -0.165,
+     "edgeR": 0.101,
+     "edge_ci": [
+      -0.024,
+      0.235
+     ]
+    },
+    "2026Q1": {
+     "n": 360,
+     "trades_day": 8.18,
+     "win": 34.7,
+     "meanR": -0.014,
+     "meanR_ci": [
+      -0.136,
+      0.103
+     ],
+     "usd_per_trade": 3.9,
+     "randomR": -0.077,
+     "edgeR": 0.063,
+     "edge_ci": [
+      -0.057,
+      0.194
+     ]
+    },
+    "2026Q2": {
+     "n": 471,
+     "trades_day": 8.89,
+     "win": 31.2,
+     "meanR": -0.118,
+     "meanR_ci": [
+      -0.23,
+      -0.002
+     ],
+     "usd_per_trade": -11.6,
+     "randomR": -0.137,
+     "edgeR": 0.02,
+     "edge_ci": [
+      -0.078,
+      0.121
+     ]
+    },
+    "2026Q3": {
+     "n": 195,
+     "trades_day": 8.86,
+     "win": 30.8,
+     "meanR": -0.132,
+     "meanR_ci": [
+      -0.292,
+      0.027
+     ],
+     "usd_per_trade": -16.5,
+     "randomR": -0.199,
+     "edgeR": 0.067,
+     "edge_ci": [
+      -0.078,
+      0.206
+     ]
+    }
+   },
+   "reclaim2.0": {
+    "n": 759,
+    "trades_day": 2.19,
+    "win": 34.1,
+    "meanR": -0.053,
+    "meanR_ci": [
+     -0.147,
+     0.032
+    ],
+    "usd_per_trade": -19.2,
+    "randomR": -0.022,
+    "edgeR": -0.03,
+    "edge_ci": [
+     -0.106,
+     0.052
+    ]
+   },
+   "reclaim2.0_first_half": {
+    "n": 427,
+    "trades_day": 2.47,
+    "win": 34.2,
+    "meanR": -0.07,
+    "meanR_ci": [
+     -0.194,
+     0.058
+    ],
+    "usd_per_trade": -28.9,
+    "randomR": -0.033,
+    "edgeR": -0.038,
+    "edge_ci": [
+     -0.143,
+     0.068
+    ]
+   },
+   "reclaim2.0_second_half": {
+    "n": 332,
+    "trades_day": 1.92,
+    "win": 34.0,
+    "meanR": -0.03,
+    "meanR_ci": [
+     -0.165,
+     0.09
+    ],
+    "usd_per_trade": -6.7,
+    "randomR": -0.008,
+    "edgeR": -0.021,
+    "edge_ci": [
+     -0.155,
+     0.101
+    ]
+   },
+   "reclaim2.0_by_regime": {
+    "low vol": {
+     "n": 292,
+     "trades_day": 2.61,
+     "win": 32.5,
+     "meanR": -0.118,
+     "meanR_ci": [
+      -0.248,
+      0.019
+     ],
+     "usd_per_trade": -44.6,
+     "randomR": -0.041,
+     "edgeR": -0.077,
+     "edge_ci": [
+      -0.177,
+      0.044
+     ]
+    },
+    "mid vol": {
+     "n": 249,
+     "trades_day": 2.22,
+     "win": 32.9,
+     "meanR": -0.087,
+     "meanR_ci": [
+      -0.255,
+      0.075
+     ],
+     "usd_per_trade": -36.4,
+     "randomR": -0.035,
+     "edgeR": -0.052,
+     "edge_ci": [
+      -0.205,
+      0.098
+     ]
+    },
+    "high vol": {
+     "n": 194,
+     "trades_day": 1.73,
+     "win": 37.1,
+     "meanR": 0.056,
+     "meanR_ci": [
+      -0.113,
+      0.225
+     ],
+     "usd_per_trade": 32.4,
+     "randomR": 0.007,
+     "edgeR": 0.049,
+     "edge_ci": [
+      -0.112,
+      0.206
+     ]
+    }
+   },
+   "reclaim2.0_by_quarter": {
+    "2024Q4": {
+     "n": 64,
+     "trades_day": 2.78,
+     "win": 28.1,
+     "meanR": -0.272,
+     "meanR_ci": [
+      -0.553,
+      0.007
+     ],
+     "usd_per_trade": -119.0,
+     "randomR": -0.109,
+     "edgeR": -0.163,
+     "edge_ci": [
+      -0.371,
+      0.046
+     ]
+    },
+    "2025Q1": {
+     "n": 112,
+     "trades_day": 2.38,
+     "win": 35.7,
+     "meanR": -0.025,
+     "meanR_ci": [
+      -0.278,
+      0.198
+     ],
+     "usd_per_trade": -16.1,
+     "randomR": -0.018,
+     "edgeR": -0.007,
+     "edge_ci": [
+      -0.229,
+      0.203
+     ]
+    },
+    "2025Q2": {
+     "n": 103,
+     "trades_day": 2.06,
+     "win": 36.9,
+     "meanR": 0.016,
+     "meanR_ci": [
+      -0.201,
+      0.244
+     ],
+     "usd_per_trade": 10.0,
+     "randomR": -0.043,
+     "edgeR": 0.058,
+     "edge_ci": [
+      -0.183,
+      0.29
+     ]
+    },
+    "2025Q3": {
+     "n": 163,
+     "trades_day": 2.81,
+     "win": 31.3,
+     "meanR": -0.15,
+     "meanR_ci": [
+      -0.344,
+      0.067
+     ],
+     "usd_per_trade": -57.4,
+     "randomR": 0.009,
+     "edgeR": -0.159,
+     "edge_ci": [
+      -0.336,
+      0.038
+     ]
+    },
+    "2025Q4": {
+     "n": 107,
+     "trades_day": 2.18,
+     "win": 34.6,
+     "meanR": -0.041,
+     "meanR_ci": [
+      -0.259,
+      0.169
+     ],
+     "usd_per_trade": -18.6,
+     "randomR": 0.02,
+     "edgeR": -0.062,
+     "edge_ci": [
+      -0.255,
+      0.137
+     ]
+    },
+    "2026Q1": {
+     "n": 91,
+     "trades_day": 2.07,
+     "win": 37.4,
+     "meanR": 0.109,
+     "meanR_ci": [
+      -0.146,
+      0.405
+     ],
+     "usd_per_trade": 57.0,
+     "randomR": 0.083,
+     "edgeR": 0.026,
+     "edge_ci": [
+      -0.188,
+      0.255
+     ]
+    },
+    "2026Q2": {
+     "n": 95,
+     "trades_day": 1.79,
+     "win": 34.7,
+     "meanR": -0.009,
+     "meanR_ci": [
+      -0.218,
+      0.221
+     ],
+     "usd_per_trade": 0.5,
+     "randomR": -0.138,
+     "edgeR": 0.129,
+     "edge_ci": [
+      -0.12,
+      0.379
+     ]
+    },
+    "2026Q3": {
+     "n": 24,
+     "trades_day": 1.09,
+     "win": 33.3,
+     "meanR": -0.06,
+     "meanR_ci": [
+      -0.559,
+      0.426
+     ],
+     "usd_per_trade": -3.8,
+     "randomR": -0.121,
+     "edgeR": 0.06,
+     "edge_ci": [
+      -0.489,
+      0.677
+     ]
+    }
+   }
+  },
+  "Main full daytime (options + ON H/L + 3D + 7D)": {
+   "level_t15": {
+    "lift": 0.003,
+    "ci": [
+     -0.017,
+     0.024
+    ],
+    "days": 346,
+    "entries_day": 80.4
+   },
+   "level_t15_first_half": {
+    "lift": 0.014,
+    "ci": [
+     -0.02,
+     0.043
+    ],
+    "days": 173,
+    "entries_day": 84.9
+   },
+   "level_t15_second_half": {
+    "lift": -0.008,
+    "ci": [
+     -0.033,
+     0.021
+    ],
+    "days": 173,
+    "entries_day": 75.9
+   },
+   "level_t30": {
+    "lift": -0.007,
+    "ci": [
+     -0.039,
+     0.02
+    ],
+    "days": 346,
+    "entries_day": 80.4
+   },
+   "level_t30_first_half": {
+    "lift": -0.013,
+    "ci": [
+     -0.054,
+     0.035
+    ],
+    "days": 173,
+    "entries_day": 84.9
+   },
+   "level_t30_second_half": {
+    "lift": -0.003,
+    "ci": [
+     -0.042,
+     0.035
+    ],
+    "days": 173,
+    "entries_day": 75.9
+   },
+   "reject1.0": {
+    "n": 3821,
+    "trades_day": 11.04,
+    "win": 42.2,
+    "meanR": -0.211,
+    "meanR_ci": [
+     -0.241,
+     -0.18
+    ],
+    "usd_per_trade": -40.5,
+    "randomR": -0.234,
+    "edgeR": 0.023,
+    "edge_ci": [
+     -0.002,
+     0.049
+    ]
+   },
+   "reject1.0_first_half": {
+    "n": 1870,
+    "trades_day": 10.81,
+    "win": 41.7,
+    "meanR": -0.227,
+    "meanR_ci": [
+     -0.275,
+     -0.185
+    ],
+    "usd_per_trade": -44.1,
+    "randomR": -0.245,
+    "edgeR": 0.018,
+    "edge_ci": [
+     -0.018,
+     0.052
+    ]
+   },
+   "reject1.0_second_half": {
+    "n": 1951,
+    "trades_day": 11.28,
+    "win": 42.7,
+    "meanR": -0.196,
+    "meanR_ci": [
+     -0.238,
+     -0.153
+    ],
+    "usd_per_trade": -37.0,
+    "randomR": -0.224,
+    "edgeR": 0.028,
+    "edge_ci": [
+     -0.005,
+     0.066
+    ]
+   },
+   "reject1.0_by_regime": {
+    "low vol": {
+     "n": 1239,
+     "trades_day": 11.06,
+     "win": 46.2,
+     "meanR": -0.134,
+     "meanR_ci": [
+      -0.186,
+      -0.079
+     ],
+     "usd_per_trade": -23.8,
+     "randomR": -0.197,
+     "edgeR": 0.063,
+     "edge_ci": [
+      0.02,
+      0.103
+     ]
+    },
+    "mid vol": {
+     "n": 1209,
+     "trades_day": 10.79,
+     "win": 39.6,
+     "meanR": -0.263,
+     "meanR_ci": [
+      -0.314,
+      -0.209
+     ],
+     "usd_per_trade": -54.4,
+     "randomR": -0.24,
+     "edgeR": -0.023,
+     "edge_ci": [
+      -0.064,
+      0.023
+     ]
+    },
+    "high vol": {
+     "n": 1269,
+     "trades_day": 11.33,
+     "win": 41.7,
+     "meanR": -0.216,
+     "meanR_ci": [
+      -0.272,
+      -0.159
+     ],
+     "usd_per_trade": -38.6,
+     "randomR": -0.257,
+     "edgeR": 0.041,
+     "edge_ci": [
+      -0.009,
+      0.09
+     ]
+    }
+   },
+   "reject1.0_by_quarter": {
+    "2024Q4": {
+     "n": 243,
+     "trades_day": 10.57,
+     "win": 44.0,
+     "meanR": -0.183,
+     "meanR_ci": [
+      -0.31,
+      -0.051
+     ],
+     "usd_per_trade": -35.3,
+     "randomR": -0.224,
+     "edgeR": 0.041,
+     "edge_ci": [
+      -0.046,
+      0.128
+     ]
+    },
+    "2025Q1": {
+     "n": 538,
+     "trades_day": 11.45,
+     "win": 39.8,
+     "meanR": -0.26,
+     "meanR_ci": [
+      -0.343,
+      -0.185
+     ],
+     "usd_per_trade": -51.6,
+     "randomR": -0.273,
+     "edgeR": 0.013,
+     "edge_ci": [
+      -0.057,
+      0.084
+     ]
+    },
+    "2025Q2": {
+     "n": 510,
+     "trades_day": 10.2,
+     "win": 39.2,
+     "meanR": -0.279,
+     "meanR_ci": [
+      -0.356,
+      -0.209
+     ],
+     "usd_per_trade": -48.4,
+     "randomR": -0.291,
+     "edgeR": 0.012,
+     "edge_ci": [
+      -0.052,
+      0.076
+     ]
+    },
+    "2025Q3": {
+     "n": 641,
+     "trades_day": 11.05,
+     "win": 46.0,
+     "meanR": -0.137,
+     "meanR_ci": [
+      -0.21,
+      -0.06
+     ],
+     "usd_per_trade": -28.2,
+     "randomR": -0.181,
+     "edgeR": 0.044,
+     "edge_ci": [
+      -0.016,
+      0.111
+     ]
+    },
+    "2025Q4": {
+     "n": 516,
+     "trades_day": 10.53,
+     "win": 44.2,
+     "meanR": -0.167,
+     "meanR_ci": [
+      -0.251,
+      -0.094
+     ],
+     "usd_per_trade": -29.3,
+     "randomR": -0.217,
+     "edgeR": 0.05,
+     "edge_ci": [
+      -0.017,
+      0.107
+     ]
+    },
+    "2026Q1": {
+     "n": 526,
+     "trades_day": 11.95,
+     "win": 43.2,
+     "meanR": -0.187,
+     "meanR_ci": [
+      -0.263,
+      -0.111
+     ],
+     "usd_per_trade": -30.5,
+     "randomR": -0.182,
+     "edgeR": -0.005,
+     "edge_ci": [
+      -0.066,
+      0.062
+     ]
+    },
+    "2026Q2": {
+     "n": 586,
+     "trades_day": 11.06,
+     "win": 41.0,
+     "meanR": -0.23,
+     "meanR_ci": [
+      -0.301,
+      -0.145
+     ],
+     "usd_per_trade": -48.9,
+     "randomR": -0.237,
+     "edgeR": 0.007,
+     "edge_ci": [
+      -0.057,
+      0.08
+     ]
+    },
+    "2026Q3": {
+     "n": 261,
+     "trades_day": 11.86,
+     "win": 38.7,
+     "meanR": -0.277,
+     "meanR_ci": [
+      -0.399,
+      -0.143
+     ],
+     "usd_per_trade": -60.2,
+     "randomR": -0.316,
+     "edgeR": 0.039,
+     "edge_ci": [
+      -0.062,
+      0.153
+     ]
+    }
+   },
+   "reject2.0": {
+    "n": 3821,
+    "trades_day": 11.04,
+    "win": 30.8,
+    "meanR": -0.141,
+    "meanR_ci": [
+     -0.182,
+     -0.094
+    ],
+    "usd_per_trade": -24.9,
+    "randomR": -0.179,
+    "edgeR": 0.038,
+    "edge_ci": [
+     0.001,
+     0.077
+    ]
+   },
+   "reject2.0_first_half": {
+    "n": 1870,
+    "trades_day": 10.81,
+    "win": 29.1,
+    "meanR": -0.197,
+    "meanR_ci": [
+     -0.25,
+     -0.14
+    ],
+    "usd_per_trade": -41.4,
+    "randomR": -0.227,
+    "edgeR": 0.031,
+    "edge_ci": [
+     -0.019,
+     0.082
+    ]
+   },
+   "reject2.0_second_half": {
+    "n": 1951,
+    "trades_day": 11.28,
+    "win": 32.3,
+    "meanR": -0.088,
+    "meanR_ci": [
+     -0.143,
+     -0.028
+    ],
+    "usd_per_trade": -9.1,
+    "randomR": -0.133,
+    "edgeR": 0.046,
+    "edge_ci": [
+     0.0,
+     0.099
+    ]
+   },
+   "reject2.0_by_regime": {
+    "low vol": {
+     "n": 1239,
+     "trades_day": 11.06,
+     "win": 32.8,
+     "meanR": -0.091,
+     "meanR_ci": [
+      -0.161,
+      -0.025
+     ],
+     "usd_per_trade": -15.0,
+     "randomR": -0.162,
+     "edgeR": 0.071,
+     "edge_ci": [
+      0.011,
+      0.128
+     ]
+    },
+    "mid vol": {
+     "n": 1209,
+     "trades_day": 10.79,
+     "win": 29.0,
+     "meanR": -0.19,
+     "meanR_ci": [
+      -0.26,
+      -0.116
+     ],
+     "usd_per_trade": -38.8,
+     "randomR": -0.188,
+     "edgeR": -0.001,
+     "edge_ci": [
+      -0.066,
+      0.062
+     ]
+    },
+    "high vol": {
+     "n": 1269,
+     "trades_day": 11.33,
+     "win": 31.0,
+     "meanR": -0.126,
+     "meanR_ci": [
+      -0.196,
+      -0.057
+     ],
+     "usd_per_trade": -16.4,
+     "randomR": -0.178,
+     "edgeR": 0.052,
+     "edge_ci": [
+      -0.005,
+      0.109
+     ]
+    }
+   },
+   "reject2.0_by_quarter": {
+    "2024Q4": {
+     "n": 243,
+     "trades_day": 10.57,
+     "win": 32.1,
+     "meanR": -0.111,
+     "meanR_ci": [
+      -0.313,
+      0.056
+     ],
+     "usd_per_trade": -26.4,
+     "randomR": -0.195,
+     "edgeR": 0.084,
+     "edge_ci": [
+      -0.075,
+      0.221
+     ]
+    },
+    "2025Q1": {
+     "n": 538,
+     "trades_day": 11.45,
+     "win": 27.3,
+     "meanR": -0.241,
+     "meanR_ci": [
+      -0.343,
+      -0.146
+     ],
+     "usd_per_trade": -50.5,
+     "randomR": -0.246,
+     "edgeR": 0.005,
+     "edge_ci": [
+      -0.097,
+      0.093
+     ]
+    },
+    "2025Q2": {
+     "n": 510,
+     "trades_day": 10.2,
+     "win": 26.7,
+     "meanR": -0.273,
+     "meanR_ci": [
+      -0.37,
+      -0.177
+     ],
+     "usd_per_trade": -51.6,
+     "randomR": -0.286,
+     "edgeR": 0.013,
+     "edge_ci": [
+      -0.076,
+      0.102
+     ]
+    },
+    "2025Q3": {
+     "n": 641,
+     "trades_day": 11.05,
+     "win": 32.8,
+     "meanR": -0.095,
+     "meanR_ci": [
+      -0.201,
+      0.006
+     ],
+     "usd_per_trade": -22.5,
+     "randomR": -0.156,
+     "edgeR": 0.062,
+     "edge_ci": [
+      -0.038,
+      0.148
+     ]
+    },
+    "2025Q4": {
+     "n": 516,
+     "trades_day": 10.53,
+     "win": 32.2,
+     "meanR": -0.094,
+     "meanR_ci": [
+      -0.2,
+      0.025
+     ],
+     "usd_per_trade": -8.4,
+     "randomR": -0.148,
+     "edgeR": 0.055,
+     "edge_ci": [
+      -0.042,
+      0.153
+     ]
+    },
+    "2026Q1": {
+     "n": 526,
+     "trades_day": 11.95,
+     "win": 33.8,
+     "meanR": -0.041,
+     "meanR_ci": [
+      -0.136,
+      0.045
+     ],
+     "usd_per_trade": 3.1,
+     "randomR": -0.086,
+     "edgeR": 0.046,
+     "edge_ci": [
+      -0.049,
+      0.128
+     ]
+    },
+    "2026Q2": {
+     "n": 586,
+     "trades_day": 11.06,
+     "win": 31.6,
+     "meanR": -0.106,
+     "meanR_ci": [
+      -0.209,
+      0.002
+     ],
+     "usd_per_trade": -13.1,
+     "randomR": -0.14,
+     "edgeR": 0.033,
+     "edge_ci": [
+      -0.059,
+      0.128
+     ]
+    },
+    "2026Q3": {
+     "n": 261,
+     "trades_day": 11.86,
+     "win": 28.7,
+     "meanR": -0.192,
+     "meanR_ci": [
+      -0.345,
+      -0.007
+     ],
+     "usd_per_trade": -40.0,
+     "randomR": -0.213,
+     "edgeR": 0.021,
+     "edge_ci": [
+      -0.1,
+      0.161
+     ]
+    }
+   },
+   "reclaim2.0": {
+    "n": 1049,
+    "trades_day": 3.03,
+    "win": 34.4,
+    "meanR": -0.05,
+    "meanR_ci": [
+     -0.13,
+     0.034
+    ],
+    "usd_per_trade": -16.7,
+    "randomR": -0.032,
+    "edgeR": -0.017,
+    "edge_ci": [
+     -0.099,
+     0.053
+    ]
+   },
+   "reclaim2.0_first_half": {
+    "n": 596,
+    "trades_day": 3.45,
+    "win": 33.1,
+    "meanR": -0.103,
+    "meanR_ci": [
+     -0.206,
+     0.002
+    ],
+    "usd_per_trade": -40.5,
+    "randomR": -0.043,
+    "edgeR": -0.061,
+    "edge_ci": [
+     -0.153,
+     0.033
+    ]
+   },
+   "reclaim2.0_second_half": {
+    "n": 453,
+    "trades_day": 2.62,
+    "win": 36.2,
+    "meanR": 0.02,
+    "meanR_ci": [
+     -0.092,
+     0.133
+    ],
+    "usd_per_trade": 14.6,
+    "randomR": -0.019,
+    "edgeR": 0.039,
+    "edge_ci": [
+     -0.07,
+     0.143
+    ]
+   },
+   "reclaim2.0_by_regime": {
+    "low vol": {
+     "n": 426,
+     "trades_day": 3.8,
+     "win": 32.4,
+     "meanR": -0.129,
+     "meanR_ci": [
+      -0.23,
+      -0.015
+     ],
+     "usd_per_trade": -48.5,
+     "randomR": -0.025,
+     "edgeR": -0.105,
+     "edge_ci": [
+      -0.207,
+      0.004
+     ]
+    },
+    "mid vol": {
+     "n": 335,
+     "trades_day": 2.99,
+     "win": 34.0,
+     "meanR": -0.044,
+     "meanR_ci": [
+      -0.188,
+      0.095
+     ],
+     "usd_per_trade": -16.5,
+     "randomR": -0.063,
+     "edgeR": 0.02,
+     "edge_ci": [
+      -0.121,
+      0.133
+     ]
+    },
+    "high vol": {
+     "n": 252,
+     "trades_day": 2.25,
+     "win": 36.9,
+     "meanR": 0.036,
+     "meanR_ci": [
+      -0.115,
+      0.186
+     ],
+     "usd_per_trade": 25.2,
+     "randomR": -0.013,
+     "edgeR": 0.048,
+     "edge_ci": [
+      -0.091,
+      0.208
+     ]
+    }
+   },
+   "reclaim2.0_by_quarter": {
+    "2024Q4": {
+     "n": 85,
+     "trades_day": 3.7,
+     "win": 32.9,
+     "meanR": -0.136,
+     "meanR_ci": [
+      -0.42,
+      0.136
+     ],
+     "usd_per_trade": -66.4,
+     "randomR": -0.109,
+     "edgeR": -0.027,
+     "edge_ci": [
+      -0.231,
+      0.176
+     ]
+    },
+    "2025Q1": {
+     "n": 152,
+     "trades_day": 3.23,
+     "win": 36.2,
+     "meanR": -0.026,
+     "meanR_ci": [
+      -0.243,
+      0.196
+     ],
+     "usd_per_trade": -12.5,
+     "randomR": -0.05,
+     "edgeR": 0.024,
+     "edge_ci": [
+      -0.168,
+      0.206
+     ]
+    },
+    "2025Q2": {
+     "n": 141,
+     "trades_day": 2.82,
+     "win": 31.2,
+     "meanR": -0.135,
+     "meanR_ci": [
+      -0.314,
+      0.036
+     ],
+     "usd_per_trade": -49.5,
+     "randomR": -0.097,
+     "edgeR": -0.039,
+     "edge_ci": [
+      -0.201,
+      0.142
+     ]
+    },
+    "2025Q3": {
+     "n": 242,
+     "trades_day": 4.17,
+     "win": 30.2,
+     "meanR": -0.178,
+     "meanR_ci": [
+      -0.336,
+      -0.007
+     ],
+     "usd_per_trade": -69.2,
+     "randomR": 0.031,
+     "edgeR": -0.21,
+     "edge_ci": [
+      -0.346,
+      -0.059
+     ]
+    },
+    "2025Q4": {
+     "n": 150,
+     "trades_day": 3.06,
+     "win": 39.3,
+     "meanR": 0.079,
+     "meanR_ci": [
+      -0.136,
+      0.289
+     ],
+     "usd_per_trade": 34.2,
+     "randomR": -0.005,
+     "edgeR": 0.083,
+     "edge_ci": [
+      -0.121,
+      0.285
+     ]
+    },
+    "2026Q1": {
+     "n": 128,
+     "trades_day": 2.91,
+     "win": 39.8,
+     "meanR": 0.155,
+     "meanR_ci": [
+      -0.02,
+      0.375
+     ],
+     "usd_per_trade": 74.2,
+     "randomR": 0.053,
+     "edgeR": 0.102,
+     "edge_ci": [
+      -0.063,
+      0.293
+     ]
+    },
+    "2026Q2": {
+     "n": 116,
+     "trades_day": 2.19,
+     "win": 33.6,
+     "meanR": -0.039,
+     "meanR_ci": [
+      -0.25,
+      0.183
+     ],
+     "usd_per_trade": -15.3,
+     "randomR": -0.089,
+     "edgeR": 0.05,
+     "edge_ci": [
+      -0.156,
+      0.256
+     ]
+    },
+    "2026Q3": {
+     "n": 35,
+     "trades_day": 1.59,
+     "win": 34.3,
+     "meanR": -0.046,
+     "meanR_ci": [
+      -0.417,
+      0.338
+     ],
+     "usd_per_trade": 25.7,
+     "randomR": -0.216,
+     "edgeR": 0.17,
+     "edge_ci": [
+      -0.191,
+      0.597
+     ]
+    }
+   }
+  },
+  "VP only (ON H/L + 3D + 7D)": {
+   "level_t15": {
+    "lift": 0.037,
+    "ci": [
+     -0.009,
+     0.089
+    ],
+    "days": 346,
+    "entries_day": 18.2
+   },
+   "level_t15_first_half": {
+    "lift": 0.042,
+    "ci": [
+     -0.027,
+     0.111
+    ],
+    "days": 173,
+    "entries_day": 19.8
+   },
+   "level_t15_second_half": {
+    "lift": 0.036,
+    "ci": [
+     -0.031,
+     0.103
+    ],
+    "days": 173,
+    "entries_day": 16.6
+   },
+   "level_t30": {
+    "lift": 0.065,
+    "ci": [
+     -0.016,
+     0.142
+    ],
+    "days": 346,
+    "entries_day": 18.2
+   },
+   "level_t30_first_half": {
+    "lift": -0.011,
+    "ci": [
+     -0.113,
+     0.096
+    ],
+    "days": 173,
+    "entries_day": 19.8
+   },
+   "level_t30_second_half": {
+    "lift": 0.139,
+    "ci": [
+     0.031,
+     0.25
+    ],
+    "days": 173,
+    "entries_day": 16.6
+   },
+   "reject1.0": {
+    "n": 883,
+    "trades_day": 2.55,
+    "win": 42.6,
+    "meanR": -0.203,
+    "meanR_ci": [
+     -0.256,
+     -0.151
+    ],
+    "usd_per_trade": -35.9,
+    "randomR": -0.234,
+    "edgeR": 0.031,
+    "edge_ci": [
+     -0.022,
+     0.08
+    ]
+   },
+   "reject1.0_first_half": {
+    "n": 434,
+    "trades_day": 2.51,
+    "win": 44.2,
+    "meanR": -0.173,
+    "meanR_ci": [
+     -0.252,
+     -0.1
+    ],
+    "usd_per_trade": -33.1,
+    "randomR": -0.264,
+    "edgeR": 0.091,
+    "edge_ci": [
+     0.02,
+     0.159
+    ]
+   },
+   "reject1.0_second_half": {
+    "n": 449,
+    "trades_day": 2.6,
+    "win": 41.0,
+    "meanR": -0.231,
+    "meanR_ci": [
+     -0.316,
+     -0.154
+    ],
+    "usd_per_trade": -38.5,
+    "randomR": -0.205,
+    "edgeR": -0.026,
+    "edge_ci": [
+     -0.109,
+     0.049
+    ]
+   },
+   "reject1.0_by_regime": {
+    "low vol": {
+     "n": 318,
+     "trades_day": 2.84,
+     "win": 49.4,
+     "meanR": -0.068,
+     "meanR_ci": [
+      -0.145,
+      0.013
+     ],
+     "usd_per_trade": -3.6,
+     "randomR": -0.186,
+     "edgeR": 0.118,
+     "edge_ci": [
+      0.038,
+      0.199
+     ]
+    },
+    "mid vol": {
+     "n": 272,
+     "trades_day": 2.43,
+     "win": 41.2,
+     "meanR": -0.23,
+     "meanR_ci": [
+      -0.325,
+      -0.131
+     ],
+     "usd_per_trade": -40.5,
+     "randomR": -0.244,
+     "edgeR": 0.014,
+     "edge_ci": [
+      -0.081,
+      0.108
+     ]
+    },
+    "high vol": {
+     "n": 267,
+     "trades_day": 2.38,
+     "win": 36.7,
+     "meanR": -0.318,
+     "meanR_ci": [
+      -0.413,
+      -0.221
+     ],
+     "usd_per_trade": -68.0,
+     "randomR": -0.266,
+     "edgeR": -0.052,
+     "edge_ci": [
+      -0.136,
+      0.043
+     ]
+    }
+   },
+   "reject1.0_by_quarter": {
+    "2024Q4": {
+     "n": 60,
+     "trades_day": 2.61,
+     "win": 45.0,
+     "meanR": -0.165,
+     "meanR_ci": [
+      -0.364,
+      0.029
+     ],
+     "usd_per_trade": -23.5,
+     "randomR": -0.233,
+     "edgeR": 0.069,
+     "edge_ci": [
+      -0.119,
+      0.249
+     ]
+    },
+    "2025Q1": {
+     "n": 120,
+     "trades_day": 2.55,
+     "win": 37.5,
+     "meanR": -0.301,
+     "meanR_ci": [
+      -0.427,
+      -0.159
+     ],
+     "usd_per_trade": -75.5,
+     "randomR": -0.305,
+     "edgeR": 0.004,
+     "edge_ci": [
+      -0.117,
+      0.14
+     ]
+    },
+    "2025Q2": {
+     "n": 114,
+     "trades_day": 2.28,
+     "win": 45.6,
+     "meanR": -0.151,
+     "meanR_ci": [
+      -0.291,
+      -0.013
+     ],
+     "usd_per_trade": -20.5,
+     "randomR": -0.317,
+     "edgeR": 0.166,
+     "edge_ci": [
+      0.044,
+      0.291
+     ]
+    },
+    "2025Q3": {
+     "n": 159,
+     "trades_day": 2.74,
+     "win": 50.3,
+     "meanR": -0.049,
+     "meanR_ci": [
+      -0.161,
+      0.067
+     ],
+     "usd_per_trade": 0.8,
+     "randomR": -0.182,
+     "edgeR": 0.132,
+     "edge_ci": [
+      0.02,
+      0.255
+     ]
+    },
+    "2025Q4": {
+     "n": 125,
+     "trades_day": 2.55,
+     "win": 38.4,
+     "meanR": -0.291,
+     "meanR_ci": [
+      -0.43,
+      -0.164
+     ],
+     "usd_per_trade": -53.1,
+     "randomR": -0.178,
+     "edgeR": -0.114,
+     "edge_ci": [
+      -0.255,
+      0.017
+     ]
+    },
+    "2026Q1": {
+     "n": 141,
+     "trades_day": 3.2,
+     "win": 44.7,
+     "meanR": -0.156,
+     "meanR_ci": [
+      -0.309,
+      -0.014
+     ],
+     "usd_per_trade": -6.0,
+     "randomR": -0.157,
+     "edgeR": 0.002,
+     "edge_ci": [
+      -0.155,
+      0.143
+     ]
+    },
+    "2026Q2": {
+     "n": 103,
+     "trades_day": 1.94,
+     "win": 43.7,
+     "meanR": -0.171,
+     "meanR_ci": [
+      -0.34,
+      -0.007
+     ],
+     "usd_per_trade": -22.0,
+     "randomR": -0.238,
+     "edgeR": 0.067,
+     "edge_ci": [
+      -0.098,
+      0.231
+     ]
+    },
+    "2026Q3": {
+     "n": 61,
+     "trades_day": 2.77,
+     "win": 26.2,
+     "meanR": -0.527,
+     "meanR_ci": [
+      -0.751,
+      -0.292
+     ],
+     "usd_per_trade": -151.2,
+     "randomR": -0.354,
+     "edgeR": -0.174,
+     "edge_ci": [
+      -0.402,
+      0.051
+     ]
+    }
+   },
+   "reject2.0": {
+    "n": 883,
+    "trades_day": 2.55,
+    "win": 30.9,
+    "meanR": -0.135,
+    "meanR_ci": [
+     -0.211,
+     -0.064
+    ],
+    "usd_per_trade": -28.6,
+    "randomR": -0.184,
+    "edgeR": 0.049,
+    "edge_ci": [
+     -0.023,
+     0.127
+    ]
+   },
+   "reject2.0_first_half": {
+    "n": 434,
+    "trades_day": 2.51,
+    "win": 31.8,
+    "meanR": -0.113,
+    "meanR_ci": [
+     -0.223,
+     -0.012
+    ],
+    "usd_per_trade": -31.6,
+    "randomR": -0.24,
+    "edgeR": 0.127,
+    "edge_ci": [
+     0.016,
+     0.23
+    ]
+   },
+   "reject2.0_second_half": {
+    "n": 449,
+    "trades_day": 2.6,
+    "win": 30.1,
+    "meanR": -0.157,
+    "meanR_ci": [
+     -0.251,
+     -0.061
+    ],
+    "usd_per_trade": -25.6,
+    "randomR": -0.13,
+    "edgeR": -0.027,
+    "edge_ci": [
+     -0.119,
+     0.07
+    ]
+   },
+   "reject2.0_by_regime": {
+    "low vol": {
+     "n": 318,
+     "trades_day": 2.84,
+     "win": 34.0,
+     "meanR": -0.054,
+     "meanR_ci": [
+      -0.153,
+      0.072
+     ],
+     "usd_per_trade": -8.1,
+     "randomR": -0.146,
+     "edgeR": 0.092,
+     "edge_ci": [
+      -0.027,
+      0.235
+     ]
+    },
+    "mid vol": {
+     "n": 272,
+     "trades_day": 2.43,
+     "win": 31.2,
+     "meanR": -0.121,
+     "meanR_ci": [
+      -0.235,
+      0.006
+     ],
+     "usd_per_trade": -23.1,
+     "randomR": -0.213,
+     "edgeR": 0.092,
+     "edge_ci": [
+      -0.049,
+      0.215
+     ]
+    },
+    "high vol": {
+     "n": 267,
+     "trades_day": 2.38,
+     "win": 26.6,
+     "meanR": -0.258,
+     "meanR_ci": [
+      -0.392,
+      -0.112
+     ],
+     "usd_per_trade": -65.8,
+     "randomR": -0.193,
+     "edgeR": -0.065,
+     "edge_ci": [
+      -0.194,
+      0.074
+     ]
+    }
+   },
+   "reject2.0_by_quarter": {
+    "2024Q4": {
+     "n": 60,
+     "trades_day": 2.61,
+     "win": 35.0,
+     "meanR": -0.02,
+     "meanR_ci": [
+      -0.365,
+      0.338
+     ],
+     "usd_per_trade": 21.1,
+     "randomR": -0.181,
+     "edgeR": 0.161,
+     "edge_ci": [
+      -0.108,
+      0.465
+     ]
+    },
+    "2025Q1": {
+     "n": 120,
+     "trades_day": 2.55,
+     "win": 25.0,
+     "meanR": -0.306,
+     "meanR_ci": [
+      -0.459,
+      -0.121
+     ],
+     "usd_per_trade": -93.9,
+     "randomR": -0.283,
+     "edgeR": -0.023,
+     "edge_ci": [
+      -0.202,
+      0.17
+     ]
+    },
+    "2025Q2": {
+     "n": 114,
+     "trades_day": 2.28,
+     "win": 34.2,
+     "meanR": -0.041,
+     "meanR_ci": [
+      -0.21,
+      0.165
+     ],
+     "usd_per_trade": -19.3,
+     "randomR": -0.289,
+     "edgeR": 0.248,
+     "edge_ci": [
+      0.094,
+      0.438
+     ]
+    },
+    "2025Q3": {
+     "n": 159,
+     "trades_day": 2.74,
+     "win": 34.6,
+     "meanR": -0.045,
+     "meanR_ci": [
+      -0.207,
+      0.135
+     ],
+     "usd_per_trade": -6.7,
+     "randomR": -0.155,
+     "edgeR": 0.11,
+     "edge_ci": [
+      -0.078,
+      0.32
+     ]
+    },
+    "2025Q4": {
+     "n": 125,
+     "trades_day": 2.55,
+     "win": 28.0,
+     "meanR": -0.223,
+     "meanR_ci": [
+      -0.404,
+      -0.022
+     ],
+     "usd_per_trade": -39.1,
+     "randomR": -0.121,
+     "edgeR": -0.102,
+     "edge_ci": [
+      -0.319,
+      0.102
+     ]
+    },
+    "2026Q1": {
+     "n": 141,
+     "trades_day": 3.2,
+     "win": 31.9,
+     "meanR": -0.095,
+     "meanR_ci": [
+      -0.248,
+      0.059
+     ],
+     "usd_per_trade": 2.8,
+     "randomR": -0.091,
+     "edgeR": -0.004,
+     "edge_ci": [
+      -0.18,
+      0.169
+     ]
+    },
+    "2026Q2": {
+     "n": 103,
+     "trades_day": 1.94,
+     "win": 33.0,
+     "meanR": -0.06,
+     "meanR_ci": [
+      -0.265,
+      0.169
+     ],
+     "usd_per_trade": -10.6,
+     "randomR": -0.174,
+     "edgeR": 0.114,
+     "edge_ci": [
+      -0.085,
+      0.316
+     ]
+    },
+    "2026Q3": {
+     "n": 61,
+     "trades_day": 2.77,
+     "win": 23.0,
+     "meanR": -0.364,
+     "meanR_ci": [
+      -0.708,
+      -0.026
+     ],
+     "usd_per_trade": -104.7,
+     "randomR": -0.223,
+     "edgeR": -0.141,
+     "edge_ci": [
+      -0.476,
+      0.154
+     ]
+    }
+   },
+   "reclaim2.0": {
+    "n": 259,
+    "trades_day": 0.75,
+    "win": 33.2,
+    "meanR": -0.108,
+    "meanR_ci": [
+     -0.236,
+     0.028
+    ],
+    "usd_per_trade": -32.1,
+    "randomR": -0.07,
+    "edgeR": -0.038,
+    "edge_ci": [
+     -0.196,
+     0.097
+    ]
+   },
+   "reclaim2.0_first_half": {
+    "n": 150,
+    "trades_day": 0.87,
+    "win": 28.7,
+    "meanR": -0.239,
+    "meanR_ci": [
+     -0.404,
+     -0.075
+    ],
+    "usd_per_trade": -91.6,
+    "randomR": -0.069,
+    "edgeR": -0.171,
+    "edge_ci": [
+     -0.359,
+     0.001
+    ]
+   },
+   "reclaim2.0_second_half": {
+    "n": 109,
+    "trades_day": 0.63,
+    "win": 39.4,
+    "meanR": 0.074,
+    "meanR_ci": [
+     -0.16,
+     0.331
+    ],
+    "usd_per_trade": 49.6,
+    "randomR": -0.072,
+    "edgeR": 0.145,
+    "edge_ci": [
+     -0.107,
+     0.417
+    ]
+   },
+   "reclaim2.0_by_regime": {
+    "low vol": {
+     "n": 118,
+     "trades_day": 1.05,
+     "win": 29.7,
+     "meanR": -0.227,
+     "meanR_ci": [
+      -0.421,
+      -0.049
+     ],
+     "usd_per_trade": -85.3,
+     "randomR": -0.019,
+     "edgeR": -0.208,
+     "edge_ci": [
+      -0.425,
+      0.001
+     ]
+    },
+    "mid vol": {
+     "n": 75,
+     "trades_day": 0.67,
+     "win": 36.0,
+     "meanR": 0.034,
+     "meanR_ci": [
+      -0.231,
+      0.296
+     ],
+     "usd_per_trade": 30.1,
+     "randomR": -0.177,
+     "edgeR": 0.211,
+     "edge_ci": [
+      -0.054,
+      0.481
+     ]
+    },
+    "high vol": {
+     "n": 56,
+     "trades_day": 0.5,
+     "win": 33.9,
+     "meanR": -0.103,
+     "meanR_ci": [
+      -0.392,
+      0.19
+     ],
+     "usd_per_trade": -21.8,
+     "randomR": -0.047,
+     "edgeR": -0.056,
+     "edge_ci": [
+      -0.374,
+      0.236
+     ]
+    }
+   },
+   "reclaim2.0_by_quarter": {
+    "2024Q4": {
+     "n": 18,
+     "trades_day": 0.78,
+     "win": 44.4,
+     "meanR": 0.159,
+     "meanR_ci": [
+      -0.335,
+      0.702
+     ],
+     "usd_per_trade": 41.1,
+     "randomR": -0.131,
+     "edgeR": 0.291,
+     "edge_ci": [
+      -0.214,
+      0.847
+     ]
+    },
+    "2025Q1": {
+     "n": 34,
+     "trades_day": 0.72,
+     "win": 35.3,
+     "meanR": -0.118,
+     "meanR_ci": [
+      -0.42,
+      0.285
+     ],
+     "usd_per_trade": -34.4,
+     "randomR": -0.109,
+     "edgeR": -0.009,
+     "edge_ci": [
+      -0.336,
+      0.38
+     ]
+    },
+    "2025Q2": {
+     "n": 35,
+     "trades_day": 0.7,
+     "win": 14.3,
+     "meanR": -0.589,
+     "meanR_ci": [
+      -0.824,
+      -0.356
+     ],
+     "usd_per_trade": -222.0,
+     "randomR": -0.249,
+     "edgeR": -0.34,
+     "edge_ci": [
+      -0.668,
+      -0.032
+     ]
+    },
+    "2025Q3": {
+     "n": 71,
+     "trades_day": 1.22,
+     "win": 26.8,
+     "meanR": -0.274,
+     "meanR_ci": [
+      -0.517,
+      -0.032
+     ],
+     "usd_per_trade": -107.6,
+     "randomR": 0.064,
+     "edgeR": -0.337,
+     "edge_ci": [
+      -0.627,
+      -0.033
+     ]
+    },
+    "2025Q4": {
+     "n": 40,
+     "trades_day": 0.82,
+     "win": 52.5,
+     "meanR": 0.409,
+     "meanR_ci": [
+      -0.041,
+      0.809
+     ],
+     "usd_per_trade": 185.4,
+     "randomR": -0.074,
+     "edgeR": 0.483,
+     "edge_ci": [
+      0.053,
+      0.893
+     ]
+    },
+    "2026Q1": {
+     "n": 31,
+     "trades_day": 0.7,
+     "win": 41.9,
+     "meanR": 0.152,
+     "meanR_ci": [
+      -0.233,
+      0.533
+     ],
+     "usd_per_trade": 73.4,
+     "randomR": -0.047,
+     "edgeR": 0.199,
+     "edge_ci": [
+      -0.218,
+      0.575
+     ]
+    },
+    "2026Q2": {
+     "n": 20,
+     "trades_day": 0.38,
+     "win": 25.0,
+     "meanR": -0.28,
+     "meanR_ci": [
+      -0.772,
+      0.311
+     ],
+     "usd_per_trade": -115.0,
+     "randomR": 0.076,
+     "edgeR": -0.356,
+     "edge_ci": [
+      -0.851,
+      0.282
+     ]
+    },
+    "2026Q3": {
+     "n": 10,
+     "trades_day": 0.45,
+     "win": 30.0,
+     "meanR": -0.216,
+     "meanR_ci": [
+      -1.05,
+      0.463
+     ],
+     "usd_per_trade": 12.5,
+     "randomR": -0.466,
+     "edgeR": 0.249,
+     "edge_ci": [
+      -0.554,
+      0.923
+     ]
+    }
+   }
+  },
+  "Control: round 100s": {
+   "level_t15": {
+    "lift": 0.017,
+    "ci": [
+     -0.042,
+     0.089
+    ],
+    "days": 346,
+    "entries_day": 14.4
+   },
+   "level_t15_first_half": {
+    "lift": 0.031,
+    "ci": [
+     -0.063,
+     0.13
+    ],
+    "days": 173,
+    "entries_day": 13.3
+   },
+   "level_t15_second_half": {
+    "lift": -0.003,
+    "ci": [
+     -0.081,
+     0.075
+    ],
+    "days": 173,
+    "entries_day": 15.5
+   },
+   "level_t30": {
+    "lift": 0.099,
+    "ci": [
+     -0.006,
+     0.219
+    ],
+    "days": 346,
+    "entries_day": 14.4
+   },
+   "level_t30_first_half": {
+    "lift": 0.19,
+    "ci": [
+     0.039,
+     0.38
+    ],
+    "days": 173,
+    "entries_day": 13.3
+   },
+   "level_t30_second_half": {
+    "lift": 0.028,
+    "ci": [
+     -0.099,
+     0.174
+    ],
+    "days": 173,
+    "entries_day": 15.5
+   },
+   "reject1.0": {
+    "n": 779,
+    "trades_day": 2.25,
+    "win": 40.8,
+    "meanR": -0.239,
+    "meanR_ci": [
+     -0.302,
+     -0.176
+    ],
+    "usd_per_trade": -47.9,
+    "randomR": -0.231,
+    "edgeR": -0.008,
+    "edge_ci": [
+     -0.079,
+     0.061
+    ]
+   },
+   "reject1.0_first_half": {
+    "n": 343,
+    "trades_day": 1.98,
+    "win": 39.7,
+    "meanR": -0.269,
+    "meanR_ci": [
+     -0.354,
+     -0.172
+    ],
+    "usd_per_trade": -48.4,
+    "randomR": -0.22,
+    "edgeR": -0.05,
+    "edge_ci": [
+     -0.15,
+     0.048
+    ]
+   },
+   "reject1.0_second_half": {
+    "n": 436,
+    "trades_day": 2.52,
+    "win": 41.7,
+    "meanR": -0.215,
+    "meanR_ci": [
+     -0.289,
+     -0.124
+    ],
+    "usd_per_trade": -47.5,
+    "randomR": -0.239,
+    "edgeR": 0.024,
+    "edge_ci": [
+     -0.063,
+     0.126
+    ]
+   },
+   "reject1.0_by_regime": {
+    "low vol": {
+     "n": 199,
+     "trades_day": 1.78,
+     "win": 46.2,
+     "meanR": -0.137,
+     "meanR_ci": [
+      -0.28,
+      -0.005
+     ],
+     "usd_per_trade": -14.6,
+     "randomR": -0.219,
+     "edgeR": 0.082,
+     "edge_ci": [
+      -0.076,
+      0.222
+     ]
+    },
+    "mid vol": {
+     "n": 245,
+     "trades_day": 2.19,
+     "win": 38.4,
+     "meanR": -0.289,
+     "meanR_ci": [
+      -0.389,
+      -0.192
+     ],
+     "usd_per_trade": -64.0,
+     "randomR": -0.22,
+     "edgeR": -0.069,
+     "edge_ci": [
+      -0.189,
+      0.042
+     ]
+    },
+    "high vol": {
+     "n": 317,
+     "trades_day": 2.83,
+     "win": 39.1,
+     "meanR": -0.267,
+     "meanR_ci": [
+      -0.366,
+      -0.175
+     ],
+     "usd_per_trade": -59.6,
+     "randomR": -0.237,
+     "edgeR": -0.031,
+     "edge_ci": [
+      -0.145,
+      0.081
+     ]
+    }
+   },
+   "reject1.0_by_quarter": {
+    "2024Q4": {
+     "n": 38,
+     "trades_day": 1.65,
+     "win": 52.6,
+     "meanR": -0.007,
+     "meanR_ci": [
+      -0.299,
+      0.307
+     ],
+     "usd_per_trade": 3.4,
+     "randomR": -0.32,
+     "edgeR": 0.314,
+     "edge_ci": [
+      -0.015,
+      0.635
+     ]
+    },
+    "2025Q1": {
+     "n": 105,
+     "trades_day": 2.23,
+     "win": 37.1,
+     "meanR": -0.305,
+     "meanR_ci": [
+      -0.446,
+      -0.128
+     ],
+     "usd_per_trade": -66.7,
+     "randomR": -0.225,
+     "edgeR": -0.08,
+     "edge_ci": [
+      -0.253,
+      0.111
+     ]
+    },
+    "2025Q2": {
+     "n": 113,
+     "trades_day": 2.26,
+     "win": 32.7,
+     "meanR": -0.418,
+     "meanR_ci": [
+      -0.609,
+      -0.25
+     ],
+     "usd_per_trade": -77.8,
+     "randomR": -0.223,
+     "edgeR": -0.196,
+     "edge_ci": [
+      -0.414,
+      -0.013
+     ]
+    },
+    "2025Q3": {
+     "n": 94,
+     "trades_day": 1.62,
+     "win": 47.9,
+     "meanR": -0.107,
+     "meanR_ci": [
+      -0.278,
+      0.08
+     ],
+     "usd_per_trade": -8.0,
+     "randomR": -0.162,
+     "edgeR": 0.055,
+     "edge_ci": [
+      -0.126,
+      0.27
+     ]
+    },
+    "2025Q4": {
+     "n": 96,
+     "trades_day": 1.96,
+     "win": 34.4,
+     "meanR": -0.374,
+     "meanR_ci": [
+      -0.548,
+      -0.22
+     ],
+     "usd_per_trade": -85.8,
+     "randomR": -0.271,
+     "edgeR": -0.103,
+     "edge_ci": [
+      -0.292,
+      0.072
+     ]
+    },
+    "2026Q1": {
+     "n": 110,
+     "trades_day": 2.5,
+     "win": 41.8,
+     "meanR": -0.214,
+     "meanR_ci": [
+      -0.392,
+      -0.039
+     ],
+     "usd_per_trade": -35.2,
+     "randomR": -0.187,
+     "edgeR": -0.028,
+     "edge_ci": [
+      -0.243,
+      0.171
+     ]
+    },
+    "2026Q2": {
+     "n": 155,
+     "trades_day": 2.92,
+     "win": 41.3,
+     "meanR": -0.224,
+     "meanR_ci": [
+      -0.339,
+      -0.099
+     ],
+     "usd_per_trade": -55.9,
+     "randomR": -0.221,
+     "edgeR": -0.003,
+     "edge_ci": [
+      -0.154,
+      0.159
+     ]
+    },
+    "2026Q3": {
+     "n": 68,
+     "trades_day": 3.09,
+     "win": 50.0,
+     "meanR": -0.038,
+     "meanR_ci": [
+      -0.253,
+      0.211
+     ],
+     "usd_per_trade": -1.8,
+     "randomR": -0.328,
+     "edgeR": 0.29,
+     "edge_ci": [
+      0.065,
+      0.526
+     ]
+    }
+   },
+   "reject2.0": {
+    "n": 779,
+    "trades_day": 2.25,
+    "win": 31.6,
+    "meanR": -0.116,
+    "meanR_ci": [
+     -0.2,
+     -0.024
+    ],
+    "usd_per_trade": -16.2,
+    "randomR": -0.16,
+    "edgeR": 0.044,
+    "edge_ci": [
+     -0.051,
+     0.15
+    ]
+   },
+   "reject2.0_first_half": {
+    "n": 343,
+    "trades_day": 1.98,
+    "win": 29.4,
+    "meanR": -0.189,
+    "meanR_ci": [
+     -0.319,
+     -0.048
+    ],
+    "usd_per_trade": -29.8,
+    "randomR": -0.16,
+    "edgeR": -0.03,
+    "edge_ci": [
+     -0.165,
+     0.114
+    ]
+   },
+   "reject2.0_second_half": {
+    "n": 436,
+    "trades_day": 2.52,
+    "win": 33.3,
+    "meanR": -0.058,
+    "meanR_ci": [
+     -0.165,
+     0.05
+    ],
+    "usd_per_trade": -5.4,
+    "randomR": -0.159,
+    "edgeR": 0.101,
+    "edge_ci": [
+     -0.025,
+     0.226
+    ]
+   },
+   "reject2.0_by_regime": {
+    "low vol": {
+     "n": 199,
+     "trades_day": 1.78,
+     "win": 35.2,
+     "meanR": -0.016,
+     "meanR_ci": [
+      -0.196,
+      0.199
+     ],
+     "usd_per_trade": 11.7,
+     "randomR": -0.169,
+     "edgeR": 0.152,
+     "edge_ci": [
+      -0.053,
+      0.383
+     ]
+    },
+    "mid vol": {
+     "n": 245,
+     "trades_day": 2.19,
+     "win": 27.8,
+     "meanR": -0.228,
+     "meanR_ci": [
+      -0.369,
+      -0.085
+     ],
+     "usd_per_trade": -46.0,
+     "randomR": -0.141,
+     "edgeR": -0.087,
+     "edge_ci": [
+      -0.256,
+      0.079
+     ]
+    },
+    "high vol": {
+     "n": 317,
+     "trades_day": 2.83,
+     "win": 32.2,
+     "meanR": -0.094,
+     "meanR_ci": [
+      -0.226,
+      0.019
+     ],
+     "usd_per_trade": -11.9,
+     "randomR": -0.156,
+     "edgeR": 0.063,
+     "edge_ci": [
+      -0.098,
+      0.195
+     ]
+    }
+   },
+   "reject2.0_by_quarter": {
+    "2024Q4": {
+     "n": 38,
+     "trades_day": 1.65,
+     "win": 36.8,
+     "meanR": 0.04,
+     "meanR_ci": [
+      -0.371,
+      0.449
+     ],
+     "usd_per_trade": -16.2,
+     "randomR": -0.237,
+     "edgeR": 0.277,
+     "edge_ci": [
+      -0.169,
+      0.678
+     ]
+    },
+    "2025Q1": {
+     "n": 105,
+     "trades_day": 2.23,
+     "win": 29.5,
+     "meanR": -0.175,
+     "meanR_ci": [
+      -0.413,
+      0.056
+     ],
+     "usd_per_trade": -29.4,
+     "randomR": -0.193,
+     "edgeR": 0.018,
+     "edge_ci": [
+      -0.25,
+      0.279
+     ]
+    },
+    "2025Q2": {
+     "n": 113,
+     "trades_day": 2.26,
+     "win": 23.0,
+     "meanR": -0.396,
+     "meanR_ci": [
+      -0.596,
+      -0.211
+     ],
+     "usd_per_trade": -66.0,
+     "randomR": -0.173,
+     "edgeR": -0.223,
+     "edge_ci": [
+      -0.42,
+      -0.001
+     ]
+    },
+    "2025Q3": {
+     "n": 94,
+     "trades_day": 1.62,
+     "win": 36.2,
+     "meanR": 0.015,
+     "meanR_ci": [
+      -0.246,
+      0.287
+     ],
+     "usd_per_trade": 10.5,
+     "randomR": -0.06,
+     "edgeR": 0.075,
+     "edge_ci": [
+      -0.204,
+      0.372
+     ]
+    },
+    "2025Q4": {
+     "n": 96,
+     "trades_day": 1.96,
+     "win": 24.0,
+     "meanR": -0.348,
+     "meanR_ci": [
+      -0.549,
+      -0.111
+     ],
+     "usd_per_trade": -72.6,
+     "randomR": -0.231,
+     "edgeR": -0.117,
+     "edge_ci": [
+      -0.357,
+      0.164
+     ]
+    },
+    "2026Q1": {
+     "n": 110,
+     "trades_day": 2.5,
+     "win": 35.5,
+     "meanR": 0.002,
+     "meanR_ci": [
+      -0.237,
+      0.239
+     ],
+     "usd_per_trade": 12.9,
+     "randomR": -0.14,
+     "edgeR": 0.142,
+     "edge_ci": [
+      -0.142,
+      0.43
+     ]
+    },
+    "2026Q2": {
+     "n": 155,
+     "trades_day": 2.92,
+     "win": 32.3,
+     "meanR": -0.086,
+     "meanR_ci": [
+      -0.227,
+      0.07
+     ],
+     "usd_per_trade": -17.0,
+     "randomR": -0.094,
+     "edgeR": 0.008,
+     "edge_ci": [
+      -0.182,
+      0.202
+     ]
+    },
+    "2026Q3": {
+     "n": 68,
+     "trades_day": 3.09,
+     "win": 42.6,
+     "meanR": 0.239,
+     "meanR_ci": [
+      -0.068,
+      0.553
+     ],
+     "usd_per_trade": 84.9,
+     "randomR": -0.255,
+     "edgeR": 0.495,
+     "edge_ci": [
+      0.16,
+      0.829
+     ]
+    }
+   },
+   "reclaim2.0": {
+    "n": 236,
+    "trades_day": 0.68,
+    "win": 29.7,
+    "meanR": -0.19,
+    "meanR_ci": [
+     -0.335,
+     -0.047
+    ],
+    "usd_per_trade": -74.2,
+    "randomR": 0.026,
+    "edgeR": -0.216,
+    "edge_ci": [
+     -0.374,
+     -0.049
+    ]
+   },
+   "reclaim2.0_first_half": {
+    "n": 117,
+    "trades_day": 0.68,
+    "win": 31.6,
+    "meanR": -0.132,
+    "meanR_ci": [
+     -0.317,
+     0.079
+    ],
+    "usd_per_trade": -54.1,
+    "randomR": 0.022,
+    "edgeR": -0.154,
+    "edge_ci": [
+     -0.379,
+     0.105
+    ]
+   },
+   "reclaim2.0_second_half": {
+    "n": 119,
+    "trades_day": 0.69,
+    "win": 27.7,
+    "meanR": -0.247,
+    "meanR_ci": [
+     -0.434,
+     -0.03
+    ],
+    "usd_per_trade": -93.8,
+    "randomR": 0.03,
+    "edgeR": -0.277,
+    "edge_ci": [
+     -0.492,
+     -0.052
+    ]
+   },
+   "reclaim2.0_by_regime": {
+    "low vol": {
+     "n": 80,
+     "trades_day": 0.71,
+     "win": 31.2,
+     "meanR": -0.169,
+     "meanR_ci": [
+      -0.405,
+      0.074
+     ],
+     "usd_per_trade": -84.2,
+     "randomR": 0.066,
+     "edgeR": -0.236,
+     "edge_ci": [
+      -0.479,
+      0.041
+     ]
+    },
+    "mid vol": {
+     "n": 84,
+     "trades_day": 0.75,
+     "win": 36.9,
+     "meanR": 0.035,
+     "meanR_ci": [
+      -0.233,
+      0.307
+     ],
+     "usd_per_trade": 25.8,
+     "randomR": 0.016,
+     "edgeR": 0.019,
+     "edge_ci": [
+      -0.287,
+      0.343
+     ]
+    },
+    "high vol": {
+     "n": 65,
+     "trades_day": 0.58,
+     "win": 18.5,
+     "meanR": -0.509,
+     "meanR_ci": [
+      -0.729,
+      -0.264
+     ],
+     "usd_per_trade": -194.3,
+     "randomR": -0.015,
+     "edgeR": -0.493,
+     "edge_ci": [
+      -0.75,
+      -0.238
+     ]
+    }
+   },
+   "reclaim2.0_by_quarter": {
+    "2024Q4": {
+     "n": 19,
+     "trades_day": 0.83,
+     "win": 47.4,
+     "meanR": 0.298,
+     "meanR_ci": [
+      -0.3,
+      0.84
+     ],
+     "usd_per_trade": 93.7,
+     "randomR": 0.166,
+     "edgeR": 0.132,
+     "edge_ci": [
+      -0.534,
+      0.77
+     ]
+    },
+    "2025Q1": {
+     "n": 35,
+     "trades_day": 0.74,
+     "win": 34.3,
+     "meanR": -0.011,
+     "meanR_ci": [
+      -0.418,
+      0.472
+     ],
+     "usd_per_trade": 7.4,
+     "randomR": -0.018,
+     "edgeR": 0.007,
+     "edge_ci": [
+      -0.519,
+      0.53
+     ]
+    },
+    "2025Q2": {
+     "n": 28,
+     "trades_day": 0.56,
+     "win": 25.0,
+     "meanR": -0.262,
+     "meanR_ci": [
+      -0.668,
+      0.17
+     ],
+     "usd_per_trade": -116.2,
+     "randomR": -0.115,
+     "edgeR": -0.148,
+     "edge_ci": [
+      -0.576,
+      0.312
+     ]
+    },
+    "2025Q3": {
+     "n": 39,
+     "trades_day": 0.67,
+     "win": 25.6,
+     "meanR": -0.372,
+     "meanR_ci": [
+      -0.644,
+      -0.066
+     ],
+     "usd_per_trade": -152.3,
+     "randomR": 0.157,
+     "edgeR": -0.528,
+     "edge_ci": [
+      -0.822,
+      -0.199
+     ]
+    },
+    "2025Q4": {
+     "n": 34,
+     "trades_day": 0.69,
+     "win": 32.4,
+     "meanR": -0.132,
+     "meanR_ci": [
+      -0.495,
+      0.262
+     ],
+     "usd_per_trade": -56.6,
+     "randomR": -0.053,
+     "edgeR": -0.079,
+     "edge_ci": [
+      -0.451,
+      0.344
+     ]
+    },
+    "2026Q1": {
+     "n": 33,
+     "trades_day": 0.75,
+     "win": 27.3,
+     "meanR": -0.255,
+     "meanR_ci": [
+      -0.58,
+      0.13
+     ],
+     "usd_per_trade": -105.5,
+     "randomR": 0.097,
+     "edgeR": -0.353,
+     "edge_ci": [
+      -0.745,
+      0.129
+     ]
+    },
+    "2026Q2": {
+     "n": 37,
+     "trades_day": 0.7,
+     "win": 29.7,
+     "meanR": -0.189,
+     "meanR_ci": [
+      -0.558,
+      0.206
+     ],
+     "usd_per_trade": -43.8,
+     "randomR": -0.009,
+     "edgeR": -0.181,
+     "edge_ci": [
+      -0.551,
+      0.246
+     ]
+    },
+    "2026Q3": {
+     "n": 11,
+     "trades_day": 0.5,
+     "win": 9.1,
+     "meanR": -0.763,
+     "meanR_ci": [
+      -1.042,
+      -0.278
+     ],
+     "usd_per_trade": -301.8,
+     "randomR": -0.011,
+     "edgeR": -0.751,
+     "edge_ci": [
+      -1.187,
+      -0.255
+     ]
+    }
+   }
+  },
+  "Control: prior RTH high/low": {
+   "level_t15": {
+    "lift": -0.095,
+    "ci": [
+     -0.205,
+     0.035
+    ],
+    "days": 345,
+    "entries_day": 4.2
+   },
+   "level_t15_first_half": {
+    "lift": 0.066,
+    "ci": [
+     -0.118,
+     0.269
+    ],
+    "days": 172,
+    "entries_day": 4.7
+   },
+   "level_t15_second_half": {
+    "lift": -0.25,
+    "ci": [
+     -0.391,
+     -0.096
+    ],
+    "days": 173,
+    "entries_day": 3.8
+   },
+   "level_t30": {
+    "lift": -0.099,
+    "ci": [
+     -0.284,
+     0.08
+    ],
+    "days": 345,
+    "entries_day": 4.2
+   },
+   "level_t30_first_half": {
+    "lift": -0.037,
+    "ci": [
+     -0.306,
+     0.241
+    ],
+    "days": 172,
+    "entries_day": 4.7
+   },
+   "level_t30_second_half": {
+    "lift": -0.144,
+    "ci": [
+     -0.369,
+     0.148
+    ],
+    "days": 173,
+    "entries_day": 3.8
+   },
+   "reject1.0": {
+    "n": 210,
+    "trades_day": 0.61,
+    "win": 50.5,
+    "meanR": -0.035,
+    "meanR_ci": [
+     -0.153,
+     0.091
+    ],
+    "usd_per_trade": 5.1,
+    "randomR": -0.216,
+    "edgeR": 0.181,
+    "edge_ci": [
+     0.065,
+     0.316
+    ]
+   },
+   "reject1.0_first_half": {
+    "n": 101,
+    "trades_day": 0.58,
+    "win": 53.5,
+    "meanR": 0.029,
+    "meanR_ci": [
+     -0.122,
+     0.175
+    ],
+    "usd_per_trade": 25.1,
+    "randomR": -0.219,
+    "edgeR": 0.248,
+    "edge_ci": [
+     0.092,
+     0.408
+    ]
+   },
+   "reject1.0_second_half": {
+    "n": 109,
+    "trades_day": 0.63,
+    "win": 47.7,
+    "meanR": -0.094,
+    "meanR_ci": [
+     -0.267,
+     0.08
+    ],
+    "usd_per_trade": -13.4,
+    "randomR": -0.214,
+    "edgeR": 0.119,
+    "edge_ci": [
+     -0.077,
+     0.293
+    ]
+   },
+   "reject1.0_by_regime": {
+    "low vol": {
+     "n": 62,
+     "trades_day": 0.55,
+     "win": 61.3,
+     "meanR": 0.188,
+     "meanR_ci": [
+      -0.025,
+      0.38
+     ],
+     "usd_per_trade": 76.0,
+     "randomR": -0.205,
+     "edgeR": 0.393,
+     "edge_ci": [
+      0.165,
+      0.609
+     ]
+    },
+    "mid vol": {
+     "n": 78,
+     "trades_day": 0.7,
+     "win": 47.4,
+     "meanR": -0.099,
+     "meanR_ci": [
+      -0.29,
+      0.088
+     ],
+     "usd_per_trade": -4.4,
+     "randomR": -0.253,
+     "edgeR": 0.155,
+     "edge_ci": [
+      -0.057,
+      0.37
+     ]
+    },
+    "high vol": {
+     "n": 65,
+     "trades_day": 0.58,
+     "win": 43.1,
+     "meanR": -0.187,
+     "meanR_ci": [
+      -0.402,
+      0.047
+     ],
+     "usd_per_trade": -57.1,
+     "randomR": -0.189,
+     "edgeR": 0.002,
+     "edge_ci": [
+      -0.225,
+      0.232
+     ]
+    }
+   },
+   "reject1.0_by_quarter": {
+    "2024Q4": {
+     "n": 8,
+     "trades_day": 0.35,
+     "win": 62.5,
+     "meanR": 0.208,
+     "meanR_ci": [
+      -0.321,
+      0.754
+     ],
+     "usd_per_trade": 125.0,
+     "randomR": -0.035,
+     "edgeR": 0.243,
+     "edge_ci": [
+      -0.261,
+      0.782
+     ]
+    },
+    "2025Q1": {
+     "n": 30,
+     "trades_day": 0.64,
+     "win": 53.3,
+     "meanR": 0.025,
+     "meanR_ci": [
+      -0.292,
+      0.345
+     ],
+     "usd_per_trade": 6.5,
+     "randomR": -0.301,
+     "edgeR": 0.326,
+     "edge_ci": [
+      -0.02,
+      0.674
+     ]
+    },
+    "2025Q2": {
+     "n": 28,
+     "trades_day": 0.56,
+     "win": 42.9,
+     "meanR": -0.188,
+     "meanR_ci": [
+      -0.505,
+      0.155
+     ],
+     "usd_per_trade": -43.9,
+     "randomR": -0.201,
+     "edgeR": 0.013,
+     "edge_ci": [
+      -0.295,
+      0.365
+     ]
+    },
+    "2025Q3": {
+     "n": 39,
+     "trades_day": 0.67,
+     "win": 64.1,
+     "meanR": 0.248,
+     "meanR_ci": [
+      0.02,
+      0.485
+     ],
+     "usd_per_trade": 97.3,
+     "randomR": -0.2,
+     "edgeR": 0.448,
+     "edge_ci": [
+      0.23,
+      0.662
+     ]
+    },
+    "2025Q4": {
+     "n": 30,
+     "trades_day": 0.61,
+     "win": 60.0,
+     "meanR": 0.159,
+     "meanR_ci": [
+      -0.168,
+      0.466
+     ],
+     "usd_per_trade": 59.0,
+     "randomR": -0.251,
+     "edgeR": 0.41,
+     "edge_ci": [
+      0.074,
+      0.741
+     ]
+    },
+    "2026Q1": {
+     "n": 29,
+     "trades_day": 0.66,
+     "win": 37.9,
+     "meanR": -0.296,
+     "meanR_ci": [
+      -0.593,
+      -0.008
+     ],
+     "usd_per_trade": -55.9,
+     "randomR": -0.157,
+     "edgeR": -0.139,
+     "edge_ci": [
+      -0.439,
+      0.179
+     ]
+    },
+    "2026Q2": {
+     "n": 30,
+     "trades_day": 0.57,
+     "win": 36.7,
+     "meanR": -0.328,
+     "meanR_ci": [
+      -0.644,
+      -0.01
+     ],
+     "usd_per_trade": -67.5,
+     "randomR": -0.268,
+     "edgeR": -0.059,
+     "edge_ci": [
+      -0.394,
+      0.245
+     ]
+    },
+    "2026Q3": {
+     "n": 16,
+     "trades_day": 0.73,
+     "win": 50.0,
+     "meanR": -0.037,
+     "meanR_ci": [
+      -0.547,
+      0.43
+     ],
+     "usd_per_trade": -50.3,
+     "randomR": -0.179,
+     "edgeR": 0.141,
+     "edge_ci": [
+      -0.412,
+      0.646
+     ]
+    }
+   },
+   "reject2.0": {
+    "n": 210,
+    "trades_day": 0.61,
+    "win": 37.6,
+    "meanR": 0.06,
+    "meanR_ci": [
+     -0.106,
+     0.242
+    ],
+    "usd_per_trade": 18.3,
+    "randomR": -0.158,
+    "edgeR": 0.218,
+    "edge_ci": [
+     0.031,
+     0.416
+    ]
+   },
+   "reject2.0_first_half": {
+    "n": 101,
+    "trades_day": 0.58,
+    "win": 43.6,
+    "meanR": 0.223,
+    "meanR_ci": [
+     -0.022,
+     0.482
+    ],
+    "usd_per_trade": 67.6,
+    "randomR": -0.197,
+    "edgeR": 0.421,
+    "edge_ci": [
+     0.164,
+     0.661
+    ]
+   },
+   "reject2.0_second_half": {
+    "n": 109,
+    "trades_day": 0.63,
+    "win": 32.1,
+    "meanR": -0.091,
+    "meanR_ci": [
+     -0.292,
+     0.125
+    ],
+    "usd_per_trade": -27.5,
+    "randomR": -0.125,
+    "edgeR": 0.034,
+    "edge_ci": [
+     -0.193,
+     0.28
+    ]
+   },
+   "reject2.0_by_regime": {
+    "low vol": {
+     "n": 62,
+     "trades_day": 0.55,
+     "win": 45.2,
+     "meanR": 0.276,
+     "meanR_ci": [
+      -0.023,
+      0.579
+     ],
+     "usd_per_trade": 82.6,
+     "randomR": -0.225,
+     "edgeR": 0.501,
+     "edge_ci": [
+      0.175,
+      0.821
+     ]
+    },
+    "mid vol": {
+     "n": 78,
+     "trades_day": 0.7,
+     "win": 33.3,
+     "meanR": -0.075,
+     "meanR_ci": [
+      -0.344,
+      0.203
+     ],
+     "usd_per_trade": -12.1,
+     "randomR": -0.199,
+     "edgeR": 0.124,
+     "edge_ci": [
+      -0.165,
+      0.442
+     ]
+    },
+    "high vol": {
+     "n": 65,
+     "trades_day": 0.58,
+     "win": 33.8,
+     "meanR": -0.036,
+     "meanR_ci": [
+      -0.333,
+      0.291
+     ],
+     "usd_per_trade": -25.0,
+     "randomR": -0.06,
+     "edgeR": 0.023,
+     "edge_ci": [
+      -0.316,
+      0.377
+     ]
+    }
+   },
+   "reject2.0_by_quarter": {
+    "2024Q4": {
+     "n": 8,
+     "trades_day": 0.35,
+     "win": 62.5,
+     "meanR": 0.688,
+     "meanR_ci": [
+      -0.194,
+      1.514
+     ],
+     "usd_per_trade": 273.8,
+     "randomR": -0.033,
+     "edgeR": 0.721,
+     "edge_ci": [
+      -0.103,
+      1.703
+     ]
+    },
+    "2025Q1": {
+     "n": 30,
+     "trades_day": 0.64,
+     "win": 36.7,
+     "meanR": 0.052,
+     "meanR_ci": [
+      -0.395,
+      0.516
+     ],
+     "usd_per_trade": -0.2,
+     "randomR": -0.289,
+     "edgeR": 0.341,
+     "edge_ci": [
+      -0.125,
+      0.808
+     ]
+    },
+    "2025Q2": {
+     "n": 28,
+     "trades_day": 0.56,
+     "win": 32.1,
+     "meanR": -0.149,
+     "meanR_ci": [
+      -0.574,
+      0.292
+     ],
+     "usd_per_trade": -35.9,
+     "randomR": -0.074,
+     "edgeR": -0.075,
+     "edge_ci": [
+      -0.538,
+      0.426
+     ]
+    },
+    "2025Q3": {
+     "n": 39,
+     "trades_day": 0.67,
+     "win": 48.7,
+     "meanR": 0.396,
+     "meanR_ci": [
+      0.024,
+      0.777
+     ],
+     "usd_per_trade": 111.5,
+     "randomR": -0.24,
+     "edgeR": 0.636,
+     "edge_ci": [
+      0.224,
+      1.012
+     ]
+    },
+    "2025Q4": {
+     "n": 30,
+     "trades_day": 0.61,
+     "win": 33.3,
+     "meanR": -0.051,
+     "meanR_ci": [
+      -0.484,
+      0.4
+     ],
+     "usd_per_trade": -25.0,
+     "randomR": -0.157,
+     "edgeR": 0.106,
+     "edge_ci": [
+      -0.41,
+      0.652
+     ]
+    },
+    "2026Q1": {
+     "n": 29,
+     "trades_day": 0.66,
+     "win": 31.0,
+     "meanR": -0.126,
+     "meanR_ci": [
+      -0.581,
+      0.299
+     ],
+     "usd_per_trade": -14.0,
+     "randomR": -0.131,
+     "edgeR": 0.005,
+     "edge_ci": [
+      -0.518,
+      0.474
+     ]
+    },
+    "2026Q2": {
+     "n": 30,
+     "trades_day": 0.57,
+     "win": 30.0,
+     "meanR": -0.164,
+     "meanR_ci": [
+      -0.597,
+      0.298
+     ],
+     "usd_per_trade": -26.2,
+     "randomR": -0.196,
+     "edgeR": 0.032,
+     "edge_ci": [
+      -0.397,
+      0.531
+     ]
+    },
+    "2026Q3": {
+     "n": 16,
+     "trades_day": 0.73,
+     "win": 43.8,
+     "meanR": 0.273,
+     "meanR_ci": [
+      -0.387,
+      0.921
+     ],
+     "usd_per_trade": 15.3,
+     "randomR": 0.051,
+     "edgeR": 0.222,
+     "edge_ci": [
+      -0.489,
+      0.947
+     ]
+    }
+   },
+   "reclaim2.0": {
+    "n": 69,
+    "trades_day": 0.2,
+    "win": 37.7,
+    "meanR": 0.091,
+    "meanR_ci": [
+     -0.199,
+     0.348
+    ],
+    "usd_per_trade": 29.9,
+    "randomR": -0.04,
+    "edgeR": 0.131,
+    "edge_ci": [
+     -0.15,
+     0.405
+    ]
+   },
+   "reclaim2.0_first_half": {
+    "n": 34,
+    "trades_day": 0.2,
+    "win": 35.3,
+    "meanR": 0.008,
+    "meanR_ci": [
+     -0.37,
+     0.398
+    ],
+    "usd_per_trade": 10.6,
+    "randomR": -0.091,
+    "edgeR": 0.099,
+    "edge_ci": [
+     -0.255,
+     0.477
+    ]
+   },
+   "reclaim2.0_second_half": {
+    "n": 35,
+    "trades_day": 0.2,
+    "win": 40.0,
+    "meanR": 0.173,
+    "meanR_ci": [
+     -0.28,
+     0.612
+    ],
+    "usd_per_trade": 48.7,
+    "randomR": 0.031,
+    "edgeR": 0.141,
+    "edge_ci": [
+     -0.328,
+     0.61
+    ]
+   },
+   "reclaim2.0_by_regime": {
+    "low vol": {
+     "n": 29,
+     "trades_day": 0.26,
+     "win": 41.4,
+     "meanR": 0.25,
+     "meanR_ci": [
+      -0.194,
+      0.735
+     ],
+     "usd_per_trade": 106.0,
+     "randomR": -0.134,
+     "edgeR": 0.383,
+     "edge_ci": [
+      -0.092,
+      0.859
+     ]
+    },
+    "mid vol": {
+     "n": 21,
+     "trades_day": 0.19,
+     "win": 42.9,
+     "meanR": 0.173,
+     "meanR_ci": [
+      -0.369,
+      0.726
+     ],
+     "usd_per_trade": 56.7,
+     "randomR": 0.053,
+     "edgeR": 0.12,
+     "edge_ci": [
+      -0.426,
+      0.673
+     ]
+    },
+    "high vol": {
+     "n": 18,
+     "trades_day": 0.16,
+     "win": 27.8,
+     "meanR": -0.196,
+     "meanR_ci": [
+      -0.732,
+      0.387
+     ],
+     "usd_per_trade": -93.9,
+     "randomR": -0.051,
+     "edgeR": -0.145,
+     "edge_ci": [
+      -0.754,
+      0.538
+     ]
+    }
+   },
+   "reclaim2.0_by_quarter": {
+    "2024Q4": {
+     "n": 1,
+     "trades_day": 0.04,
+     "win": 0.0,
+     "meanR": -1.03,
+     "meanR_ci": [
+      -1.03,
+      0.0
+     ],
+     "usd_per_trade": -510.0,
+     "randomR": 0.164,
+     "edgeR": -1.194,
+     "edge_ci": [
+      -1.467,
+      -0.074
+     ]
+    },
+    "2025Q1": {
+     "n": 14,
+     "trades_day": 0.3,
+     "win": 42.9,
+     "meanR": 0.254,
+     "meanR_ci": [
+      -0.435,
+      0.927
+     ],
+     "usd_per_trade": 126.4,
+     "randomR": 0.095,
+     "edgeR": 0.159,
+     "edge_ci": [
+      -0.548,
+      0.823
+     ]
+    },
+    "2025Q2": {
+     "n": 6,
+     "trades_day": 0.12,
+     "win": 16.7,
+     "meanR": -0.584,
+     "meanR_ci": [
+      -0.923,
+      -0.242
+     ],
+     "usd_per_trade": -273.3,
+     "randomR": -0.178,
+     "edgeR": -0.407,
+     "edge_ci": [
+      -0.816,
+      -0.028
+     ]
+    },
+    "2025Q3": {
+     "n": 16,
+     "trades_day": 0.28,
+     "win": 37.5,
+     "meanR": 0.073,
+     "meanR_ci": [
+      -0.478,
+      0.719
+     ],
+     "usd_per_trade": 36.9,
+     "randomR": -0.202,
+     "edgeR": 0.275,
+     "edge_ci": [
+      -0.236,
+      0.838
+     ]
+    },
+    "2025Q4": {
+     "n": 10,
+     "trades_day": 0.2,
+     "win": 50.0,
+     "meanR": 0.473,
+     "meanR_ci": [
+      -0.438,
+      1.336
+     ],
+     "usd_per_trade": 157.0,
+     "randomR": 0.256,
+     "edgeR": 0.217,
+     "edge_ci": [
+      -0.787,
+      1.107
+     ]
+    },
+    "2026Q1": {
+     "n": 10,
+     "trades_day": 0.23,
+     "win": 30.0,
+     "meanR": -0.13,
+     "meanR_ci": [
+      -1.035,
+      0.695
+     ],
+     "usd_per_trade": -63.5,
+     "randomR": -0.113,
+     "edgeR": -0.017,
+     "edge_ci": [
+      -0.709,
+      0.821
+     ]
+    },
+    "2026Q2": {
+     "n": 8,
+     "trades_day": 0.15,
+     "win": 50.0,
+     "meanR": 0.477,
+     "meanR_ci": [
+      -0.53,
+      1.383
+     ],
+     "usd_per_trade": 178.1,
+     "randomR": -0.059,
+     "edgeR": 0.535,
+     "edge_ci": [
+      -0.58,
+      1.645
+     ]
+    },
+    "2026Q3": {
+     "n": 4,
+     "trades_day": 0.18,
+     "win": 25.0,
+     "meanR": -0.282,
+     "meanR_ci": [
+      -1.044,
+      0.981
+     ],
+     "usd_per_trade": -126.2,
+     "randomR": -0.28,
+     "edgeR": -0.002,
+     "edge_ci": [
+      -1.138,
+      1.326
+     ]
+    }
+   }
+  }
+ },
+ "walk_forward": [
+  {
+   "quarter": "2025Q2",
+   "picked": "VP only (ON H/L + 3D + 7D)",
+   "picked_next": {
+    "n": 114,
+    "trades_day": 2.28,
+    "win": 34.2,
+    "meanR": -0.041,
+    "meanR_ci": [
+     -0.232,
+     0.132
+    ],
+    "usd_per_trade": -19.3,
+    "randomR": -0.289,
+    "edgeR": 0.248,
+    "edge_ci": [
+     0.075,
+     0.415
+    ]
+   },
+   "main_next": {
+    "n": 396,
+    "trades_day": 7.92,
+    "win": 24.5,
+    "meanR": -0.34,
+    "meanR_ci": [
+     -0.449,
+     -0.23
+    ],
+    "usd_per_trade": -60.9,
+    "randomR": -0.286,
+    "edgeR": -0.055,
+    "edge_ci": [
+     -0.156,
+     0.056
+    ]
+   }
+  },
+  {
+   "quarter": "2025Q3",
+   "picked": "VP only (ON H/L + 3D + 7D)",
+   "picked_next": {
+    "n": 159,
+    "trades_day": 2.74,
+    "win": 34.6,
+    "meanR": -0.045,
+    "meanR_ci": [
+     -0.204,
+     0.152
+    ],
+    "usd_per_trade": -6.7,
+    "randomR": -0.155,
+    "edgeR": 0.11,
+    "edge_ci": [
+     -0.08,
+     0.316
+    ]
+   },
+   "main_next": {
+    "n": 482,
+    "trades_day": 8.31,
+    "win": 32.2,
+    "meanR": -0.111,
+    "meanR_ci": [
+     -0.233,
+     0.0
+    ],
+    "usd_per_trade": -27.7,
+    "randomR": -0.157,
+    "edgeR": 0.046,
+    "edge_ci": [
+     -0.062,
+     0.148
+    ]
+   }
+  },
+  {
+   "quarter": "2025Q4",
+   "picked": "VP only (ON H/L + 3D + 7D)",
+   "picked_next": {
+    "n": 125,
+    "trades_day": 2.55,
+    "win": 28.0,
+    "meanR": -0.223,
+    "meanR_ci": [
+     -0.393,
+     -0.028
+    ],
+    "usd_per_trade": -39.1,
+    "randomR": -0.121,
+    "edgeR": -0.102,
+    "edge_ci": [
+     -0.304,
+     0.122
+    ]
+   },
+   "main_next": {
+    "n": 391,
+    "trades_day": 7.98,
+    "win": 33.5,
+    "meanR": -0.052,
+    "meanR_ci": [
+     -0.166,
+     0.09
+    ],
+    "usd_per_trade": 1.4,
+    "randomR": -0.157,
+    "edgeR": 0.105,
+    "edge_ci": [
+     -0.016,
+     0.236
+    ]
+   }
+  },
+  {
+   "quarter": "2026Q1",
+   "picked": "VP only (ON H/L + 3D + 7D)",
+   "picked_next": {
+    "n": 141,
+    "trades_day": 3.2,
+    "win": 31.9,
+    "meanR": -0.095,
+    "meanR_ci": [
+     -0.263,
+     0.061
+    ],
+    "usd_per_trade": 2.8,
+    "randomR": -0.091,
+    "edgeR": -0.004,
+    "edge_ci": [
+     -0.181,
+     0.162
+    ]
+   },
+   "main_next": {
+    "n": 385,
+    "trades_day": 8.75,
+    "win": 34.5,
+    "meanR": -0.021,
+    "meanR_ci": [
+     -0.148,
+     0.092
+    ],
+    "usd_per_trade": 3.2,
+    "randomR": -0.085,
+    "edgeR": 0.064,
+    "edge_ci": [
+     -0.055,
+     0.188
+    ]
+   }
+  },
+  {
+   "quarter": "2026Q2",
+   "picked": "VP only (ON H/L + 3D + 7D)",
+   "picked_next": {
+    "n": 103,
+    "trades_day": 1.94,
+    "win": 33.0,
+    "meanR": -0.06,
+    "meanR_ci": [
+     -0.265,
+     0.177
+    ],
+    "usd_per_trade": -10.6,
+    "randomR": -0.174,
+    "edgeR": 0.114,
+    "edge_ci": [
+     -0.062,
+     0.319
+    ]
+   },
+   "main_next": {
+    "n": 483,
+    "trades_day": 9.11,
+    "win": 31.3,
+    "meanR": -0.116,
+    "meanR_ci": [
+     -0.22,
+     -0.0
+    ],
+    "usd_per_trade": -13.6,
+    "randomR": -0.132,
+    "edgeR": 0.016,
+    "edge_ci": [
+     -0.08,
+     0.12
+    ]
+   }
+  },
+  {
+   "quarter": "2026Q3",
+   "picked": "VP only (ON H/L + 3D + 7D)",
+   "picked_next": {
+    "n": 61,
+    "trades_day": 2.77,
+    "win": 23.0,
+    "meanR": -0.364,
+    "meanR_ci": [
+     -0.66,
+     -0.048
+    ],
+    "usd_per_trade": -104.7,
+    "randomR": -0.223,
+    "edgeR": -0.141,
+    "edge_ci": [
+     -0.427,
+     0.151
+    ]
+   },
+   "main_next": {
+    "n": 200,
+    "trades_day": 9.09,
+    "win": 30.5,
+    "meanR": -0.14,
+    "meanR_ci": [
+     -0.299,
+     0.042
+    ],
+    "usd_per_trade": -20.3,
+    "randomR": -0.21,
+    "edgeR": 0.07,
+    "edge_ci": [
+     -0.068,
+     0.208
+    ]
+   }
+  }
+ ]
+}

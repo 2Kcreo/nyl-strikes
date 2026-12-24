@@ -1,0 +1,200 @@
+[
+ {
+  "day": "2026-11-30",
+  "premkt_reproduced": 41.1649,
+  "at_931": 41.1678,
+  "mw_lock": null,
+  "mw_quality": null,
+  "pts_931_vs_premkt": 1.95,
+  "pts_mw_vs_reproduced": null,
+  "ndx_931": 1.00168,
+  "mw_ndx": null
+ },
+ {
+  "day": "2026-12-01",
+  "premkt_reproduced": 41.1544,
+  "at_931": 41.1499,
+  "mw_lock": null,
+  "mw_quality": null,
+  "pts_931_vs_premkt": -2.97,
+  "pts_mw_vs_reproduced": null,
+  "ndx_931": 1.00171,
+  "mw_ndx": null
+ },
+ {
+  "day": "2026-12-02",
+  "premkt_reproduced": 41.1487,
+  "at_931": 41.1467,
+  "mw_lock": null,
+  "mw_quality": null,
+  "pts_931_vs_premkt": -1.3,
+  "pts_mw_vs_reproduced": null,
+  "ndx_931": 1.00183,
+  "mw_ndx": null
+ },
+ {
+  "day": "2026-12-03",
+  "premkt_reproduced": 41.1467,
+  "at_931": 41.1441,
+  "mw_lock": null,
+  "mw_quality": null,
+  "pts_931_vs_premkt": -1.71,
+  "pts_mw_vs_reproduced": null,
+  "ndx_931": 1.00126,
+  "mw_ndx": null
+ },
+ {
+  "day": "2026-12-04",
+  "premkt_reproduced": 41.129,
+  "at_931": 41.1271,
+  "mw_lock": null,
+  "mw_quality": null,
+  "pts_931_vs_premkt": -1.32,
+  "pts_mw_vs_reproduced": null,
+  "ndx_931": 1.00139,
+  "mw_ndx": null
+ },
+ {
+  "day": "2026-12-07",
+  "premkt_reproduced": 41.1251,
+  "at_931": 41.1241,
+  "mw_lock": null,
+  "mw_quality": null,
+  "pts_931_vs_premkt": -0.64,
+  "pts_mw_vs_reproduced": null,
+  "ndx_931": 1.00075,
+  "mw_ndx": null
+ },
+ {
+  "day": "2026-12-08",
+  "premkt_reproduced": 41.1227,
+  "at_931": 41.1226,
+  "mw_lock": null,
+  "mw_quality": null,
+  "pts_931_vs_premkt": -0.07,
+  "pts_mw_vs_reproduced": null,
+  "ndx_931": 1.00162,
+  "mw_ndx": null
+ },
+ {
+  "day": "2026-12-09",
+  "premkt_reproduced": 41.1187,
+  "at_931": 41.1222,
+  "mw_lock": null,
+  "mw_quality": null,
+  "pts_931_vs_premkt": 2.28,
+  "pts_mw_vs_reproduced": null,
+  "ndx_931": 1.00144,
+  "mw_ndx": null
+ },
+ {
+  "day": "2026-12-10",
+  "premkt_reproduced": 41.1143,
+  "at_931": 41.1174,
+  "mw_lock": null,
+  "mw_quality": null,
+  "pts_931_vs_premkt": 2.07,
+  "pts_mw_vs_reproduced": null,
+  "ndx_931": 1.00121,
+  "mw_ndx": null
+ },
+ {
+  "day": "2026-12-11",
+  "premkt_reproduced": 41.1001,
+  "at_931": 41.106,
+  "mw_lock": null,
+  "mw_quality": null,
+  "pts_931_vs_premkt": 3.72,
+  "pts_mw_vs_reproduced": null,
+  "ndx_931": 1.00053,
+  "mw_ndx": null
+ },
+ {
+  "day": "2026-12-14",
+  "premkt_reproduced": 41.0948,
+  "at_931": 41.0959,
+  "mw_lock": 41.09478013330384,
+  "mw_quality": 2,
+  "pts_931_vs_premkt": 0.7,
+  "pts_mw_vs_reproduced": 0.0,
+  "ndx_931": 1.00032,
+  "mw_ndx": 1.0004269397564072
+ },
+ {
+  "day": "2026-12-15",
+  "premkt_reproduced": 41.5227,
+  "at_931": 41.5226,
+  "mw_lock": 41.5224642458944,
+  "mw_quality": 2,
+  "pts_931_vs_premkt": -0.03,
+  "pts_mw_vs_reproduced": -0.14,
+  "ndx_931": 1.01109,
+  "mw_ndx": 1.0108764472585388
+ },
+ {
+  "day": "2026-12-16",
+  "premkt_reproduced": 41.5134,
+  "at_931": 41.5147,
+  "mw_lock": 41.51389335008761,
+  "mw_quality": 2,
+  "pts_931_vs_premkt": 0.84,
+  "pts_mw_vs_reproduced": 0.31,
+  "ndx_931": 1.01055,
+  "mw_ndx": 1.0109303131387535
+ },
+ {
+  "day": "2026-12-17",
+  "premkt_reproduced": 41.5052,
+  "at_931": 41.499,
+  "mw_lock": 41.505020581730555,
+  "mw_quality": 2,
+  "pts_931_vs_premkt": -4.02,
+  "pts_mw_vs_reproduced": -0.11,
+  "ndx_931": 1.01031,
+  "mw_ndx": 1.0101528022089283
+ },
+ {
+  "day": "2026-12-18",
+  "premkt_reproduced": 41.4916,
+  "at_931": 41.4936,
+  "mw_lock": 41.49137128531859,
+  "mw_quality": 2,
+  "pts_931_vs_premkt": 1.31,
+  "pts_mw_vs_reproduced": -0.18,
+  "ndx_931": 1.01015,
+  "mw_ndx": 1.010385858032199
+ },
+ {
+  "day": "2026-12-21",
+  "premkt_reproduced": 41.5662,
+  "at_931": 41.5722,
+  "mw_lock": 41.56634290628909,
+  "mw_quality": 2,
+  "pts_931_vs_premkt": 4.06,
+  "pts_mw_vs_reproduced": 0.1,
+  "ndx_931": 1.01049,
+  "mw_ndx": 1.0126160971779885
+ },
+ {
+  "day": "2026-12-22",
+  "premkt_reproduced": 41.5667,
+  "at_931": 41.564,
+  "mw_lock": 41.56648078437294,
+  "mw_quality": 2,
+  "pts_931_vs_premkt": -1.77,
+  "pts_mw_vs_reproduced": -0.13,
+  "ndx_931": 1.01055,
+  "mw_ndx": 1.0101705783081292
+ },
+ {
+  "day": "2026-12-23",
+  "premkt_reproduced": 41.5725,
+  "at_931": 41.5724,
+  "mw_lock": 41.57279192340152,
+  "mw_quality": 2,
+  "pts_931_vs_premkt": -0.08,
+  "pts_mw_vs_reproduced": 0.21,
+  "ndx_931": 1.0108,
+  "mw_ndx": 1.0103239549433884
+ }
+]
