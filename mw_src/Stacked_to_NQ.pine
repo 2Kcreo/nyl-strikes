@@ -19,12 +19,13 @@ ivText  = input.text_area("706 IVW support 82 L12\n26300 IVW resistance 60 L8", 
 
 // ───────── Preset
 grpP    = "Preset"
+P_MAIN  = "Main: NDX strikes + QQQ layer 5, all zones, + Overnight + VP; 6 pm-8 am: 3-day nodes only"
 P_BEST  = "Best (tested): NDX strikes + QQQ layer 5, nearest 3, expected-move filter"
 P_FEW   = "Fewest: NDX strikes only, nearest 2"
 P_ALL   = "Everything: every NYL strike and IV wall, no filters"
 P_ONVP  = "Overnight + VP (tested best on NQ): overnight high/low + 3 & 7-day nodes"
 P_CUST  = "Custom: use the settings below"
-preset  = input.string(P_BEST, "Levels to show", options = [P_BEST, P_FEW, P_ALL, P_ONVP, P_CUST], group = grpP)
+preset  = input.string(P_BEST, "Levels to show", options = [P_MAIN, P_BEST, P_FEW, P_ALL, P_ONVP, P_CUST], group = grpP)
 onvpAdd = input.bool(false, "Also draw the Overnight + VP levels with the other presets", group = grpP)
 vpOnHL  = input.bool(true, "Overnight high / low", inline = "vp", group = grpP)
 vp3D    = input.bool(true, "3-day nodes", inline = "vp", group = grpP)
@@ -118,22 +119,30 @@ isFew  = preset == P_FEW
 isAll  = preset == P_ALL
 isOnvp = preset == P_ONVP
 isCust = preset == P_CUST
+isMain = preset == P_MAIN
+// Main only: 18:00-08:00 NY (Asia + London) = night mode, 3-day nodes only (options levels tested random overnight,
+// the overnight high/low is still forming, 7-day nodes added nothing; 3-day nodes were the best overnight level)
+nyMin   = hour(time, "America/New_York") * 60 + minute(time, "America/New_York")
+isNight = isMain and (nyMin >= 18 * 60 or nyMin < 8 * 60)
 focusNdxE    = isCust ? focusNdx : not isAll
 addQ5E       = isCust ? addQ5 : not isFew
 hideIv1E     = isCust ? hideIv1 : not isAll
 showSingleE  = isCust ? showSingle : true
-nearOnE      = isCust ? nearOn : not isAll
-nearStacksE  = isCust ? nearStacks : isFew ? 2 : 3
-nearSinglesE = isCust ? nearSingles : isFew ? 2 : 3
-emOnE        = isCust ? emOn : not isAll
+nearOnE      = isCust ? nearOn : not isAll and not isMain
+nearStacksE  = isCust ? nearStacks : isMain ? 10 : isFew ? 2 : 3
+nearSinglesE = isCust ? nearSingles : isMain ? 10 : isFew ? 2 : 3
+emOnE        = isCust ? emOn : not isAll and not isMain
 emNearE      = isCust ? emNear : 50.0
 nylLayerE    = isCust ? nylLayer : isAll ? 20 : 12
 ivLayerE     = isCust ? ivLayer : isAll ? 20 : 12
 ivMinE       = isCust ? ivMin : 0
 stackPtsE    = isCust ? stackPts : 5.0
 minStackE    = isCust ? minStack : 2
-showVp       = isOnvp or onvpAdd
-presetName   = isBest ? "Best preset" : isFew ? "Fewest preset" : isAll ? "Everything preset" : isOnvp ? "Overnight + VP preset" : "Custom"
+showVp       = isOnvp or onvpAdd or isMain
+vpOnHLE      = isMain ? not isNight : vpOnHL
+vp3DE        = isMain ? true : vp3D
+vp7DE        = isMain ? not isNight : vp7D
+presetName   = isMain ? (isNight ? "Main preset · night (6pm-8am): 3-day nodes only" : "Main preset") : isBest ? "Best preset" : isFew ? "Fewest preset" : isAll ? "Everything preset" : isOnvp ? "Overnight + VP preset" : "Custom"
 
 
 // keep the n levels nearest to px above it and the n nearest below it
@@ -512,9 +521,9 @@ if timeframe.change("D") and bar_index > 0
             vpDays.shift()
         vpP.clear()
         vpT.clear()
-        if vp3D and vpDays.size() >= 3
+        if (vp3D or isMain) and vpDays.size() >= 3
             vpNodes(vpMerge(3), "3D")
-        if vp7D and vpDays.size() >= 7
+        if (vp7D or isMain) and vpDays.size() >= 7
             vpNodes(vpMerge(7), "7D")
     vpCur := VpDay.new(map.new<int, float>(), true)
     onHi := na
@@ -718,7 +727,7 @@ if barstate.islast and not na(ratio)
 
     array<bool> sKeep = nearKeep(sY, close, nearStacksE)
     array<bool> oKeep = nearKeep(oY, close, nearSinglesE)
-    if isOnvp
+    if isOnvp or isNight
         sY.clear()
         sSd.clear()
         sCnt.clear()
@@ -765,7 +774,7 @@ if barstate.islast and not na(ratio)
             k = centre + j
             drawnLabels.push(label.new(ladderX, toFut(k), str.tostring(k), style = label.style_none, textcolor = ladderCol, size = size.small))
 
-    if emLines and not na(emPts)
+    if emLines and not isNight and not na(emPts)
         color emCol = color.new(color.purple, 35)
         for sg in array.from(1.0, -1.0)
             float v = rnd(emC + sg * emPts)
@@ -820,9 +829,13 @@ if barstate.islast and not na(ratio)
     // Overnight + VP levels (own colour), grouped within 5 pts like the stacks
     int vpShown = 0
     if showVp
-        array<float>  vP = vpP.copy()
-        array<string> vT = vpT.copy()
-        if vpOnHL and not na(onHi)
+        array<float>  vP = array.new<float>()
+        array<string> vT = array.new<string>()
+        for [vi, vtag] in vpT
+            if (str.startswith(vtag, "3D") and vp3DE) or (str.startswith(vtag, "7D") and vp7DE)
+                vP.push(vpP.get(vi))
+                vT.push(vtag)
+        if vpOnHLE and not na(onHi)
             vP.push(onHi)
             vT.push("ON high")
             vP.push(onLo)

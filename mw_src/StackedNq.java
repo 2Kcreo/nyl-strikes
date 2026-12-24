@@ -105,7 +105,7 @@ public class StackedNq extends Study
       EM_ON = "emOn", EM_NEAR = "emNear", EM_LINES = "emLines", EM_MANUAL = "emManual",
       FOCUS = "focus", HIDE_IV1 = "hideIvSingles", ADD_Q5 = "addQ5";
   static final String FOCUS_ALL = "ALL", FOCUS_NDX = "NDX";
-  static final String PRESET = "preset", P_BEST = "BEST", P_FEW = "FEW", P_ALL = "ALL", P_CUSTOM = "CUSTOM", P_ONVP = "ONVP";
+  static final String PRESET = "preset", P_BEST = "BEST", P_FEW = "FEW", P_ALL = "ALL", P_CUSTOM = "CUSTOM", P_ONVP = "ONVP", P_MAIN = "MAIN";
   static final String ONVP_ADD = "onvpAdd", VP_COLOR = "vpColor", VP_ON = "vpOnHL", VP_3D = "vp3d", VP_7D = "vp7d";
   /** What each preset sets (keys not listed fall back to the Custom settings). */
   static final Map<String, Map<String, Object>> PRESETS = Map.of(
@@ -117,7 +117,26 @@ public class StackedNq extends Study
           Map.entry(NYL_LAYER, "12"), Map.entry(IV_LAYER, "12"), Map.entry(IV_MIN, 0), Map.entry(STACK_PTS, 5.0), Map.entry(MIN_STACK, 2)),
       P_ALL, Map.ofEntries(Map.entry(FOCUS, FOCUS_ALL), Map.entry(ADD_Q5, true), Map.entry(HIDE_IV1, false), Map.entry(SINGLE_ON, true),
           Map.entry(NEAR_ON, false), Map.entry(EM_ON, false), Map.entry(NYL_LAYER, "20"), Map.entry(IV_LAYER, "20"), Map.entry(IV_MIN, 0),
-          Map.entry(STACK_PTS, 5.0), Map.entry(MIN_STACK, 2)));
+          Map.entry(STACK_PTS, 5.0), Map.entry(MIN_STACK, 2)),
+      // Creo's own setup (Dec 22): NDX-led + QQQ layer 5, every zone (no nearest / EM filter), plus Overnight + VP.
+      // 6 pm - 8 am ET it switches itself to night mode: 3-day nodes only (see isNight / vpLevels / draw)
+      P_MAIN, Map.ofEntries(Map.entry(FOCUS, FOCUS_NDX), Map.entry(ADD_Q5, true), Map.entry(HIDE_IV1, true), Map.entry(SINGLE_ON, true),
+          Map.entry(NEAR_ON, false), Map.entry(NEAR_STACKS, 10), Map.entry(NEAR_SINGLES, 10), Map.entry(EM_ON, false), Map.entry(EM_NEAR, 50.0),
+          Map.entry(NYL_LAYER, "12"), Map.entry(IV_LAYER, "12"), Map.entry(IV_MIN, 0), Map.entry(STACK_PTS, 5.0), Map.entry(MIN_STACK, 2),
+          Map.entry(ONVP_ADD, true), Map.entry(VP_ON, true), Map.entry(VP_3D, true), Map.entry(VP_7D, true)));
+
+  /** Main preset only: 18:00-08:00 ET (by the chart's time, so replay works too) = Asia + London. Tested on NQ:
+   *  options levels are random overnight, the overnight high/low is still forming, 7-day nodes add nothing;
+   *  3-day nodes were the best overnight level. So at night Main shows only the 3-day nodes. */
+  static boolean isNight(DataContext ctx, Settings s)
+  {
+    if (!P_MAIN.equals(s.getString(PRESET, P_BEST))) return false;
+    long t = chartTime(ctx);
+    if (!ctx.isReplayMode()) t = Math.min(t, System.currentTimeMillis());
+    ZonedDateTime z = Instant.ofEpochMilli(t).atZone(ET);
+    int m = z.getHour() * 60 + z.getMinute();
+    return m >= 18 * 60 || m < 8 * 60;
+  }
   static Object preset(Settings s, String key)
   {
     String p = s.getString(PRESET, P_BEST);
@@ -246,6 +265,7 @@ public class StackedNq extends Study
     SettingTab tab = sd.addTab("Levels");
     SettingGroup g = tab.addGroup("Preset");
     g.addRow(new DiscreteDescriptor(PRESET, "Levels to show", P_BEST, List.of(
+        new NVP("Main: NDX strikes + QQQ layer 5, all zones, + Overnight + VP; 6 pm-8 am: 3-day nodes only", P_MAIN),
         new NVP("Best (tested): NDX strikes + QQQ layer 5, nearest 3, expected-move filter", P_BEST),
         new NVP("Fewest: NDX strikes only, nearest 2", P_FEW),
         new NVP("Everything: every NYL strike and IV wall, no filters", P_ALL),
@@ -1388,7 +1408,7 @@ public class StackedNq extends Study
   static String presetName(Settings s)
   {
     String p = s.getString(PRESET, P_BEST);
-    return P_ONVP.equals(p) ? "Overnight + VP preset" : P_FEW.equals(p) ? "Fewest preset" : P_ALL.equals(p) ? "Everything preset" : P_CUSTOM.equals(p) ? "Custom" : "Best preset";
+    return P_MAIN.equals(p) ? "Main preset" : P_ONVP.equals(p) ? "Overnight + VP preset" : P_FEW.equals(p) ? "Fewest preset" : P_ALL.equals(p) ? "Everything preset" : P_CUSTOM.equals(p) ? "Custom" : "Best preset";
   }
 
   private volatile double emPct = Double.NaN;      // from Box 1 ("EM 1.23%")
@@ -1458,7 +1478,8 @@ public class StackedNq extends Study
     long asOf = chartTime(ctx);
     if (!ctx.isReplayMode()) asOf = Math.min(asOf, System.currentTimeMillis());
     LocalDate cur = sessionOf(asOf - 1);
-    boolean wOn = s.getBoolean(VP_ON, true), w3 = s.getBoolean(VP_3D, true), w7 = s.getBoolean(VP_7D, true);
+    boolean night = isNight(ctx, s);
+    boolean wOn = !night && pB(s, VP_ON, true), w3 = pB(s, VP_3D, true), w7 = !night && pB(s, VP_7D, true);
     int end = barAt(ds, asOf);
     String key = cur + "|" + (end / 15) + "|" + wOn + w3 + w7 + "|" + ds.size() + "|" + VP_VER.get();
     if (key.equals(vpKey)) return vpCache;
@@ -1679,6 +1700,7 @@ public class StackedNq extends Study
   private void checkTouches(DataContext ctx)
   {
     if (ctx.isLoadingData() || Double.isNaN(ratio)) return;
+    if (isNight(ctx, getSettings())) return;
     DataSeries ds = ctx.getDataSeries();
     int i = ds.size() - 1;
     if (i < 1) return;
@@ -1793,15 +1815,16 @@ public class StackedNq extends Study
       double last = hasData ? ds.getClose(ds.size() - 1) : Double.NaN;
 
       updateEm(ctx, last);
-      boolean onvp = P_ONVP.equals(s.getString(PRESET, P_BEST));
+      boolean night = isNight(ctx, s);
+      boolean onvp = P_ONVP.equals(s.getString(PRESET, P_BEST)) || night;
       List<Level> lvls = onvp ? new ArrayList<>() : new ArrayList<>(nearest(emFilter(levels(ins, s), last, s), last, s));
-      if (onvp || s.getBoolean(ONVP_ADD, false)) lvls.addAll(vpLevels(ctx, s));
+      if (onvp || pB(s, ONVP_ADD, false)) lvls.addAll(vpLevels(ctx, s));
       if (s.getBoolean(SHOW_INFO, true)) {
         long stacks = lvls.stream().filter(l -> l.stack).count();
         String info = Double.isNaN(r) ? "Stacked->NQ: no ratio yet"
             : "Stacked  ·  NQ/" + etfName + " " + String.format("%.3f", r) + "  ·  " + ratioInfo
               + "  ·  " + stacks + " stacks from " + nyl.size() + " NYL + " + ivw.size() + " IV walls"
-              + "  ·  " + presetName(s)
+              + "  ·  " + presetName(s) + (night ? " · night (6pm-8am): 3-day nodes only" : "")
               + (Double.isNaN(emPts) ? (pB(s, EM_ON, true) ? "  ·  no EM in Box 1" : "")
                  : "  ·  EM ±" + Math.round(emPts) + (emPre ? " (pre-market)" : "") + (pB(s, EM_ON, true) ? "" : " (filter off)"));
         g.setColor(numColor);
@@ -1814,7 +1837,7 @@ public class StackedNq extends Study
           y0 += fm.getHeight();
           g.drawString(ns, b.x + b.width - fm.stringWidth(ns) - 8, y0);
         }
-        if ((onvp || s.getBoolean(ONVP_ADD, false)) && !vpStatus.isEmpty()) {
+        if ((onvp || pB(s, ONVP_ADD, false)) && !vpStatus.isEmpty()) {
           y0 += fm.getHeight();
           g.drawString(vpStatus, b.x + b.width - fm.stringWidth(vpStatus) - 8, y0);
         }
@@ -1844,7 +1867,7 @@ public class StackedNq extends Study
         }
       }
 
-      if (s.getBoolean(EM_LINES, true) && !Double.isNaN(emPts) && !Double.isNaN(emCentre)) {
+      if (!night && s.getBoolean(EM_LINES, true) && !Double.isNaN(emPts) && !Double.isNaN(emCentre)) {
         Stroke old = g.getStroke();
         g.setStroke(new BasicStroke(1f, BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER, 10f, new float[] {6f, 6f}, 0f));
         Color ec = withFade(new Color(168, 85, 247), 35);
