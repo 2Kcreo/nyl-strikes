@@ -1,0 +1,485 @@
+{
+ "Overnight high/low | reject": {
+  "no costs": {
+   "n": 369,
+   "meanR": -0.002,
+   "win": 33.3,
+   "usd": 8.7,
+   "randomR": -0.111
+  },
+  "1 tick + $5": {
+   "n": 367,
+   "meanR": -0.073,
+   "win": 32.4,
+   "usd": -6.3,
+   "randomR": -0.175
+  },
+  "2 ticks + $5 (used before)": {
+   "n": 365,
+   "meanR": -0.109,
+   "win": 31.8,
+   "usd": -15.5,
+   "randomR": -0.22
+  }
+ },
+ "Overnight high/low | reclaim": {
+  "no costs": {
+   "n": 111,
+   "meanR": -0.095,
+   "win": 34.2,
+   "usd": -44.3,
+   "randomR": -0.14
+  },
+  "1 tick + $5": {
+   "n": 110,
+   "meanR": -0.14,
+   "win": 32.7,
+   "usd": -57.1,
+   "randomR": -0.178
+  },
+  "2 ticks + $5 (used before)": {
+   "n": 108,
+   "meanR": -0.167,
+   "win": 32.4,
+   "usd": -68.1,
+   "randomR": -0.199
+  }
+ },
+ "Overnight high/low | breakgo": {
+  "no costs": {
+   "n": 378,
+   "meanR": 0.113,
+   "win": 37.3,
+   "usd": 32.6,
+   "randomR": -0.084
+  },
+  "1 tick + $5": {
+   "n": 376,
+   "meanR": 0.039,
+   "win": 36.2,
+   "usd": 15.5,
+   "randomR": -0.142
+  },
+  "2 ticks + $5 (used before)": {
+   "n": 374,
+   "meanR": 0.015,
+   "win": 35.8,
+   "usd": 9.1,
+   "randomR": -0.18
+  }
+ },
+ "Prior day POC | reject": {
+  "no costs": {
+   "n": 168,
+   "meanR": -0.101,
+   "win": 30.4,
+   "usd": -21.2,
+   "randomR": -0.058
+  },
+  "1 tick + $5": {
+   "n": 168,
+   "meanR": -0.144,
+   "win": 30.4,
+   "usd": -30.2,
+   "randomR": -0.124
+  },
+  "2 ticks + $5 (used before)": {
+   "n": 168,
+   "meanR": -0.207,
+   "win": 29.2,
+   "usd": -41.7,
+   "randomR": -0.174
+  }
+ },
+ "Prior day POC | reclaim": {
+  "no costs": {
+   "n": 54,
+   "meanR": -0.297,
+   "win": 24.1,
+   "usd": -100.6,
+   "randomR": -0.01
+  },
+  "1 tick + $5": {
+   "n": 54,
+   "meanR": -0.323,
+   "win": 24.1,
+   "usd": -111.3,
+   "randomR": -0.051
+  },
+  "2 ticks + $5 (used before)": {
+   "n": 52,
+   "meanR": -0.307,
+   "win": 25.0,
+   "usd": -101.4,
+   "randomR": -0.078
+  }
+ },
+ "Prior day POC | breakgo": {
+  "no costs": {
+   "n": 167,
+   "meanR": -0.14,
+   "win": 28.7,
+   "usd": -25.0,
+   "randomR": -0.075
+  },
+  "1 tick + $5": {
+   "n": 166,
+   "meanR": -0.176,
+   "win": 28.9,
+   "usd": -31.4,
+   "randomR": -0.128
+  },
+  "2 ticks + $5 (used before)": {
+   "n": 165,
+   "meanR": -0.186,
+   "win": 29.1,
+   "usd": -32.8,
+   "randomR": -0.163
+  }
+ },
+ "London high/low | reject": {
+  "no costs": {
+   "n": 405,
+   "meanR": 0.106,
+   "win": 37.3,
+   "usd": 29.1,
+   "randomR": -0.049
+  },
+  "1 tick + $5": {
+   "n": 403,
+   "meanR": 0.022,
+   "win": 36.0,
+   "usd": 13.3,
+   "randomR": -0.111
+  },
+  "2 ticks + $5 (used before)": {
+   "n": 401,
+   "meanR": -0.006,
+   "win": 35.7,
+   "usd": 8.9,
+   "randomR": -0.155
+  }
+ },
+ "London high/low | reclaim": {
+  "no costs": {
+   "n": 123,
+   "meanR": -0.109,
+   "win": 33.3,
+   "usd": -46.1,
+   "randomR": -0.026
+  },
+  "1 tick + $5": {
+   "n": 122,
+   "meanR": -0.127,
+   "win": 32.8,
+   "usd": -51.8,
+   "randomR": -0.072
+  },
+  "2 ticks + $5 (used before)": {
+   "n": 116,
+   "meanR": -0.143,
+   "win": 31.9,
+   "usd": -58.4,
+   "randomR": -0.09
+  }
+ },
+ "London high/low | breakgo": {
+  "no costs": {
+   "n": 436,
+   "meanR": -0.057,
+   "win": 31.4,
+   "usd": -6.2,
+   "randomR": -0.064
+  },
+  "1 tick + $5": {
+   "n": 436,
+   "meanR": -0.121,
+   "win": 30.7,
+   "usd": -19.6,
+   "randomR": -0.122
+  },
+  "2 ticks + $5 (used before)": {
+   "n": 434,
+   "meanR": -0.152,
+   "win": 30.2,
+   "usd": -30.1,
+   "randomR": -0.159
+  }
+ },
+ "VWAP +/-2 sd | reject": {
+  "no costs": {
+   "n": 556,
+   "meanR": -0.148,
+   "win": 28.6,
+   "usd": -25.7,
+   "randomR": -0.095
+  },
+  "1 tick + $5": {
+   "n": 551,
+   "meanR": -0.206,
+   "win": 28.1,
+   "usd": -38.4,
+   "randomR": -0.152
+  },
+  "2 ticks + $5 (used before)": {
+   "n": 548,
+   "meanR": -0.226,
+   "win": 28.1,
+   "usd": -41.9,
+   "randomR": -0.181
+  }
+ },
+ "VWAP +/-2 sd | reclaim": {
+  "no costs": {
+   "n": 310,
+   "meanR": -0.05,
+   "win": 32.6,
+   "usd": -13.6,
+   "randomR": 0.076
+  },
+  "1 tick + $5": {
+   "n": 304,
+   "meanR": -0.137,
+   "win": 30.3,
+   "usd": -39.4,
+   "randomR": 0.039
+  },
+  "2 ticks + $5 (used before)": {
+   "n": 302,
+   "meanR": -0.152,
+   "win": 30.1,
+   "usd": -45.6,
+   "randomR": 0.004
+  }
+ },
+ "VWAP +/-2 sd | breakgo": {
+  "no costs": {
+   "n": 577,
+   "meanR": -0.087,
+   "win": 30.5,
+   "usd": -26.2,
+   "randomR": -0.062
+  },
+  "1 tick + $5": {
+   "n": 575,
+   "meanR": -0.141,
+   "win": 30.1,
+   "usd": -38.1,
+   "randomR": -0.119
+  },
+  "2 ticks + $5 (used before)": {
+   "n": 572,
+   "meanR": -0.167,
+   "win": 29.7,
+   "usd": -44.2,
+   "randomR": -0.157
+  }
+ },
+ "Prior RTH high/low | reject": {
+  "no costs": {
+   "n": 259,
+   "meanR": 0.099,
+   "win": 37.5,
+   "usd": 32.0,
+   "randomR": -0.043
+  },
+  "1 tick + $5": {
+   "n": 259,
+   "meanR": 0.003,
+   "win": 35.5,
+   "usd": 11.5,
+   "randomR": -0.127
+  },
+  "2 ticks + $5 (used before)": {
+   "n": 259,
+   "meanR": -0.013,
+   "win": 35.5,
+   "usd": 8.4,
+   "randomR": -0.162
+  }
+ },
+ "Prior RTH high/low | reclaim": {
+  "no costs": {
+   "n": 84,
+   "meanR": 0.276,
+   "win": 45.2,
+   "usd": 102.9,
+   "randomR": -0.112
+  },
+  "1 tick + $5": {
+   "n": 81,
+   "meanR": 0.25,
+   "win": 45.7,
+   "usd": 96.1,
+   "randomR": -0.15
+  },
+  "2 ticks + $5 (used before)": {
+   "n": 80,
+   "meanR": 0.256,
+   "win": 46.2,
+   "usd": 101.5,
+   "randomR": -0.178
+  }
+ },
+ "Prior RTH high/low | breakgo": {
+  "no costs": {
+   "n": 283,
+   "meanR": 0.006,
+   "win": 33.9,
+   "usd": 8.9,
+   "randomR": -0.073
+  },
+  "1 tick + $5": {
+   "n": 283,
+   "meanR": -0.045,
+   "win": 33.6,
+   "usd": -1.4,
+   "randomR": -0.132
+  },
+  "2 ticks + $5 (used before)": {
+   "n": 282,
+   "meanR": -0.067,
+   "win": 33.3,
+   "usd": -5.4,
+   "randomR": -0.163
+  }
+ },
+ "Prior week high/low | reject": {
+  "no costs": {
+   "n": 126,
+   "meanR": 0.316,
+   "win": 44.4,
+   "usd": 63.1,
+   "randomR": -0.008
+  },
+  "1 tick + $5": {
+   "n": 125,
+   "meanR": 0.213,
+   "win": 42.4,
+   "usd": 47.1,
+   "randomR": -0.076
+  },
+  "2 ticks + $5 (used before)": {
+   "n": 123,
+   "meanR": 0.17,
+   "win": 41.5,
+   "usd": 44.7,
+   "randomR": -0.127
+  }
+ },
+ "Prior week high/low | reclaim": {
+  "no costs": {
+   "n": 45,
+   "meanR": -0.104,
+   "win": 31.1,
+   "usd": -35.2,
+   "randomR": 0.005
+  },
+  "1 tick + $5": {
+   "n": 43,
+   "meanR": -0.298,
+   "win": 25.6,
+   "usd": -95.5,
+   "randomR": -0.017
+  },
+  "2 ticks + $5 (used before)": {
+   "n": 43,
+   "meanR": -0.33,
+   "win": 25.6,
+   "usd": -109.4,
+   "randomR": -0.053
+  }
+ },
+ "Prior week high/low | breakgo": {
+  "no costs": {
+   "n": 128,
+   "meanR": 0.077,
+   "win": 35.9,
+   "usd": 17.3,
+   "randomR": -0.044
+  },
+  "1 tick + $5": {
+   "n": 126,
+   "meanR": 0.029,
+   "win": 35.7,
+   "usd": 11.2,
+   "randomR": -0.102
+  },
+  "2 ticks + $5 (used before)": {
+   "n": 126,
+   "meanR": 0.014,
+   "win": 35.7,
+   "usd": 8.2,
+   "randomR": -0.132
+  }
+ },
+ "VWAP | reject": {
+  "no costs": {
+   "n": 327,
+   "meanR": 0.009,
+   "win": 33.6,
+   "usd": 14.3,
+   "randomR": -0.059
+  },
+  "1 tick + $5": {
+   "n": 326,
+   "meanR": -0.048,
+   "win": 33.1,
+   "usd": 4.2,
+   "randomR": -0.118
+  },
+  "2 ticks + $5 (used before)": {
+   "n": 325,
+   "meanR": -0.079,
+   "win": 32.6,
+   "usd": -5.6,
+   "randomR": -0.155
+  }
+ },
+ "VWAP | reclaim": {
+  "no costs": {
+   "n": 96,
+   "meanR": -0.056,
+   "win": 36.5,
+   "usd": -28.3,
+   "randomR": -0.078
+  },
+  "1 tick + $5": {
+   "n": 91,
+   "meanR": -0.108,
+   "win": 34.1,
+   "usd": -49.9,
+   "randomR": -0.119
+  },
+  "2 ticks + $5 (used before)": {
+   "n": 87,
+   "meanR": -0.175,
+   "win": 32.2,
+   "usd": -69.9,
+   "randomR": -0.157
+  }
+ },
+ "VWAP | breakgo": {
+  "no costs": {
+   "n": 348,
+   "meanR": 0.136,
+   "win": 37.9,
+   "usd": 47.5,
+   "randomR": -0.057
+  },
+  "1 tick + $5": {
+   "n": 347,
+   "meanR": 0.069,
+   "win": 36.9,
+   "usd": 33.0,
+   "randomR": -0.118
+  },
+  "2 ticks + $5 (used before)": {
+   "n": 346,
+   "meanR": 0.024,
+   "win": 35.8,
+   "usd": 22.4,
+   "randomR": -0.147
+  }
+ }
+}
