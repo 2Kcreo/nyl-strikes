@@ -105,7 +105,7 @@ public class StackedNq extends Study
       EM_ON = "emOn", EM_NEAR = "emNear", EM_LINES = "emLines", EM_MANUAL = "emManual",
       FOCUS = "focus", HIDE_IV1 = "hideIvSingles", ADD_Q5 = "addQ5";
   static final String FOCUS_ALL = "ALL", FOCUS_NDX = "NDX";
-  static final String PRESET = "preset", P_BEST = "BEST", P_FEW = "FEW", P_ALL = "ALL", P_CUSTOM = "CUSTOM", P_ONVP = "ONVP", P_MAIN = "MAIN", P_LVL = "LEVELS", P_AMT = "AMT";
+  static final String PRESET = "preset", P_BEST = "BEST", P_FEW = "FEW", P_ALL = "ALL", P_CUSTOM = "CUSTOM", P_ONVP = "ONVP", P_MAIN = "MAIN", P_LVL = "LEVELS", P_AMT = "AMT", P_OPT = "OPTIONS";
   static final String LVL_COLOR = "lvlColor", ONVP_ADD = "onvpAdd", VP_COLOR = "vpColor", VP_ON = "vpOnHL", VP_3D = "vp3d", VP_7D = "vp7d";
   /** What each preset sets (keys not listed fall back to the Custom settings). */
   static final Map<String, Map<String, Object>> PRESETS = Map.of(
@@ -126,6 +126,11 @@ public class StackedNq extends Study
           Map.entry(ONVP_ADD, true), Map.entry(VP_ON, true), Map.entry(VP_3D, true), Map.entry(VP_7D, true)),
       // Dec 25: AMT levels that beat moved lines in the around-the-clock tests + the NYL options zones (same as Main, no VP nodes)
       P_AMT, Map.ofEntries(Map.entry(FOCUS, FOCUS_NDX), Map.entry(ADD_Q5, true), Map.entry(HIDE_IV1, true), Map.entry(SINGLE_ON, true),
+          Map.entry(NEAR_ON, false), Map.entry(NEAR_STACKS, 10), Map.entry(NEAR_SINGLES, 10), Map.entry(EM_ON, false), Map.entry(EM_NEAR, 50.0),
+          Map.entry(NYL_LAYER, "12"), Map.entry(IV_LAYER, "12"), Map.entry(IV_MIN, 0), Map.entry(STACK_PTS, 5.0), Map.entry(MIN_STACK, 2),
+          Map.entry(ONVP_ADD, false)),
+      // Dec 25: options levels only - every NDX strike zone + QQQ layer 5, nothing else on the chart
+      P_OPT, Map.ofEntries(Map.entry(FOCUS, FOCUS_NDX), Map.entry(ADD_Q5, true), Map.entry(HIDE_IV1, true), Map.entry(SINGLE_ON, true),
           Map.entry(NEAR_ON, false), Map.entry(NEAR_STACKS, 10), Map.entry(NEAR_SINGLES, 10), Map.entry(EM_ON, false), Map.entry(EM_NEAR, 50.0),
           Map.entry(NYL_LAYER, "12"), Map.entry(IV_LAYER, "12"), Map.entry(IV_MIN, 0), Map.entry(STACK_PTS, 5.0), Map.entry(MIN_STACK, 2),
           Map.entry(ONVP_ADD, false)));
@@ -271,6 +276,7 @@ public class StackedNq extends Study
     SettingTab tab = sd.addTab("Levels");
     SettingGroup g = tab.addGroup("Preset");
     g.addRow(new DiscreteDescriptor(PRESET, "Levels to show", P_BEST, List.of(
+        new NVP("Options only: NDX strikes + QQQ layer 5, all zones, nothing else", P_OPT),
         new NVP("Main: NDX strikes + QQQ layer 5, all zones, + Overnight + VP", P_MAIN),
         new NVP("Levels: liquidity (1-min swing highs / lows) + prior day RTH high / low", P_LVL),
         new NVP("AMT + options: prior day / week high-low, POC, value area, overnight, VWAP bands + NYL option zones", P_AMT),
@@ -1439,7 +1445,7 @@ public class StackedNq extends Study
   static String presetName(Settings s)
   {
     String p = s.getString(PRESET, P_BEST);
-    return P_AMT.equals(p) ? "AMT + options preset" : P_LVL.equals(p) ? "Levels preset" : P_MAIN.equals(p) ? "Main preset" : P_ONVP.equals(p) ? "Overnight + VP preset" : P_FEW.equals(p) ? "Fewest preset" : P_ALL.equals(p) ? "Everything preset" : P_CUSTOM.equals(p) ? "Custom" : "Best preset";
+    return P_OPT.equals(p) ? "Options only preset" : P_AMT.equals(p) ? "AMT + options preset" : P_LVL.equals(p) ? "Levels preset" : P_MAIN.equals(p) ? "Main preset" : P_ONVP.equals(p) ? "Overnight + VP preset" : P_FEW.equals(p) ? "Fewest preset" : P_ALL.equals(p) ? "Everything preset" : P_CUSTOM.equals(p) ? "Custom" : "Best preset";
   }
 
   private volatile double emPct = Double.NaN;      // from Box 1 ("EM 1.23%")
