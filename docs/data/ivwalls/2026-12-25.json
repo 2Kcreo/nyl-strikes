@@ -1,0 +1,13 @@
+{
+ "day": "2026-12-25",
+ "spot": 680.03,
+ "spot_src": "prior close",
+ "atm_iv": 0.0874,
+ "iv_from_close_of": "2026-12-24",
+ "pc_all": 0.63,
+ "oi": "2026-12-25",
+ "nq_ratio": null,
+ "levels": [],
+ "ndx_spot": 28040.43,
+ "ndx_levels": []
+}
