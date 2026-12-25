@@ -1,0 +1,61 @@
+{
+ "F1 QQQ design": {
+  "n": 3336,
+  "corr15": 0.021,
+  "corr30": 0.037,
+  "strong_buy_next30": 7.94,
+  "strong_sell_next30": -1.54,
+  "hit30": 51.0,
+  "n_strong": 937
+ },
+ "F2 QQQ NYL Main design": {
+  "real_with": 72.7,
+  "real_against": 71.6,
+  "rnd_with": 72.6,
+  "rnd_against": 71.8,
+  "n_real": 13754,
+  "flow_help_at_level": 1.1,
+  "flow_help_at_random": 0.8,
+  "extra_from_level": 0.3
+ },
+ "F2 QQQ Liquidity (live at 9:30) design": {
+  "real_with": 71.6,
+  "real_against": 70.4,
+  "rnd_with": 69.9,
+  "rnd_against": 69.8,
+  "n_real": 14938,
+  "flow_help_at_level": 1.2,
+  "flow_help_at_random": 0.1,
+  "extra_from_level": 1.1
+ },
+ "F2 QQQ Prior RTH high/low design": {
+  "real_with": 67.8,
+  "real_against": 74.6,
+  "rnd_with": 69.0,
+  "rnd_against": 68.8,
+  "n_real": 995,
+  "flow_help_at_level": -6.8,
+  "flow_help_at_random": 0.2,
+  "extra_from_level": -7.0
+ },
+ "F2 QQQ Overnight high/low design": {
+  "real_with": 71.8,
+  "real_against": 71.2,
+  "rnd_with": 70.4,
+  "rnd_against": 70.2,
+  "n_real": 1312,
+  "flow_help_at_level": 0.6,
+  "flow_help_at_random": 0.2,
+  "extra_from_level": 0.4
+ },
+ "F2 QQQ VP 3D + 7D design": {
+  "real_with": 72.9,
+  "real_against": 73.7,
+  "rnd_with": 73.0,
+  "rnd_against": 72.7,
+  "n_real": 2796,
+  "flow_help_at_level": -0.8,
+  "flow_help_at_random": 0.3,
+  "extra_from_level": -1.1
+ }
+}
