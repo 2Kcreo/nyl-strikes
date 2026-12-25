@@ -1,0 +1,179 @@
+{
+ "F1 QQQ design": {
+  "n": 5448,
+  "corr15": 0.007,
+  "corr30": 0.017,
+  "strong_buy_next30": 2.92,
+  "strong_sell_next30": -0.2,
+  "hit30": 50.2,
+  "n_strong": 1464
+ },
+ "F1 QQQ holdout": {
+  "n": 2856,
+  "corr15": -0.015,
+  "corr30": -0.013,
+  "strong_buy_next30": -6.95,
+  "strong_sell_next30": -5.61,
+  "hit30": 48.9,
+  "n_strong": 819
+ },
+ "F1 NDXP design": {
+  "n": 3336,
+  "corr15": -0.012,
+  "corr30": 0.011,
+  "strong_buy_next30": -0.63,
+  "strong_sell_next30": 2.78,
+  "hit30": 51.1,
+  "n_strong": 707
+ },
+ "F2 QQQ NYL Main design": {
+  "real_with": 72.3,
+  "real_against": 72.4,
+  "rnd_with": 72.6,
+  "rnd_against": 72.4,
+  "n_real": 22041,
+  "flow_help_at_level": -0.1,
+  "flow_help_at_random": 0.2,
+  "extra_from_level": -0.3
+ },
+ "F2 QQQ NYL Main holdout": {
+  "real_with": 72.4,
+  "real_against": 73.0,
+  "rnd_with": 72.7,
+  "rnd_against": 73.1,
+  "n_real": 12585,
+  "flow_help_at_level": -0.6,
+  "flow_help_at_random": -0.4,
+  "extra_from_level": -0.2
+ },
+ "F2 QQQ Liquidity (live at 9:30) design": {
+  "real_with": 71.0,
+  "real_against": 71.3,
+  "rnd_with": 69.8,
+  "rnd_against": 70.2,
+  "n_real": 24094,
+  "flow_help_at_level": -0.3,
+  "flow_help_at_random": -0.4,
+  "extra_from_level": 0.1
+ },
+ "F2 QQQ Liquidity (live at 9:30) holdout": {
+  "real_with": 70.5,
+  "real_against": 72.0,
+  "rnd_with": 71.3,
+  "rnd_against": 70.4,
+  "n_real": 12383,
+  "flow_help_at_level": -1.5,
+  "flow_help_at_random": 0.9,
+  "extra_from_level": -2.4
+ },
+ "F2 QQQ Prior RTH high/low design": {
+  "real_with": 68.2,
+  "real_against": 73.4,
+  "rnd_with": 69.2,
+  "rnd_against": 69.5,
+  "n_real": 1700,
+  "flow_help_at_level": -5.2,
+  "flow_help_at_random": -0.3,
+  "extra_from_level": -4.9
+ },
+ "F2 QQQ Prior RTH high/low holdout": {
+  "real_with": 66.7,
+  "real_against": 71.8,
+  "rnd_with": 69.7,
+  "rnd_against": 71.5,
+  "n_real": 856,
+  "flow_help_at_level": -5.1,
+  "flow_help_at_random": -1.8,
+  "extra_from_level": -3.3
+ },
+ "F2 QQQ Overnight high/low design": {
+  "real_with": 71.6,
+  "real_against": 71.7,
+  "rnd_with": 69.6,
+  "rnd_against": 70.7,
+  "n_real": 2101,
+  "flow_help_at_level": -0.1,
+  "flow_help_at_random": -1.1,
+  "extra_from_level": 1.0
+ },
+ "F2 QQQ Overnight high/low holdout": {
+  "real_with": 70.2,
+  "real_against": 72.8,
+  "rnd_with": 71.5,
+  "rnd_against": 70.3,
+  "n_real": 1178,
+  "flow_help_at_level": -2.6,
+  "flow_help_at_random": 1.2,
+  "extra_from_level": -3.8
+ },
+ "F2 QQQ VP 3D + 7D design": {
+  "real_with": 72.1,
+  "real_against": 73.9,
+  "rnd_with": 72.4,
+  "rnd_against": 73.1,
+  "n_real": 4551,
+  "flow_help_at_level": -1.8,
+  "flow_help_at_random": -0.7,
+  "extra_from_level": -1.1
+ },
+ "F2 QQQ VP 3D + 7D holdout": {
+  "real_with": 74.4,
+  "real_against": 71.3,
+  "rnd_with": 72.6,
+  "rnd_against": 72.8,
+  "n_real": 2650,
+  "flow_help_at_level": 3.1,
+  "flow_help_at_random": -0.2,
+  "extra_from_level": 3.3
+ },
+ "F2 NDXP NYL Main design": {
+  "real_with": 72.0,
+  "real_against": 72.3,
+  "rnd_with": 72.2,
+  "rnd_against": 72.2,
+  "n_real": 13754,
+  "flow_help_at_level": -0.3,
+  "flow_help_at_random": 0.0,
+  "extra_from_level": -0.3
+ },
+ "F2 NDXP Liquidity (live at 9:30) design": {
+  "real_with": 70.6,
+  "real_against": 71.4,
+  "rnd_with": 69.9,
+  "rnd_against": 69.8,
+  "n_real": 14938,
+  "flow_help_at_level": -0.8,
+  "flow_help_at_random": 0.1,
+  "extra_from_level": -0.9
+ },
+ "F2 NDXP Prior RTH high/low design": {
+  "real_with": 69.9,
+  "real_against": 72.5,
+  "rnd_with": 69.7,
+  "rnd_against": 68.2,
+  "n_real": 995,
+  "flow_help_at_level": -2.6,
+  "flow_help_at_random": 1.5,
+  "extra_from_level": -4.1
+ },
+ "F2 NDXP Overnight high/low design": {
+  "real_with": 69.4,
+  "real_against": 73.5,
+  "rnd_with": 70.3,
+  "rnd_against": 70.2,
+  "n_real": 1312,
+  "flow_help_at_level": -4.1,
+  "flow_help_at_random": 0.1,
+  "extra_from_level": -4.2
+ },
+ "F2 NDXP VP 3D + 7D design": {
+  "real_with": 72.6,
+  "real_against": 73.9,
+  "rnd_with": 72.6,
+  "rnd_against": 73.0,
+  "n_real": 2796,
+  "flow_help_at_level": -1.3,
+  "flow_help_at_random": -0.4,
+  "extra_from_level": -0.9
+ }
+}
