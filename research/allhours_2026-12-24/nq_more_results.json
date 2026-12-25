@@ -1,0 +1,1731 @@
+{
+ "days": 432,
+ "period": [
+  "2024-11-18",
+  "2026-07-31"
+ ],
+ "results": {
+  "Asia high/low | breakgo": {
+   "all": {
+    "n": 382,
+    "per_day": 0.88,
+    "win": 29.8,
+    "meanR": -0.166,
+    "randomR": -0.151,
+    "edge": -0.016,
+    "ci": [
+     -0.133,
+     0.114
+    ],
+    "usd_day": -33.7
+   },
+   "design": {
+    "n": 277,
+    "per_day": 0.64,
+    "win": 31.0,
+    "meanR": -0.135,
+    "randomR": -0.135,
+    "edge": 0.0,
+    "ci": [
+     -0.153,
+     0.129
+    ],
+    "usd_day": -20.0
+   },
+   "holdout": {
+    "n": 105,
+    "per_day": 0.24,
+    "win": 26.7,
+    "meanR": -0.249,
+    "randomR": -0.187,
+    "edge": -0.062,
+    "ci": [
+     -0.261,
+     0.145
+    ],
+    "usd_day": -13.6
+   }
+  },
+  "Asia high/low | reclaim": {
+   "all": {
+    "n": 122,
+    "per_day": 0.28,
+    "win": 36.1,
+    "meanR": -0.084,
+    "randomR": -0.078,
+    "edge": -0.006,
+    "ci": [
+     -0.212,
+     0.21
+    ],
+    "usd_day": -10.4
+   },
+   "design": {
+    "n": 97,
+    "per_day": 0.22,
+    "win": 38.1,
+    "meanR": -0.056,
+    "randomR": -0.074,
+    "edge": 0.018,
+    "ci": [
+     -0.208,
+     0.243
+    ],
+    "usd_day": -5.9
+   },
+   "holdout": {
+    "n": 25,
+    "per_day": 0.06,
+    "win": 28.0,
+    "meanR": -0.192,
+    "randomR": -0.093,
+    "edge": -0.1,
+    "ci": [
+     -0.605,
+     0.442
+    ],
+    "usd_day": -4.5
+   }
+  },
+  "Asia high/low | reject": {
+   "all": {
+    "n": 364,
+    "per_day": 0.84,
+    "win": 28.6,
+    "meanR": -0.207,
+    "randomR": -0.171,
+    "edge": -0.036,
+    "ci": [
+     -0.166,
+     0.082
+    ],
+    "usd_day": -36.1
+   },
+   "design": {
+    "n": 269,
+    "per_day": 0.62,
+    "win": 27.5,
+    "meanR": -0.242,
+    "randomR": -0.18,
+    "edge": -0.062,
+    "ci": [
+     -0.201,
+     0.079
+    ],
+    "usd_day": -33.5
+   },
+   "holdout": {
+    "n": 95,
+    "per_day": 0.22,
+    "win": 31.6,
+    "meanR": -0.108,
+    "randomR": -0.15,
+    "edge": 0.041,
+    "ci": [
+     -0.211,
+     0.295
+    ],
+    "usd_day": -2.6
+   }
+  },
+  "Initial balance high/low (from 10:30) | breakgo": {
+   "all": {
+    "n": 431,
+    "per_day": 1.0,
+    "win": 28.5,
+    "meanR": -0.219,
+    "randomR": -0.143,
+    "edge": -0.076,
+    "ci": [
+     -0.194,
+     0.042
+    ],
+    "usd_day": -47.6
+   },
+   "design": {
+    "n": 294,
+    "per_day": 0.68,
+    "win": 27.6,
+    "meanR": -0.257,
+    "randomR": -0.154,
+    "edge": -0.103,
+    "ci": [
+     -0.242,
+     0.038
+    ],
+    "usd_day": -33.5
+   },
+   "holdout": {
+    "n": 137,
+    "per_day": 0.32,
+    "win": 30.7,
+    "meanR": -0.136,
+    "randomR": -0.12,
+    "edge": -0.016,
+    "ci": [
+     -0.213,
+     0.215
+    ],
+    "usd_day": -14.1
+   }
+  },
+  "Initial balance high/low (from 10:30) | reclaim": {
+   "all": {
+    "n": 177,
+    "per_day": 0.41,
+    "win": 41.8,
+    "meanR": 0.019,
+    "randomR": -0.064,
+    "edge": 0.083,
+    "ci": [
+     -0.101,
+     0.253
+    ],
+    "usd_day": 8.0
+   },
+   "design": {
+    "n": 126,
+    "per_day": 0.29,
+    "win": 40.5,
+    "meanR": -0.058,
+    "randomR": -0.054,
+    "edge": -0.004,
+    "ci": [
+     -0.198,
+     0.199
+    ],
+    "usd_day": -5.2
+   },
+   "holdout": {
+    "n": 51,
+    "per_day": 0.12,
+    "win": 45.1,
+    "meanR": 0.209,
+    "randomR": -0.092,
+    "edge": 0.301,
+    "ci": [
+     -0.039,
+     0.641
+    ],
+    "usd_day": 13.2
+   }
+  },
+  "Initial balance high/low (from 10:30) | reject": {
+   "all": {
+    "n": 403,
+    "per_day": 0.93,
+    "win": 26.8,
+    "meanR": -0.275,
+    "randomR": -0.144,
+    "edge": -0.131,
+    "ci": [
+     -0.262,
+     -0.004
+    ],
+    "usd_day": -44.1
+   },
+   "design": {
+    "n": 289,
+    "per_day": 0.67,
+    "win": 29.4,
+    "meanR": -0.202,
+    "randomR": -0.161,
+    "edge": -0.042,
+    "ci": [
+     -0.186,
+     0.112
+    ],
+    "usd_day": -15.0
+   },
+   "holdout": {
+    "n": 114,
+    "per_day": 0.26,
+    "win": 20.2,
+    "meanR": -0.461,
+    "randomR": -0.109,
+    "edge": -0.352,
+    "ci": [
+     -0.569,
+     -0.133
+    ],
+    "usd_day": -29.1
+   }
+  },
+  "London high/low | breakgo": {
+   "all": {
+    "n": 434,
+    "per_day": 1.0,
+    "win": 30.2,
+    "meanR": -0.152,
+    "randomR": -0.159,
+    "edge": 0.007,
+    "ci": [
+     -0.134,
+     0.139
+    ],
+    "usd_day": -30.2
+   },
+   "design": {
+    "n": 298,
+    "per_day": 0.69,
+    "win": 31.5,
+    "meanR": -0.114,
+    "randomR": -0.159,
+    "edge": 0.045,
+    "ci": [
+     -0.084,
+     0.206
+    ],
+    "usd_day": -14.2
+   },
+   "holdout": {
+    "n": 136,
+    "per_day": 0.31,
+    "win": 27.2,
+    "meanR": -0.236,
+    "randomR": -0.162,
+    "edge": -0.075,
+    "ci": [
+     -0.32,
+     0.156
+    ],
+    "usd_day": -16.1
+   }
+  },
+  "London high/low | reclaim": {
+   "all": {
+    "n": 116,
+    "per_day": 0.27,
+    "win": 31.9,
+    "meanR": -0.143,
+    "randomR": -0.09,
+    "edge": -0.053,
+    "ci": [
+     -0.272,
+     0.168
+    ],
+    "usd_day": -15.7
+   },
+   "design": {
+    "n": 99,
+    "per_day": 0.23,
+    "win": 31.3,
+    "meanR": -0.155,
+    "randomR": -0.114,
+    "edge": -0.041,
+    "ci": [
+     -0.266,
+     0.2
+    ],
+    "usd_day": -13.3
+   },
+   "holdout": {
+    "n": 17,
+    "per_day": 0.04,
+    "win": 35.3,
+    "meanR": -0.073,
+    "randomR": -0.013,
+    "edge": -0.059,
+    "ci": [
+     -0.72,
+     0.587
+    ],
+    "usd_day": -2.3
+   }
+  },
+  "London high/low | reject": {
+   "all": {
+    "n": 401,
+    "per_day": 0.93,
+    "win": 35.7,
+    "meanR": -0.006,
+    "randomR": -0.155,
+    "edge": 0.149,
+    "ci": [
+     0.02,
+     0.285
+    ],
+    "usd_day": 8.3
+   },
+   "design": {
+    "n": 286,
+    "per_day": 0.66,
+    "win": 38.5,
+    "meanR": 0.075,
+    "randomR": -0.179,
+    "edge": 0.254,
+    "ci": [
+     0.099,
+     0.402
+    ],
+    "usd_day": 16.9
+   },
+   "holdout": {
+    "n": 115,
+    "per_day": 0.27,
+    "win": 28.7,
+    "meanR": -0.209,
+    "randomR": -0.1,
+    "edge": -0.11,
+    "ci": [
+     -0.346,
+     0.148
+    ],
+    "usd_day": -8.6
+   }
+  },
+  "Opening range 15 min high/low (from 9:45) | breakgo": {
+   "all": {
+    "n": 529,
+    "per_day": 1.22,
+    "win": 30.2,
+    "meanR": -0.151,
+    "randomR": -0.098,
+    "edge": -0.053,
+    "ci": [
+     -0.16,
+     0.05
+    ],
+    "usd_day": -40.4
+   },
+   "design": {
+    "n": 358,
+    "per_day": 0.83,
+    "win": 29.9,
+    "meanR": -0.168,
+    "randomR": -0.093,
+    "edge": -0.075,
+    "ci": [
+     -0.183,
+     0.045
+    ],
+    "usd_day": -36.6
+   },
+   "holdout": {
+    "n": 171,
+    "per_day": 0.4,
+    "win": 31.0,
+    "meanR": -0.115,
+    "randomR": -0.108,
+    "edge": -0.007,
+    "ci": [
+     -0.222,
+     0.196
+    ],
+    "usd_day": -3.8
+   }
+  },
+  "Opening range 15 min high/low (from 9:45) | reclaim": {
+   "all": {
+    "n": 155,
+    "per_day": 0.36,
+    "win": 31.6,
+    "meanR": -0.208,
+    "randomR": -0.083,
+    "edge": -0.125,
+    "ci": [
+     -0.3,
+     0.062
+    ],
+    "usd_day": -22.4
+   },
+   "design": {
+    "n": 115,
+    "per_day": 0.27,
+    "win": 27.8,
+    "meanR": -0.337,
+    "randomR": -0.074,
+    "edge": -0.263,
+    "ci": [
+     -0.452,
+     -0.075
+    ],
+    "usd_day": -32.2
+   },
+   "holdout": {
+    "n": 40,
+    "per_day": 0.09,
+    "win": 42.5,
+    "meanR": 0.163,
+    "randomR": -0.116,
+    "edge": 0.28,
+    "ci": [
+     -0.105,
+     0.634
+    ],
+    "usd_day": 9.8
+   }
+  },
+  "Opening range 15 min high/low (from 9:45) | reject": {
+   "all": {
+    "n": 475,
+    "per_day": 1.1,
+    "win": 31.2,
+    "meanR": -0.129,
+    "randomR": -0.139,
+    "edge": 0.011,
+    "ci": [
+     -0.101,
+     0.133
+    ],
+    "usd_day": -26.6
+   },
+   "design": {
+    "n": 330,
+    "per_day": 0.76,
+    "win": 32.4,
+    "meanR": -0.096,
+    "randomR": -0.136,
+    "edge": 0.04,
+    "ci": [
+     -0.106,
+     0.177
+    ],
+    "usd_day": -13.2
+   },
+   "holdout": {
+    "n": 145,
+    "per_day": 0.34,
+    "win": 28.3,
+    "meanR": -0.204,
+    "randomR": -0.147,
+    "edge": -0.057,
+    "ci": [
+     -0.248,
+     0.136
+    ],
+    "usd_day": -13.4
+   }
+  },
+  "Overnight high/low | breakgo": {
+   "all": {
+    "n": 374,
+    "per_day": 0.87,
+    "win": 35.8,
+    "meanR": 0.015,
+    "randomR": -0.18,
+    "edge": 0.195,
+    "ci": [
+     0.053,
+     0.326
+    ],
+    "usd_day": 7.8
+   },
+   "design": {
+    "n": 266,
+    "per_day": 0.62,
+    "win": 37.6,
+    "meanR": 0.063,
+    "randomR": -0.167,
+    "edge": 0.23,
+    "ci": [
+     0.068,
+     0.379
+    ],
+    "usd_day": 13.7
+   },
+   "holdout": {
+    "n": 108,
+    "per_day": 0.25,
+    "win": 31.5,
+    "meanR": -0.103,
+    "randomR": -0.206,
+    "edge": 0.103,
+    "ci": [
+     -0.135,
+     0.357
+    ],
+    "usd_day": -5.8
+   }
+  },
+  "Overnight high/low | reclaim": {
+   "all": {
+    "n": 108,
+    "per_day": 0.25,
+    "win": 32.4,
+    "meanR": -0.167,
+    "randomR": -0.199,
+    "edge": 0.031,
+    "ci": [
+     -0.188,
+     0.242
+    ],
+    "usd_day": -17.0
+   },
+   "design": {
+    "n": 84,
+    "per_day": 0.19,
+    "win": 35.7,
+    "meanR": -0.098,
+    "randomR": -0.184,
+    "edge": 0.086,
+    "ci": [
+     -0.153,
+     0.31
+    ],
+    "usd_day": -7.7
+   },
+   "holdout": {
+    "n": 24,
+    "per_day": 0.06,
+    "win": 20.8,
+    "meanR": -0.41,
+    "randomR": -0.256,
+    "edge": -0.154,
+    "ci": [
+     -0.593,
+     0.377
+    ],
+    "usd_day": -9.4
+   }
+  },
+  "Overnight high/low | reject": {
+   "all": {
+    "n": 365,
+    "per_day": 0.84,
+    "win": 31.8,
+    "meanR": -0.109,
+    "randomR": -0.22,
+    "edge": 0.11,
+    "ci": [
+     -0.018,
+     0.25
+    ],
+    "usd_day": -13.1
+   },
+   "design": {
+    "n": 263,
+    "per_day": 0.61,
+    "win": 28.9,
+    "meanR": -0.201,
+    "randomR": -0.242,
+    "edge": 0.041,
+    "ci": [
+     -0.111,
+     0.2
+    ],
+    "usd_day": -22.6
+   },
+   "holdout": {
+    "n": 102,
+    "per_day": 0.24,
+    "win": 39.2,
+    "meanR": 0.128,
+    "randomR": -0.168,
+    "edge": 0.295,
+    "ci": [
+     0.011,
+     0.545
+    ],
+    "usd_day": 9.5
+   }
+  },
+  "Prior RTH close (gap level) | breakgo": {
+   "all": {
+    "n": 182,
+    "per_day": 0.42,
+    "win": 30.2,
+    "meanR": -0.141,
+    "randomR": -0.201,
+    "edge": 0.06,
+    "ci": [
+     -0.111,
+     0.266
+    ],
+    "usd_day": -17.0
+   },
+   "design": {
+    "n": 125,
+    "per_day": 0.29,
+    "win": 33.6,
+    "meanR": -0.035,
+    "randomR": -0.191,
+    "edge": 0.156,
+    "ci": [
+     -0.07,
+     0.378
+    ],
+    "usd_day": -7.0
+   },
+   "holdout": {
+    "n": 57,
+    "per_day": 0.13,
+    "win": 22.8,
+    "meanR": -0.373,
+    "randomR": -0.225,
+    "edge": -0.148,
+    "ci": [
+     -0.471,
+     0.141
+    ],
+    "usd_day": -10.0
+   }
+  },
+  "Prior RTH close (gap level) | reclaim": {
+   "all": {
+    "n": 56,
+    "per_day": 0.13,
+    "win": 37.5,
+    "meanR": 0.025,
+    "randomR": -0.008,
+    "edge": 0.032,
+    "ci": [
+     -0.367,
+     0.39
+    ],
+    "usd_day": 3.2
+   },
+   "design": {
+    "n": 41,
+    "per_day": 0.09,
+    "win": 41.5,
+    "meanR": 0.121,
+    "randomR": 0.002,
+    "edge": 0.119,
+    "ci": [
+     -0.281,
+     0.541
+    ],
+    "usd_day": 4.4
+   },
+   "holdout": {
+    "n": 15,
+    "per_day": 0.03,
+    "win": 26.7,
+    "meanR": -0.239,
+    "randomR": -0.044,
+    "edge": -0.194,
+    "ci": [
+     -0.793,
+     0.497
+    ],
+    "usd_day": -1.2
+   }
+  },
+  "Prior RTH close (gap level) | reject": {
+   "all": {
+    "n": 174,
+    "per_day": 0.4,
+    "win": 31.0,
+    "meanR": -0.147,
+    "randomR": -0.147,
+    "edge": 0.0,
+    "ci": [
+     -0.193,
+     0.176
+    ],
+    "usd_day": -1.5
+   },
+   "design": {
+    "n": 130,
+    "per_day": 0.3,
+    "win": 29.2,
+    "meanR": -0.2,
+    "randomR": -0.158,
+    "edge": -0.041,
+    "ci": [
+     -0.239,
+     0.166
+    ],
+    "usd_day": -5.7
+   },
+   "holdout": {
+    "n": 44,
+    "per_day": 0.1,
+    "win": 36.4,
+    "meanR": 0.008,
+    "randomR": -0.12,
+    "edge": 0.128,
+    "ci": [
+     -0.271,
+     0.504
+    ],
+    "usd_day": 4.2
+   }
+  },
+  "Prior RTH high/low | breakgo": {
+   "all": {
+    "n": 282,
+    "per_day": 0.65,
+    "win": 33.3,
+    "meanR": -0.067,
+    "randomR": -0.163,
+    "edge": 0.097,
+    "ci": [
+     -0.036,
+     0.235
+    ],
+    "usd_day": -3.5
+   },
+   "design": {
+    "n": 186,
+    "per_day": 0.43,
+    "win": 33.9,
+    "meanR": -0.046,
+    "randomR": -0.177,
+    "edge": 0.131,
+    "ci": [
+     -0.049,
+     0.327
+    ],
+    "usd_day": -3.3
+   },
+   "holdout": {
+    "n": 96,
+    "per_day": 0.22,
+    "win": 32.3,
+    "meanR": -0.107,
+    "randomR": -0.137,
+    "edge": 0.03,
+    "ci": [
+     -0.224,
+     0.274
+    ],
+    "usd_day": -0.2
+   }
+  },
+  "Prior RTH high/low | reclaim": {
+   "all": {
+    "n": 80,
+    "per_day": 0.19,
+    "win": 46.2,
+    "meanR": 0.256,
+    "randomR": -0.178,
+    "edge": 0.433,
+    "ci": [
+     0.172,
+     0.688
+    ],
+    "usd_day": 18.8
+   },
+   "design": {
+    "n": 53,
+    "per_day": 0.12,
+    "win": 45.3,
+    "meanR": 0.191,
+    "randomR": -0.178,
+    "edge": 0.369,
+    "ci": [
+     0.068,
+     0.71
+    ],
+    "usd_day": 10.3
+   },
+   "holdout": {
+    "n": 27,
+    "per_day": 0.06,
+    "win": 48.1,
+    "meanR": 0.384,
+    "randomR": -0.176,
+    "edge": 0.559,
+    "ci": [
+     -0.0,
+     1.014
+    ],
+    "usd_day": 8.5
+   }
+  },
+  "Prior RTH high/low | reject": {
+   "all": {
+    "n": 259,
+    "per_day": 0.6,
+    "win": 35.5,
+    "meanR": -0.013,
+    "randomR": -0.162,
+    "edge": 0.148,
+    "ci": [
+     0.002,
+     0.308
+    ],
+    "usd_day": 5.0
+   },
+   "design": {
+    "n": 174,
+    "per_day": 0.4,
+    "win": 37.9,
+    "meanR": 0.051,
+    "randomR": -0.197,
+    "edge": 0.248,
+    "ci": [
+     0.05,
+     0.442
+    ],
+    "usd_day": 9.1
+   },
+   "holdout": {
+    "n": 85,
+    "per_day": 0.2,
+    "win": 30.6,
+    "meanR": -0.145,
+    "randomR": -0.089,
+    "edge": -0.057,
+    "ci": [
+     -0.334,
+     0.219
+    ],
+    "usd_day": -4.1
+   }
+  },
+  "Prior day POC | breakgo": {
+   "all": {
+    "n": 165,
+    "per_day": 0.38,
+    "win": 29.1,
+    "meanR": -0.186,
+    "randomR": -0.163,
+    "edge": -0.024,
+    "ci": [
+     -0.226,
+     0.186
+    ],
+    "usd_day": -12.5
+   },
+   "design": {
+    "n": 125,
+    "per_day": 0.29,
+    "win": 28.0,
+    "meanR": -0.222,
+    "randomR": -0.181,
+    "edge": -0.041,
+    "ci": [
+     -0.259,
+     0.208
+    ],
+    "usd_day": -10.5
+   },
+   "holdout": {
+    "n": 40,
+    "per_day": 0.09,
+    "win": 32.5,
+    "meanR": -0.075,
+    "randomR": -0.119,
+    "edge": 0.044,
+    "ci": [
+     -0.328,
+     0.423
+    ],
+    "usd_day": -2.0
+   }
+  },
+  "Prior day POC | reclaim": {
+   "all": {
+    "n": 52,
+    "per_day": 0.12,
+    "win": 25.0,
+    "meanR": -0.307,
+    "randomR": -0.078,
+    "edge": -0.229,
+    "ci": [
+     -0.539,
+     0.051
+    ],
+    "usd_day": -12.2
+   },
+   "design": {
+    "n": 43,
+    "per_day": 0.1,
+    "win": 27.9,
+    "meanR": -0.224,
+    "randomR": -0.076,
+    "edge": -0.148,
+    "ci": [
+     -0.459,
+     0.206
+    ],
+    "usd_day": -7.2
+   },
+   "holdout": {
+    "n": 9,
+    "per_day": 0.02,
+    "win": 11.1,
+    "meanR": -0.706,
+    "randomR": -0.09,
+    "edge": -0.615,
+    "ci": [
+     -1.169,
+     0.086
+    ],
+    "usd_day": -5.0
+   }
+  },
+  "Prior day POC | reject": {
+   "all": {
+    "n": 168,
+    "per_day": 0.39,
+    "win": 29.2,
+    "meanR": -0.207,
+    "randomR": -0.174,
+    "edge": -0.033,
+    "ci": [
+     -0.229,
+     0.153
+    ],
+    "usd_day": -16.2
+   },
+   "design": {
+    "n": 125,
+    "per_day": 0.29,
+    "win": 28.0,
+    "meanR": -0.251,
+    "randomR": -0.198,
+    "edge": -0.053,
+    "ci": [
+     -0.269,
+     0.17
+    ],
+    "usd_day": -16.9
+   },
+   "holdout": {
+    "n": 43,
+    "per_day": 0.1,
+    "win": 32.6,
+    "meanR": -0.078,
+    "randomR": -0.107,
+    "edge": 0.03,
+    "ci": [
+     -0.373,
+     0.414
+    ],
+    "usd_day": 0.6
+   }
+  },
+  "Prior day VAH/VAL | breakgo": {
+   "all": {
+    "n": 324,
+    "per_day": 0.75,
+    "win": 26.2,
+    "meanR": -0.284,
+    "randomR": -0.155,
+    "edge": -0.129,
+    "ci": [
+     -0.27,
+     0.018
+    ],
+    "usd_day": -51.0
+   },
+   "design": {
+    "n": 232,
+    "per_day": 0.54,
+    "win": 28.0,
+    "meanR": -0.238,
+    "randomR": -0.14,
+    "edge": -0.098,
+    "ci": [
+     -0.261,
+     0.071
+    ],
+    "usd_day": -29.5
+   },
+   "holdout": {
+    "n": 92,
+    "per_day": 0.21,
+    "win": 21.7,
+    "meanR": -0.399,
+    "randomR": -0.191,
+    "edge": -0.208,
+    "ci": [
+     -0.444,
+     0.029
+    ],
+    "usd_day": -21.5
+   }
+  },
+  "Prior day VAH/VAL | reclaim": {
+   "all": {
+    "n": 100,
+    "per_day": 0.23,
+    "win": 36.0,
+    "meanR": -0.007,
+    "randomR": -0.059,
+    "edge": 0.052,
+    "ci": [
+     -0.186,
+     0.27
+    ],
+    "usd_day": -3.3
+   },
+   "design": {
+    "n": 82,
+    "per_day": 0.19,
+    "win": 34.1,
+    "meanR": -0.043,
+    "randomR": -0.075,
+    "edge": 0.033,
+    "ci": [
+     -0.226,
+     0.26
+    ],
+    "usd_day": -4.8
+   },
+   "holdout": {
+    "n": 18,
+    "per_day": 0.04,
+    "win": 44.4,
+    "meanR": 0.152,
+    "randomR": 0.013,
+    "edge": 0.139,
+    "ci": [
+     -0.415,
+     0.641
+    ],
+    "usd_day": 1.5
+   }
+  },
+  "Prior day VAH/VAL | reject": {
+   "all": {
+    "n": 324,
+    "per_day": 0.75,
+    "win": 32.4,
+    "meanR": -0.101,
+    "randomR": -0.151,
+    "edge": 0.051,
+    "ci": [
+     -0.07,
+     0.205
+    ],
+    "usd_day": -9.0
+   },
+   "design": {
+    "n": 226,
+    "per_day": 0.52,
+    "win": 32.3,
+    "meanR": -0.109,
+    "randomR": -0.163,
+    "edge": 0.055,
+    "ci": [
+     -0.124,
+     0.204
+    ],
+    "usd_day": -4.4
+   },
+   "holdout": {
+    "n": 98,
+    "per_day": 0.23,
+    "win": 32.7,
+    "meanR": -0.083,
+    "randomR": -0.122,
+    "edge": 0.039,
+    "ci": [
+     -0.192,
+     0.286
+    ],
+    "usd_day": -4.6
+   }
+  },
+  "Prior week high/low | breakgo": {
+   "all": {
+    "n": 126,
+    "per_day": 0.29,
+    "win": 35.7,
+    "meanR": 0.014,
+    "randomR": -0.132,
+    "edge": 0.146,
+    "ci": [
+     -0.061,
+     0.377
+    ],
+    "usd_day": 2.4
+   },
+   "design": {
+    "n": 86,
+    "per_day": 0.2,
+    "win": 33.7,
+    "meanR": -0.045,
+    "randomR": -0.139,
+    "edge": 0.094,
+    "ci": [
+     -0.172,
+     0.352
+    ],
+    "usd_day": -2.8
+   },
+   "holdout": {
+    "n": 40,
+    "per_day": 0.09,
+    "win": 40.0,
+    "meanR": 0.14,
+    "randomR": -0.116,
+    "edge": 0.256,
+    "ci": [
+     -0.131,
+     0.649
+    ],
+    "usd_day": 5.2
+   }
+  },
+  "Prior week high/low | reclaim": {
+   "all": {
+    "n": 43,
+    "per_day": 0.1,
+    "win": 25.6,
+    "meanR": -0.33,
+    "randomR": -0.053,
+    "edge": -0.277,
+    "ci": [
+     -0.564,
+     0.106
+    ],
+    "usd_day": -10.9
+   },
+   "design": {
+    "n": 32,
+    "per_day": 0.07,
+    "win": 28.1,
+    "meanR": -0.301,
+    "randomR": -0.001,
+    "edge": -0.3,
+    "ci": [
+     -0.694,
+     0.058
+    ],
+    "usd_day": -6.2
+   },
+   "holdout": {
+    "n": 11,
+    "per_day": 0.03,
+    "win": 18.2,
+    "meanR": -0.415,
+    "randomR": -0.26,
+    "edge": -0.155,
+    "ci": [
+     -0.802,
+     0.492
+    ],
+    "usd_day": -4.7
+   }
+  },
+  "Prior week high/low | reject": {
+   "all": {
+    "n": 123,
+    "per_day": 0.28,
+    "win": 41.5,
+    "meanR": 0.17,
+    "randomR": -0.127,
+    "edge": 0.297,
+    "ci": [
+     0.083,
+     0.523
+    ],
+    "usd_day": 12.7
+   },
+   "design": {
+    "n": 89,
+    "per_day": 0.21,
+    "win": 38.2,
+    "meanR": 0.066,
+    "randomR": -0.117,
+    "edge": 0.183,
+    "ci": [
+     -0.11,
+     0.491
+    ],
+    "usd_day": 3.1
+   },
+   "holdout": {
+    "n": 34,
+    "per_day": 0.08,
+    "win": 50.0,
+    "meanR": 0.441,
+    "randomR": -0.153,
+    "edge": 0.594,
+    "ci": [
+     0.121,
+     1.099
+    ],
+    "usd_day": 9.6
+   }
+  },
+  "Today's RTH open | breakgo": {
+   "all": {
+    "n": 267,
+    "per_day": 0.62,
+    "win": 34.8,
+    "meanR": -0.004,
+    "randomR": -0.151,
+    "edge": 0.148,
+    "ci": [
+     -0.009,
+     0.296
+    ],
+    "usd_day": 1.9
+   },
+   "design": {
+    "n": 188,
+    "per_day": 0.44,
+    "win": 31.9,
+    "meanR": -0.092,
+    "randomR": -0.109,
+    "edge": 0.017,
+    "ci": [
+     -0.158,
+     0.184
+    ],
+    "usd_day": -11.7
+   },
+   "holdout": {
+    "n": 79,
+    "per_day": 0.18,
+    "win": 41.8,
+    "meanR": 0.207,
+    "randomR": -0.242,
+    "edge": 0.449,
+    "ci": [
+     0.15,
+     0.721
+    ],
+    "usd_day": 13.6
+   }
+  },
+  "Today's RTH open | reclaim": {
+   "all": {
+    "n": 72,
+    "per_day": 0.17,
+    "win": 31.9,
+    "meanR": -0.123,
+    "randomR": -0.189,
+    "edge": 0.066,
+    "ci": [
+     -0.231,
+     0.363
+    ],
+    "usd_day": -5.3
+   },
+   "design": {
+    "n": 60,
+    "per_day": 0.14,
+    "win": 35.0,
+    "meanR": -0.04,
+    "randomR": -0.223,
+    "edge": 0.183,
+    "ci": [
+     -0.139,
+     0.481
+    ],
+    "usd_day": 0.5
+   },
+   "holdout": {
+    "n": 12,
+    "per_day": 0.03,
+    "win": 16.7,
+    "meanR": -0.537,
+    "randomR": -0.053,
+    "edge": -0.484,
+    "ci": [
+     -1.011,
+     0.085
+    ],
+    "usd_day": -5.8
+   }
+  },
+  "Today's RTH open | reject": {
+   "all": {
+    "n": 279,
+    "per_day": 0.65,
+    "win": 32.3,
+    "meanR": -0.09,
+    "randomR": -0.184,
+    "edge": 0.094,
+    "ci": [
+     -0.056,
+     0.247
+    ],
+    "usd_day": -9.4
+   },
+   "design": {
+    "n": 199,
+    "per_day": 0.46,
+    "win": 30.7,
+    "meanR": -0.143,
+    "randomR": -0.213,
+    "edge": 0.07,
+    "ci": [
+     -0.098,
+     0.229
+    ],
+    "usd_day": -10.7
+   },
+   "holdout": {
+    "n": 80,
+    "per_day": 0.19,
+    "win": 36.2,
+    "meanR": 0.04,
+    "randomR": -0.116,
+    "edge": 0.156,
+    "ci": [
+     -0.162,
+     0.461
+    ],
+    "usd_day": 1.2
+   }
+  },
+  "VWAP | breakgo": {
+   "all": {
+    "n": 346,
+    "per_day": 0.8,
+    "win": 35.8,
+    "meanR": 0.024,
+    "randomR": -0.147,
+    "edge": 0.171,
+    "ci": [
+     0.021,
+     0.309
+    ],
+    "usd_day": 17.9
+   },
+   "design": {
+    "n": 241,
+    "per_day": 0.56,
+    "win": 33.2,
+    "meanR": -0.059,
+    "randomR": -0.137,
+    "edge": 0.078,
+    "ci": [
+     -0.07,
+     0.241
+    ],
+    "usd_day": -1.7
+   },
+   "holdout": {
+    "n": 105,
+    "per_day": 0.24,
+    "win": 41.9,
+    "meanR": 0.214,
+    "randomR": -0.166,
+    "edge": 0.38,
+    "ci": [
+     0.128,
+     0.635
+    ],
+    "usd_day": 19.6
+   }
+  },
+  "VWAP | reclaim": {
+   "all": {
+    "n": 87,
+    "per_day": 0.2,
+    "win": 32.2,
+    "meanR": -0.175,
+    "randomR": -0.157,
+    "edge": -0.018,
+    "ci": [
+     -0.265,
+     0.222
+    ],
+    "usd_day": -14.1
+   },
+   "design": {
+    "n": 75,
+    "per_day": 0.17,
+    "win": 32.0,
+    "meanR": -0.198,
+    "randomR": -0.158,
+    "edge": -0.04,
+    "ci": [
+     -0.277,
+     0.241
+    ],
+    "usd_day": -13.5
+   },
+   "holdout": {
+    "n": 12,
+    "per_day": 0.03,
+    "win": 33.3,
+    "meanR": -0.028,
+    "randomR": -0.153,
+    "edge": 0.125,
+    "ci": [
+     -0.542,
+     0.832
+    ],
+    "usd_day": -0.6
+   }
+  },
+  "VWAP | reject": {
+   "all": {
+    "n": 325,
+    "per_day": 0.75,
+    "win": 32.6,
+    "meanR": -0.079,
+    "randomR": -0.155,
+    "edge": 0.076,
+    "ci": [
+     -0.059,
+     0.197
+    ],
+    "usd_day": -4.2
+   },
+   "design": {
+    "n": 236,
+    "per_day": 0.55,
+    "win": 33.5,
+    "meanR": -0.056,
+    "randomR": -0.135,
+    "edge": 0.079,
+    "ci": [
+     -0.094,
+     0.245
+    ],
+    "usd_day": 2.8
+   },
+   "holdout": {
+    "n": 89,
+    "per_day": 0.21,
+    "win": 30.3,
+    "meanR": -0.139,
+    "randomR": -0.196,
+    "edge": 0.057,
+    "ci": [
+     -0.196,
+     0.291
+    ],
+    "usd_day": -7.0
+   }
+  },
+  "VWAP +/-1 sd | breakgo": {
+   "all": {
+    "n": 650,
+    "per_day": 1.5,
+    "win": 32.6,
+    "meanR": -0.088,
+    "randomR": -0.096,
+    "edge": 0.008,
+    "ci": [
+     -0.079,
+     0.101
+    ],
+    "usd_day": -28.2
+   },
+   "design": {
+    "n": 459,
+    "per_day": 1.06,
+    "win": 31.6,
+    "meanR": -0.126,
+    "randomR": -0.072,
+    "edge": -0.054,
+    "ci": [
+     -0.17,
+     0.073
+    ],
+    "usd_day": -26.7
+   },
+   "holdout": {
+    "n": 191,
+    "per_day": 0.44,
+    "win": 35.1,
+    "meanR": 0.004,
+    "randomR": -0.144,
+    "edge": 0.148,
+    "ci": [
+     -0.029,
+     0.337
+    ],
+    "usd_day": -1.5
+   }
+  },
+  "VWAP +/-1 sd | reclaim": {
+   "all": {
+    "n": 174,
+    "per_day": 0.4,
+    "win": 36.8,
+    "meanR": -0.019,
+    "randomR": -0.044,
+    "edge": 0.026,
+    "ci": [
+     -0.162,
+     0.191
+    ],
+    "usd_day": -2.0
+   },
+   "design": {
+    "n": 143,
+    "per_day": 0.33,
+    "win": 36.4,
+    "meanR": -0.035,
+    "randomR": -0.071,
+    "edge": 0.036,
+    "ci": [
+     -0.162,
+     0.227
+    ],
+    "usd_day": -3.7
+   },
+   "holdout": {
+    "n": 31,
+    "per_day": 0.07,
+    "win": 38.7,
+    "meanR": 0.056,
+    "randomR": 0.039,
+    "edge": 0.017,
+    "ci": [
+     -0.374,
+     0.41
+    ],
+    "usd_day": 1.7
+   }
+  },
+  "VWAP +/-1 sd | reject": {
+   "all": {
+    "n": 602,
+    "per_day": 1.39,
+    "win": 29.2,
+    "meanR": -0.181,
+    "randomR": -0.127,
+    "edge": -0.053,
+    "ci": [
+     -0.145,
+     0.053
+    ],
+    "usd_day": -38.9
+   },
+   "design": {
+    "n": 427,
+    "per_day": 0.99,
+    "win": 27.9,
+    "meanR": -0.225,
+    "randomR": -0.124,
+    "edge": -0.101,
+    "ci": [
+     -0.22,
+     0.02
+    ],
+    "usd_day": -38.6
+   },
+   "holdout": {
+    "n": 175,
+    "per_day": 0.41,
+    "win": 32.6,
+    "meanR": -0.072,
+    "randomR": -0.135,
+    "edge": 0.063,
+    "ci": [
+     -0.097,
+     0.262
+    ],
+    "usd_day": -0.2
+   }
+  },
+  "VWAP +/-2 sd | breakgo": {
+   "all": {
+    "n": 572,
+    "per_day": 1.32,
+    "win": 29.7,
+    "meanR": -0.167,
+    "randomR": -0.157,
+    "edge": -0.01,
+    "ci": [
+     -0.121,
+     0.1
+    ],
+    "usd_day": -58.6
+   },
+   "design": {
+    "n": 394,
+    "per_day": 0.91,
+    "win": 31.7,
+    "meanR": -0.107,
+    "randomR": -0.163,
+    "edge": 0.056,
+    "ci": [
+     -0.068,
+     0.174
+    ],
+    "usd_day": -22.5
+   },
+   "holdout": {
+    "n": 178,
+    "per_day": 0.41,
+    "win": 25.3,
+    "meanR": -0.3,
+    "randomR": -0.145,
+    "edge": -0.155,
+    "ci": [
+     -0.314,
+     0.03
+    ],
+    "usd_day": -36.1
+   }
+  },
+  "VWAP +/-2 sd | reclaim": {
+   "all": {
+    "n": 302,
+    "per_day": 0.7,
+    "win": 30.1,
+    "meanR": -0.152,
+    "randomR": 0.004,
+    "edge": -0.156,
+    "ci": [
+     -0.298,
+     -0.002
+    ],
+    "usd_day": -31.9
+   },
+   "design": {
+    "n": 233,
+    "per_day": 0.54,
+    "win": 30.9,
+    "meanR": -0.144,
+    "randomR": 0.019,
+    "edge": -0.163,
+    "ci": [
+     -0.335,
+     0.01
+    ],
+    "usd_day": -19.1
+   },
+   "holdout": {
+    "n": 69,
+    "per_day": 0.16,
+    "win": 27.5,
+    "meanR": -0.177,
+    "randomR": -0.037,
+    "edge": -0.14,
+    "ci": [
+     -0.433,
+     0.208
+    ],
+    "usd_day": -12.8
+   }
+  },
+  "VWAP +/-2 sd | reject": {
+   "all": {
+    "n": 548,
+    "per_day": 1.27,
+    "win": 28.1,
+    "meanR": -0.226,
+    "randomR": -0.181,
+    "edge": -0.044,
+    "ci": [
+     -0.143,
+     0.047
+    ],
+    "usd_day": -53.1
+   },
+   "design": {
+    "n": 390,
+    "per_day": 0.9,
+    "win": 25.6,
+    "meanR": -0.307,
+    "randomR": -0.212,
+    "edge": -0.095,
+    "ci": [
+     -0.222,
+     0.031
+    ],
+    "usd_day": -56.1
+   },
+   "holdout": {
+    "n": 158,
+    "per_day": 0.37,
+    "win": 34.2,
+    "meanR": -0.025,
+    "randomR": -0.114,
+    "edge": 0.089,
+    "ci": [
+     -0.095,
+     0.294
+    ],
+    "usd_day": 3.0
+   }
+  }
+ }
+}
