@@ -130,6 +130,7 @@ public class StackedNq extends Study
    *  3-day nodes were the best overnight level. So at night Main shows only the 3-day nodes. */
   static boolean isNight(DataContext ctx, Settings s)
   {
+    if (true) return false;      // Dec 24: Asia / London night mode removed at Creo's request (Main = same levels all day)
     if (!P_MAIN.equals(s.getString(PRESET, P_BEST))) return false;
     long t = chartTime(ctx);
     if (!ctx.isReplayMode()) t = Math.min(t, System.currentTimeMillis());
@@ -265,7 +266,7 @@ public class StackedNq extends Study
     SettingTab tab = sd.addTab("Levels");
     SettingGroup g = tab.addGroup("Preset");
     g.addRow(new DiscreteDescriptor(PRESET, "Levels to show", P_BEST, List.of(
-        new NVP("Main: NDX strikes + QQQ layer 5, all zones, + Overnight + VP; 6 pm-8 am: 3-day nodes only", P_MAIN),
+        new NVP("Main: NDX strikes + QQQ layer 5, all zones, + Overnight + VP", P_MAIN),
         new NVP("Best (tested): NDX strikes + QQQ layer 5, nearest 3, expected-move filter", P_BEST),
         new NVP("Fewest: NDX strikes only, nearest 2", P_FEW),
         new NVP("Everything: every NYL strike and IV wall, no filters", P_ALL),
@@ -883,6 +884,27 @@ public class StackedNq extends Study
     synchronized (etfFeed.closes) { qo = new TreeMap<>(etfFeed.dailyOpen); qc = new TreeMap<>(etfFeed.daily); qp = new TreeMap<>(etfFeed.pre); }
     synchronized (ndxFeed.closes) { xc = new TreeMap<>(ndxFeed.daily); }
     LocalDate d = Instant.ofEpochMilli(asOf).atZone(ET).toLocalDate();
+    long lock0 = ZonedDateTime.of(d, java.time.LocalTime.of(9, 30), ET).toInstant().toEpochMilli();
+    if (lock0 > asOf) {
+      // Before 9:30: the last 30 minutes of NQ / QQQ pre-market pairs up to now (the lock itself is the 9:00-9:29
+      // median, so this lands on it at 9:30 and the levels don't jump). Only uses data up to the chart time.
+      java.util.List<Double> v0 = new java.util.ArrayList<>();
+      for (Map.Entry<Long, Double> e : qp.subMap(asOf - 30 * 60_000L, false, asOf, true).entrySet()) {
+        int j = barAt(ds, e.getKey());
+        if (j < 0 || Math.abs(ds.getStartTime(j) + 60_000L - e.getKey()) > 1000L) continue;
+        double nqc = ds.getClose(j);
+        if (nqc > 0 && e.getValue() > 0) v0.add(nqc / e.getValue());
+      }
+      if (v0.size() >= 10) {
+        java.util.Collections.sort(v0);
+        int n = v0.size(); double r0 = n % 2 == 1 ? v0.get(n / 2) : (v0.get(n / 2 - 1) + v0.get(n / 2)) / 2.0;
+        ratio = r0; goodRatio = r0; ratioInfo = "pre-market (running, locks at 9:30)";
+        long key0 = ZonedDateTime.of(d, java.time.LocalTime.of(16, 0), ET).toInstant().toEpochMilli();
+        Map.Entry<Long, Double> qy = qc.lowerEntry(key0), xy = xc.lowerEntry(key0);
+        if (qy != null && xy != null && xy.getValue() > 0 && key0 - xy.getKey() < 6L * 86_400_000L) { ndxRatio = r0 * qy.getValue() / xy.getValue(); ndxInfo = ratioInfo; }
+        return;
+      }
+    }
     for (int back = 0; back < 10; back++, d = d.minusDays(1)) {
       long lockMs = ZonedDateTime.of(d, java.time.LocalTime.of(9, 30), ET).toInstant().toEpochMilli();
       if (lockMs > asOf) continue;                       // today's 9:30 hasn't happened yet
@@ -922,7 +944,8 @@ public class StackedNq extends Study
       // one lock per day for every chart and timeframe: the best one found (pre-market on 1-minute bars
       // beats the 9:30-open fallback) is shared and saved, so a 5m / 15m / range chart can't end up
       // with a slightly different ratio (= every level a few points off) from the 1m chart
-      String lk = etfName + "|" + d;
+      Instrument lins = ctx.getInstrument();
+      String lk = etfName + "@" + (lins == null || lins.getSymbol() == null ? "?" : lins.getSymbol().replace(",", "").replace("|", "")) + "|" + d;
       Lock st = sharedLock(lk);
       int q = Double.isNaN(r) ? -1 : ("locked pre-market".equals(how) ? 2 : (chartIsLinear(ctx) ? 1 : 0));
       if (q >= 0 && (st == null || q > st.q || (q == st.q && Double.isNaN(st.nr) && !Double.isNaN(nr)))) { st = new Lock(r, nr, q, how); saveLock(lk, st); }

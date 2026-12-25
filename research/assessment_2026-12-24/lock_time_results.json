@@ -1,0 +1,38 @@
+{
+ "pre-market 8:30-8:59": {
+  "days": 23,
+  "median_err_pts": 1.6,
+  "p90_err_pts": 4.95,
+  "worst_day_median": 5.25
+ },
+ "pre-market 9:00-9:29 (current)": {
+  "days": 23,
+  "median_err_pts": 1.58,
+  "p90_err_pts": 4.42,
+  "worst_day_median": 5.2
+ },
+ "pre-market 9:15-9:29": {
+  "days": 23,
+  "median_err_pts": 1.66,
+  "p90_err_pts": 4.84,
+  "worst_day_median": 6.89
+ },
+ "median 9:30-9:34": {
+  "days": 23,
+  "median_err_pts": 1.64,
+  "p90_err_pts": 4.21,
+  "worst_day_median": 5.01
+ },
+ "median 9:30-9:44": {
+  "days": 23,
+  "median_err_pts": 1.39,
+  "p90_err_pts": 4.13,
+  "worst_day_median": 5.51
+ },
+ "prior day 15:30-15:59": {
+  "days": 22,
+  "median_err_pts": 3.99,
+  "p90_err_pts": 40.72,
+  "worst_day_median": 268.0
+ }
+}

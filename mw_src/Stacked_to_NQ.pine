@@ -19,7 +19,7 @@ ivText  = input.text_area("706 IVW support 82 L12\n26300 IVW resistance 60 L8", 
 
 // ───────── Preset
 grpP    = "Preset"
-P_MAIN  = "Main: NDX strikes + QQQ layer 5, all zones, + Overnight + VP; 6 pm-8 am: 3-day nodes only"
+P_MAIN  = "Main: NDX strikes + QQQ layer 5, all zones, + Overnight + VP"
 P_BEST  = "Best (tested): NDX strikes + QQQ layer 5, nearest 3, expected-move filter"
 P_FEW   = "Fewest: NDX strikes only, nearest 2"
 P_ALL   = "Everything: every NYL strike and IV wall, no filters"
@@ -123,7 +123,7 @@ isMain = preset == P_MAIN
 // Main only: 18:00-08:00 NY (Asia + London) = night mode, 3-day nodes only (options levels tested random overnight,
 // the overnight high/low is still forming, 7-day nodes added nothing; 3-day nodes were the best overnight level)
 nyMin   = hour(time, "America/New_York") * 60 + minute(time, "America/New_York")
-isNight = isMain and (nyMin >= 18 * 60 or nyMin < 8 * 60)
+isNight = false   // Dec 24: Asia / London night mode removed (Main = same levels all day)
 focusNdxE    = isCust ? focusNdx : not isAll
 addQ5E       = isCust ? addQ5 : not isFew
 hideIv1E     = isCust ? hideIv1 : not isAll
@@ -142,7 +142,7 @@ showVp       = isOnvp or onvpAdd or isMain
 vpOnHLE      = isMain ? not isNight : vpOnHL
 vp3DE        = isMain ? true : vp3D
 vp7DE        = isMain ? not isNight : vp7D
-presetName   = isMain ? (isNight ? "Main preset · night (6pm-8am): 3-day nodes only" : "Main preset") : isBest ? "Best preset" : isFew ? "Fewest preset" : isAll ? "Everything preset" : isOnvp ? "Overnight + VP preset" : "Custom"
+presetName   = isMain ? "Main preset" : isBest ? "Best preset" : isFew ? "Fewest preset" : isAll ? "Everything preset" : isOnvp ? "Overnight + VP preset" : "Custom"
 
 
 // keep the n levels nearest to px above it and the n nearest below it
