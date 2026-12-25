@@ -55,33 +55,35 @@ def react(C, H, L, cen, a, z, half=2.5):
                 if (side == 1 and H[j] >= p + half + 15) or (side == -1 and L[j] <= p - half - 15): return 1
             return 0
     return None
-rows = []   # (day, family, session, rule|'react', k, value)
-for n in range(11, len(NM.DAYS)):
-    d = NM.DAYS[n]; x = V.D[d]; y = V.D[NM.DAYS[n - 1]]
-    C, H, L = (np.asarray(x[k], float)[:END + 31] for k in ("gclose", "ghi", "glo"))
-    w = np.asarray(x["gcount"], float)[:len(C)]; w = np.where(w > 0, w, 1)
-    tp = (H + L + C) / 3; cw = np.cumsum(w); vw = np.cumsum(w * tp) / cw; sd = np.sqrt(np.maximum(np.cumsum(w * tp * tp) / cw - vw ** 2, 0))
-    vw = np.concatenate([[vw[0]], vw[:-1]]); sd = np.concatenate([[sd[0]], sd[:-1]])
-    _, _, _, LV = NM.levels(n); const = lambda p: np.full(len(C), float(p)); g = lambda nm: [float(c[0]) for c, s in LV.get(nm, [])]
-    fam = {"Prior day RTH high/low": [(const(p), 0, END) for p in g("Prior RTH high/low")],
-           "Prior week high/low": [(const(p), 0, END) for p in g("Prior week high/low")],
-           "Prior day POC": [(const(p), 0, END) for p in g("Prior day POC")],
-           "Prior day VAH/VAL": [(const(p), 0, END) for p in g("Prior day VAH/VAL")],
-           "Overnight high/low": [(const(p), 0, 930) for p in (y.get("on") or [])] + [(const(p), 930, END) for p in (x.get("on") or [])],
-           "VWAP (from 18:00)": [(vw, 60, END)],
-           "VWAP +/-1 sd": [(vw + sd, 60, END), (vw - sd, 60, END)],
-           "VWAP +/-2 sd": [(vw + 2 * sd, 60, END), (vw - 2 * sd, 60, END)]}
-    for fn, items in fam.items():
-        for cen0, a0, z0 in items:
-            for k, off in enumerate(OFFS):
-                cen = cen0 + off
-                for sn, sa, sz in SESS:
-                    a, z = max(sa, a0), min(sz, z0)
-                    if a >= z: continue
-                    for rule in ("reject", "reclaim", "breakgo"):
-                        r = sim(C, H, L, cen, a, z, rule)
-                        if r is not None: rows.append((d, fn, sn, rule, k, r))
-                    r = react(C, H, L, cen, a, z)
-                    if r is not None: rows.append((d, fn, sn, "react", k, r))
-    if n % 100 == 0: print(n, len(rows), flush=True)
-pickle.dump(rows, open("anytime_rows.pkl", "wb")); print("rows", len(rows))
+if __name__ == "__main__":
+    rows = []   # (day, family, session, rule|'react', k, value)
+    for n in range(11, len(NM.DAYS)):
+        d = NM.DAYS[n]; x = V.D[d]; y = V.D[NM.DAYS[n - 1]]
+        C, H, L = (np.asarray(x[k], float)[:END + 31] for k in ("gclose", "ghi", "glo"))
+        w = np.asarray(x["gcount"], float)[:len(C)]; w = np.where(w > 0, w, 1)
+        tp = (H + L + C) / 3; cw = np.cumsum(w); vw = np.cumsum(w * tp) / cw; sd = np.sqrt(np.maximum(np.cumsum(w * tp * tp) / cw - vw ** 2, 0))
+        vw = np.concatenate([[vw[0]], vw[:-1]]); sd = np.concatenate([[sd[0]], sd[:-1]])
+        _, _, _, LV = NM.levels(n); const = lambda p: np.full(len(C), float(p)); g = lambda nm: [float(c[0]) for c, s in LV.get(nm, [])]
+        fam = {"Prior day RTH high/low": [(const(p), 0, END) for p in g("Prior RTH high/low")],
+               "Prior week high/low": [(const(p), 0, END) for p in g("Prior week high/low")],
+               "Prior day POC": [(const(p), 0, END) for p in g("Prior day POC")],
+               "Prior day VAH/VAL": [(const(p), 0, END) for p in g("Prior day VAH/VAL")],
+               "Overnight high/low": [(const(p), 0, 930) for p in (y.get("on") or [])] + [(const(p), 930, END) for p in (x.get("on") or [])],
+               "VWAP (from 18:00)": [(vw, 60, END)],
+               "VWAP +/-1 sd": [(vw + sd, 60, END), (vw - sd, 60, END)],
+               "VWAP +/-2 sd": [(vw + 2 * sd, 60, END), (vw - 2 * sd, 60, END)]}
+        for fn, items in fam.items():
+            for cen0, a0, z0 in items:
+                for k, off in enumerate(OFFS):
+                    cen = cen0 + off
+                    for sn, sa, sz in SESS:
+                        a, z = max(sa, a0), min(sz, z0)
+                        if a >= z: continue
+                        for rule in ("reject", "reclaim", "breakgo"):
+                            r = sim(C, H, L, cen, a, z, rule)
+                            if r is not None: rows.append((d, fn, sn, rule, k, r))
+                        r = react(C, H, L, cen, a, z)
+                        if r is not None: rows.append((d, fn, sn, "react", k, r))
+        if n % 100 == 0: print(n, len(rows), flush=True)
+    pickle.dump(rows, open("anytime_rows.pkl", "wb")); print("rows", len(rows))
+    
