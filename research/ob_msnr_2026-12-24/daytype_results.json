@@ -1,0 +1,66 @@
+{
+ "net GEX all expiries": {
+  "design": {
+   "days": 217,
+   "corr_with_range": -0.309,
+   "corr_with_trend": -0.133,
+   "range_vs_normal": {
+    "lowest third (most negative)": 1.404,
+    "middle": 1.076,
+    "highest third (most positive)": 0.896
+   },
+   "trendiness": {
+    "lowest third (most negative)": 0.518,
+    "middle": 0.466,
+    "highest third (most positive)": 0.417
+   }
+  },
+  "holdout": {
+   "days": 119,
+   "corr_with_range": -0.185,
+   "corr_with_trend": 0.147,
+   "range_vs_normal": {
+    "lowest third (most negative)": 1.247,
+    "middle": 1.203,
+    "highest third (most positive)": 0.95
+   },
+   "trendiness": {
+    "lowest third (most negative)": 0.448,
+    "middle": 0.473,
+    "highest third (most positive)": 0.512
+   }
+  }
+ },
+ "net GEX 0DTE": {
+  "design": {
+   "days": 217,
+   "corr_with_range": -0.157,
+   "corr_with_trend": -0.033,
+   "range_vs_normal": {
+    "lowest third (most negative)": 1.225,
+    "middle": 1.105,
+    "highest third (most positive)": 1.048
+   },
+   "trendiness": {
+    "lowest third (most negative)": 0.47,
+    "middle": 0.477,
+    "highest third (most positive)": 0.456
+   }
+  },
+  "holdout": {
+   "days": 119,
+   "corr_with_range": -0.185,
+   "corr_with_trend": 0.092,
+   "range_vs_normal": {
+    "lowest third (most negative)": 1.228,
+    "middle": 1.151,
+    "highest third (most positive)": 1.079
+   },
+   "trendiness": {
+    "lowest third (most negative)": 0.426,
+    "middle": 0.53,
+    "highest third (most positive)": 0.479
+   }
+  }
+ }
+}
