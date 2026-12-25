@@ -1589,6 +1589,8 @@ public class StackedNq extends Study
   // that price has not taken out yet; best traded as a reclaim (close through, then close back). Frozen at 9:30
   // for the session like in the test (before 9:30 they update as swings form / get taken). Plus prior RTH high / low.
   private volatile String lvlStatus = "", lvlKey = null;
+  private static final Map<String, Object[]> LIQ_SHARED = new java.util.concurrent.ConcurrentHashMap<>();   // day -> {cut minute, bars used, levels, status}
+  private static final java.util.concurrent.atomic.AtomicInteger LIQ_VER = new java.util.concurrent.atomic.AtomicInteger();
   private volatile List<Level> lvlCache = new ArrayList<>();
   private List<Level> liqLevels(DataContext ctx)
   {
@@ -1601,8 +1603,22 @@ public class StackedNq extends Study
     long cut = asOf < t930 ? asOf : t930;
     int n = ds.size() - 1;
     while (n > 0 && (ds.getEndTime(n) > 0 ? ds.getEndTime(n) : ds.getStartTime(n) + 60_000L) > cut) n--;
-    String key = d + "|" + n + "|" + ds.size();
+    // Same levels on every chart: built only from real 1-minute bars (1m chart, or the 1-minute series behind a
+    // 5m / 15m / range chart) and shared between charts; the chart with the most 1-minute history wins.
+    boolean true1m = ds != ctx.getDataSeries() || isOneMinuteChart(ctx);
+    long cutMin = cut / 60_000L;
+    String day = d.toString();
+    Object[] sh = LIQ_SHARED.get(day);
+    String key = d + "|" + n + "|" + ds.size() + "|" + LIQ_VER.get() + "|" + true1m;
     if (key.equals(lvlKey)) return lvlCache;
+    if (!true1m || (sh != null && (long) sh[0] == cutMin && (int) sh[1] > n + 1)) {
+      if (sh != null && ((long) sh[0] == cutMin || !true1m)) {
+        @SuppressWarnings("unchecked") List<Level> got = (List<Level>) sh[2];
+        lvlStatus = (String) sh[3] + " · shared from the chart with the most 1-min data";
+        lvlKey = key; lvlCache = got; return got;
+      }
+      if (!true1m) { lvlStatus = "Levels: waiting for 1-minute data (MotiveWave is still loading it, or open a 1-minute chart)"; return new ArrayList<>(); }
+    }
     final int L = 12;
     double ref = ds.getClose(n);
     double[] maxAfter = new double[n + 2], minAfter = new double[n + 2];
@@ -1648,7 +1664,11 @@ public class StackedNq extends Study
     }
     int nl = 0; for (Level lv : out) if (lv.text.contains("LIQ")) nl++;
     lvlStatus = "Levels: " + nl + " liquidity" + (pd != null ? " + prior day high / low (" + pd + ")" : "") + (asOf < t930 ? " · live until 9:30" : " · frozen at 9:30");
-    lvlKey = key; lvlCache = out;
+    Object[] cur = LIQ_SHARED.get(day);
+    if (cur == null || (long) cur[0] < cutMin || ((long) cur[0] == cutMin && (int) cur[1] < n + 1)) {
+      LIQ_SHARED.put(day, new Object[] {cutMin, n + 1, out, lvlStatus}); LIQ_VER.incrementAndGet();
+    }
+    lvlKey = d + "|" + n + "|" + ds.size() + "|" + LIQ_VER.get() + "|" + true1m; lvlCache = out;
     return out;
   }
 
