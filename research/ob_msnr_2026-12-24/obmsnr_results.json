@@ -1,0 +1,1339 @@
+{
+ "period": [
+  "2024-11-01",
+  "2026-07-31"
+ ],
+ "days": 443,
+ "split": "2025-09-18",
+ "results": {
+  "OB 1m live at 9:30": {
+   "zones_per_day": 18.0,
+   "level_t15": {
+    "lift": -0.0,
+    "ci": [
+     -0.026,
+     0.025
+    ],
+    "days": 443,
+    "entries_day": 44.7
+   },
+   "level_t30": {
+    "lift": 0.004,
+    "ci": [
+     -0.029,
+     0.038
+    ],
+    "days": 443,
+    "entries_day": 44.7
+   },
+   "reject2.0": {
+    "n": 2214,
+    "trades_day": 5.0,
+    "win": 30.2,
+    "meanR": -0.161,
+    "meanR_ci": [
+     -0.207,
+     -0.112
+    ],
+    "usd_per_trade": -27.3,
+    "randomR": -0.168,
+    "edgeR": 0.007,
+    "edge_ci": [
+     -0.045,
+     0.056
+    ]
+   },
+   "reject2.0_halves": [
+    0.041,
+    -0.027
+   ],
+   "reclaim2.0": {
+    "n": 458,
+    "trades_day": 1.03,
+    "win": 33.8,
+    "meanR": -0.084,
+    "meanR_ci": [
+     -0.188,
+     0.026
+    ],
+    "usd_per_trade": -27.3,
+    "randomR": -0.056,
+    "edgeR": -0.028,
+    "edge_ci": [
+     -0.119,
+     0.069
+    ]
+   },
+   "reclaim2.0_halves": [
+    -0.002,
+    -0.068
+   ]
+  },
+  "Liquidity 1m live at 9:30": {
+   "zones_per_day": 21.8,
+   "level_t15": {
+    "lift": 0.027,
+    "ci": [
+     -0.004,
+     0.062
+    ],
+    "days": 443,
+    "entries_day": 42.0
+   },
+   "level_t30": {
+    "lift": 0.022,
+    "ci": [
+     -0.026,
+     0.073
+    ],
+    "days": 443,
+    "entries_day": 42.0
+   },
+   "reject2.0": {
+    "n": 2786,
+    "trades_day": 6.29,
+    "win": 29.3,
+    "meanR": -0.189,
+    "meanR_ci": [
+     -0.241,
+     -0.141
+    ],
+    "usd_per_trade": -35.9,
+    "randomR": -0.176,
+    "edgeR": -0.012,
+    "edge_ci": [
+     -0.064,
+     0.04
+    ]
+   },
+   "reject2.0_halves": [
+    0.04,
+    -0.065
+   ],
+   "reclaim2.0": {
+    "n": 938,
+    "trades_day": 2.12,
+    "win": 39.1,
+    "meanR": 0.082,
+    "meanR_ci": [
+     -0.007,
+     0.169
+    ],
+    "usd_per_trade": 32.5,
+    "randomR": -0.02,
+    "edgeR": 0.102,
+    "edge_ci": [
+     0.018,
+     0.184
+    ]
+   },
+   "reclaim2.0_halves": [
+    0.136,
+    0.058
+   ],
+   "sweep2.0": {
+    "n": 1638,
+    "trades_day": 3.7,
+    "win": 30.3,
+    "meanR": -0.155,
+    "meanR_ci": [
+     -0.219,
+     -0.093
+    ],
+    "usd_per_trade": -26.8,
+    "randomR": -0.138,
+    "edgeR": -0.017,
+    "edge_ci": [
+     -0.079,
+     0.04
+    ]
+   },
+   "sweep2.0_halves": [
+    -0.006,
+    -0.026
+   ]
+  },
+  "OB 3m live at 9:30": {
+   "zones_per_day": 9.7,
+   "level_t15": {
+    "lift": -0.008,
+    "ci": [
+     -0.032,
+     0.024
+    ],
+    "days": 441,
+    "entries_day": 29.1
+   },
+   "level_t30": {
+    "lift": -0.014,
+    "ci": [
+     -0.052,
+     0.018
+    ],
+    "days": 441,
+    "entries_day": 29.1
+   },
+   "reject2.0": {
+    "n": 1179,
+    "trades_day": 2.66,
+    "win": 30.6,
+    "meanR": -0.145,
+    "meanR_ci": [
+     -0.213,
+     -0.074
+    ],
+    "usd_per_trade": -28.6,
+    "randomR": -0.17,
+    "edgeR": 0.025,
+    "edge_ci": [
+     -0.041,
+     0.098
+    ]
+   },
+   "reject2.0_halves": [
+    0.047,
+    0.003
+   ],
+   "reclaim2.0": {
+    "n": 142,
+    "trades_day": 0.32,
+    "win": 29.6,
+    "meanR": -0.208,
+    "meanR_ci": [
+     -0.385,
+     -0.059
+    ],
+    "usd_per_trade": -80.3,
+    "randomR": -0.107,
+    "edgeR": -0.101,
+    "edge_ci": [
+     -0.281,
+     0.06
+    ]
+   },
+   "reclaim2.0_halves": [
+    -0.051,
+    -0.198
+   ]
+  },
+  "Liquidity 3m live at 9:30": {
+   "zones_per_day": 12.4,
+   "level_t15": {
+    "lift": 0.034,
+    "ci": [
+     -0.01,
+     0.078
+    ],
+    "days": 443,
+    "entries_day": 23.6
+   },
+   "level_t30": {
+    "lift": -0.013,
+    "ci": [
+     -0.089,
+     0.053
+    ],
+    "days": 443,
+    "entries_day": 23.6
+   },
+   "reject2.0": {
+    "n": 1511,
+    "trades_day": 3.41,
+    "win": 29.8,
+    "meanR": -0.172,
+    "meanR_ci": [
+     -0.227,
+     -0.11
+    ],
+    "usd_per_trade": -32.4,
+    "randomR": -0.181,
+    "edgeR": 0.009,
+    "edge_ci": [
+     -0.057,
+     0.074
+    ]
+   },
+   "reject2.0_halves": [
+    0.062,
+    -0.046
+   ],
+   "reclaim2.0": {
+    "n": 525,
+    "trades_day": 1.19,
+    "win": 39.4,
+    "meanR": 0.067,
+    "meanR_ci": [
+     -0.043,
+     0.166
+    ],
+    "usd_per_trade": 24.4,
+    "randomR": -0.014,
+    "edgeR": 0.081,
+    "edge_ci": [
+     -0.037,
+     0.19
+    ]
+   },
+   "reclaim2.0_halves": [
+    0.182,
+    -0.06
+   ],
+   "sweep2.0": {
+    "n": 920,
+    "trades_day": 2.08,
+    "win": 29.2,
+    "meanR": -0.191,
+    "meanR_ci": [
+     -0.271,
+     -0.103
+    ],
+    "usd_per_trade": -32.5,
+    "randomR": -0.142,
+    "edgeR": -0.049,
+    "edge_ci": [
+     -0.132,
+     0.04
+    ]
+   },
+   "sweep2.0_halves": [
+    -0.019,
+    -0.08
+   ]
+  },
+  "OB 5m live at 9:30": {
+   "zones_per_day": 7.4,
+   "level_t15": {
+    "lift": 0.013,
+    "ci": [
+     -0.017,
+     0.048
+    ],
+    "days": 439,
+    "entries_day": 22.5
+   },
+   "level_t30": {
+    "lift": 0.004,
+    "ci": [
+     -0.041,
+     0.042
+    ],
+    "days": 439,
+    "entries_day": 22.5
+   },
+   "reject2.0": {
+    "n": 887,
+    "trades_day": 2.0,
+    "win": 32.9,
+    "meanR": -0.085,
+    "meanR_ci": [
+     -0.164,
+     -0.006
+    ],
+    "usd_per_trade": -19.5,
+    "randomR": -0.169,
+    "edgeR": 0.085,
+    "edge_ci": [
+     0.005,
+     0.166
+    ]
+   },
+   "reject2.0_halves": [
+    0.028,
+    0.138
+   ],
+   "reclaim2.0": {
+    "n": 62,
+    "trades_day": 0.14,
+    "win": 30.6,
+    "meanR": -0.179,
+    "meanR_ci": [
+     -0.416,
+     0.066
+    ],
+    "usd_per_trade": -75.5,
+    "randomR": -0.146,
+    "edgeR": -0.032,
+    "edge_ci": [
+     -0.335,
+     0.262
+    ]
+   },
+   "reclaim2.0_halves": [
+    -0.077,
+    0.07
+   ]
+  },
+  "Liquidity 5m live at 9:30": {
+   "zones_per_day": 9.2,
+   "level_t15": {
+    "lift": 0.036,
+    "ci": [
+     -0.022,
+     0.09
+    ],
+    "days": 443,
+    "entries_day": 17.0
+   },
+   "level_t30": {
+    "lift": -0.025,
+    "ci": [
+     -0.107,
+     0.048
+    ],
+    "days": 443,
+    "entries_day": 17.0
+   },
+   "reject2.0": {
+    "n": 1055,
+    "trades_day": 2.38,
+    "win": 29.6,
+    "meanR": -0.178,
+    "meanR_ci": [
+     -0.247,
+     -0.104
+    ],
+    "usd_per_trade": -34.2,
+    "randomR": -0.178,
+    "edgeR": 0.0,
+    "edge_ci": [
+     -0.083,
+     0.085
+    ]
+   },
+   "reject2.0_halves": [
+    0.027,
+    -0.028
+   ],
+   "reclaim2.0": {
+    "n": 368,
+    "trades_day": 0.83,
+    "win": 41.8,
+    "meanR": 0.138,
+    "meanR_ci": [
+     0.022,
+     0.255
+    ],
+    "usd_per_trade": 52.8,
+    "randomR": -0.012,
+    "edgeR": 0.15,
+    "edge_ci": [
+     0.037,
+     0.273
+    ]
+   },
+   "reclaim2.0_halves": [
+    0.252,
+    0.01
+   ],
+   "sweep2.0": {
+    "n": 633,
+    "trades_day": 1.43,
+    "win": 29.1,
+    "meanR": -0.199,
+    "meanR_ci": [
+     -0.298,
+     -0.101
+    ],
+    "usd_per_trade": -32.7,
+    "randomR": -0.148,
+    "edgeR": -0.052,
+    "edge_ci": [
+     -0.162,
+     0.047
+    ]
+   },
+   "sweep2.0_halves": [
+    -0.062,
+    -0.036
+   ]
+  },
+  "OB 15m live at 9:30": {
+   "zones_per_day": 3.8,
+   "level_t15": {
+    "lift": -0.043,
+    "ci": [
+     -0.083,
+     -0.002
+    ],
+    "days": 425,
+    "entries_day": 11.7
+   },
+   "level_t30": {
+    "lift": -0.057,
+    "ci": [
+     -0.106,
+     -0.016
+    ],
+    "days": 425,
+    "entries_day": 11.7
+   },
+   "reject2.0": {
+    "n": 414,
+    "trades_day": 0.93,
+    "win": 29.2,
+    "meanR": -0.176,
+    "meanR_ci": [
+     -0.286,
+     -0.059
+    ],
+    "usd_per_trade": -42.8,
+    "randomR": -0.112,
+    "edgeR": -0.063,
+    "edge_ci": [
+     -0.175,
+     0.058
+    ]
+   },
+   "reject2.0_halves": [
+    -0.126,
+    -0.003
+   ],
+   "reclaim2.0": {
+    "n": 9,
+    "trades_day": 0.02,
+    "win": 22.2,
+    "meanR": -0.481,
+    "meanR_ci": [
+     -1.034,
+     0.124
+    ],
+    "usd_per_trade": -238.3,
+    "randomR": -0.271,
+    "edgeR": -0.21,
+    "edge_ci": [
+     -0.785,
+     0.455
+    ]
+   },
+   "reclaim2.0_halves": [
+    -0.192,
+    -0.418
+   ]
+  },
+  "Liquidity 15m live at 9:30": {
+   "zones_per_day": 4.8,
+   "level_t15": {
+    "lift": 0.026,
+    "ci": [
+     -0.063,
+     0.109
+    ],
+    "days": 434,
+    "entries_day": 8.0
+   },
+   "level_t30": {
+    "lift": -0.064,
+    "ci": [
+     -0.195,
+     0.071
+    ],
+    "days": 434,
+    "entries_day": 8.0
+   },
+   "reject2.0": {
+    "n": 477,
+    "trades_day": 1.08,
+    "win": 30.6,
+    "meanR": -0.148,
+    "meanR_ci": [
+     -0.245,
+     -0.042
+    ],
+    "usd_per_trade": -31.1,
+    "randomR": -0.202,
+    "edgeR": 0.054,
+    "edge_ci": [
+     -0.058,
+     0.168
+    ]
+   },
+   "reject2.0_halves": [
+    0.076,
+    0.03
+   ],
+   "reclaim2.0": {
+    "n": 165,
+    "trades_day": 0.37,
+    "win": 44.2,
+    "meanR": 0.188,
+    "meanR_ci": [
+     0.002,
+     0.357
+    ],
+    "usd_per_trade": 74.5,
+    "randomR": -0.003,
+    "edgeR": 0.192,
+    "edge_ci": [
+     -0.006,
+     0.37
+    ]
+   },
+   "reclaim2.0_halves": [
+    0.2,
+    0.186
+   ],
+   "sweep2.0": {
+    "n": 285,
+    "trades_day": 0.64,
+    "win": 29.8,
+    "meanR": -0.176,
+    "meanR_ci": [
+     -0.337,
+     -0.043
+    ],
+    "usd_per_trade": -25.5,
+    "randomR": -0.179,
+    "edgeR": 0.003,
+    "edge_ci": [
+     -0.149,
+     0.162
+    ]
+   },
+   "sweep2.0_halves": [
+    -0.09,
+    0.136
+   ]
+  },
+  "OB nearest 2 each side, 1/3/5/15m ('best at 9:30')": {
+   "zones_per_day": 13.8,
+   "level_t15": {
+    "lift": -0.026,
+    "ci": [
+     -0.051,
+     0.003
+    ],
+    "days": 443,
+    "entries_day": 59.3
+   },
+   "level_t30": {
+    "lift": -0.033,
+    "ci": [
+     -0.066,
+     0.001
+    ],
+    "days": 443,
+    "entries_day": 59.3
+   },
+   "reject2.0": {
+    "n": 2730,
+    "trades_day": 6.16,
+    "win": 31.6,
+    "meanR": -0.115,
+    "meanR_ci": [
+     -0.172,
+     -0.055
+    ],
+    "usd_per_trade": -18.5,
+    "randomR": -0.148,
+    "edgeR": 0.033,
+    "edge_ci": [
+     -0.03,
+     0.097
+    ]
+   },
+   "reject2.0_halves": [
+    0.023,
+    0.043
+   ],
+   "reclaim2.0": {
+    "n": 309,
+    "trades_day": 0.7,
+    "win": 28.5,
+    "meanR": -0.228,
+    "meanR_ci": [
+     -0.371,
+     -0.102
+    ],
+    "usd_per_trade": -88.6,
+    "randomR": -0.076,
+    "edgeR": -0.152,
+    "edge_ci": [
+     -0.288,
+     -0.01
+    ]
+   },
+   "reclaim2.0_halves": [
+    -0.141,
+    -0.172
+   ]
+  },
+  "MSNR study default (1H + 4H)": {
+   "zones_per_day": 8.6,
+   "level_t15": {
+    "lift": -0.004,
+    "ci": [
+     -0.058,
+     0.053
+    ],
+    "days": 442,
+    "entries_day": 17.5
+   },
+   "level_t30": {
+    "lift": -0.029,
+    "ci": [
+     -0.108,
+     0.046
+    ],
+    "days": 442,
+    "entries_day": 17.5
+   },
+   "reject2.0": {
+    "n": 1126,
+    "trades_day": 2.54,
+    "win": 29.7,
+    "meanR": -0.176,
+    "meanR_ci": [
+     -0.249,
+     -0.103
+    ],
+    "usd_per_trade": -31.9,
+    "randomR": -0.142,
+    "edgeR": -0.034,
+    "edge_ci": [
+     -0.118,
+     0.047
+    ]
+   },
+   "reject2.0_halves": [
+    -0.052,
+    -0.017
+   ],
+   "reclaim2.0": {
+    "n": 404,
+    "trades_day": 0.91,
+    "win": 33.9,
+    "meanR": -0.096,
+    "meanR_ci": [
+     -0.213,
+     0.02
+    ],
+    "usd_per_trade": -30.5,
+    "randomR": -0.043,
+    "edgeR": -0.054,
+    "edge_ci": [
+     -0.171,
+     0.067
+    ]
+   },
+   "reclaim2.0_halves": [
+    -0.058,
+    -0.048
+   ]
+  },
+  "MSNR 5-minute (A/V on 5m closes)": {
+   "zones_per_day": 6.7,
+   "level_t15": {
+    "lift": 0.034,
+    "ci": [
+     -0.013,
+     0.082
+    ],
+    "days": 443,
+    "entries_day": 22.4
+   },
+   "level_t30": {
+    "lift": 0.032,
+    "ci": [
+     -0.029,
+     0.111
+    ],
+    "days": 443,
+    "entries_day": 22.4
+   },
+   "reject2.0": {
+    "n": 1797,
+    "trades_day": 4.06,
+    "win": 31.8,
+    "meanR": -0.107,
+    "meanR_ci": [
+     -0.162,
+     -0.05
+    ],
+    "usd_per_trade": -9.9,
+    "randomR": -0.158,
+    "edgeR": 0.052,
+    "edge_ci": [
+     -0.006,
+     0.11
+    ]
+   },
+   "reject2.0_halves": [
+    0.05,
+    0.053
+   ],
+   "reclaim2.0": {
+    "n": 569,
+    "trades_day": 1.28,
+    "win": 34.8,
+    "meanR": -0.035,
+    "meanR_ci": [
+     -0.128,
+     0.057
+    ],
+    "usd_per_trade": -14.9,
+    "randomR": -0.013,
+    "edgeR": -0.022,
+    "edge_ci": [
+     -0.115,
+     0.072
+    ]
+   },
+   "reclaim2.0_halves": [
+    -0.019,
+    -0.025
+   ]
+  },
+  "OB 1m born 9:30-11:55": {
+   "zones_per_day": 6.2,
+   "level_t15": null,
+   "level_t30": null,
+   "reject2.0": {
+    "n": 1330,
+    "trades_day": 3.0,
+    "win": 29.6,
+    "meanR": -0.192,
+    "meanR_ci": [
+     -0.261,
+     -0.127
+    ],
+    "usd_per_trade": -33.0,
+    "randomR": -0.133,
+    "edgeR": -0.059,
+    "edge_ci": [
+     -0.133,
+     0.017
+    ]
+   },
+   "reject2.0_halves": [
+    -0.117,
+    0.002
+   ],
+   "reclaim2.0": {
+    "n": 55,
+    "trades_day": 0.12,
+    "win": 32.7,
+    "meanR": -0.153,
+    "meanR_ci": [
+     -0.419,
+     0.146
+    ],
+    "usd_per_trade": -63.5,
+    "randomR": -0.06,
+    "edgeR": -0.093,
+    "edge_ci": [
+     -0.385,
+     0.213
+    ]
+   },
+   "reclaim2.0_halves": [
+    -0.22,
+    0.102
+   ]
+  },
+  "OB 3m born 9:30-11:55": {
+   "zones_per_day": 2.2,
+   "level_t15": null,
+   "level_t30": null,
+   "reject2.0": {
+    "n": 375,
+    "trades_day": 0.85,
+    "win": 30.4,
+    "meanR": -0.171,
+    "meanR_ci": [
+     -0.29,
+     -0.051
+    ],
+    "usd_per_trade": -21.9,
+    "randomR": -0.079,
+    "edgeR": -0.092,
+    "edge_ci": [
+     -0.222,
+     0.049
+    ]
+   },
+   "reject2.0_halves": [
+    -0.205,
+    0.006
+   ],
+   "reclaim2.0": {
+    "n": 8,
+    "trades_day": 0.02,
+    "win": 50.0,
+    "meanR": 0.476,
+    "meanR_ci": [
+     -0.284,
+     1.128
+    ],
+    "usd_per_trade": 220.6,
+    "randomR": 0.084,
+    "edgeR": 0.392,
+    "edge_ci": [
+     -0.504,
+     1.113
+    ]
+   },
+   "reclaim2.0_halves": [
+    -0.328,
+    1.063
+   ]
+  },
+  "OB 5m born 9:30-11:55": {
+   "zones_per_day": 1.5,
+   "level_t15": null,
+   "level_t30": null,
+   "reject2.0": {
+    "n": 216,
+    "trades_day": 0.49,
+    "win": 32.4,
+    "meanR": -0.113,
+    "meanR_ci": [
+     -0.278,
+     0.046
+    ],
+    "usd_per_trade": 3.0,
+    "randomR": -0.07,
+    "edgeR": -0.043,
+    "edge_ci": [
+     -0.216,
+     0.124
+    ]
+   },
+   "reject2.0_halves": [
+    0.012,
+    -0.091
+   ],
+   "reclaim2.0": {
+    "n": 5,
+    "trades_day": 0.01,
+    "win": 20.0,
+    "meanR": -0.43,
+    "meanR_ci": [
+     -1.036,
+     0.478
+    ],
+    "usd_per_trade": -187.0,
+    "randomR": -0.293,
+    "edgeR": -0.137,
+    "edge_ci": [
+     -1.054,
+     1.078
+    ]
+   },
+   "reclaim2.0_halves": [
+    -0.968,
+    0.379
+   ]
+  },
+  "OB 15m born 9:30-11:55": {
+   "zones_per_day": 0.7,
+   "level_t15": null,
+   "level_t30": null,
+   "reject2.0": {
+    "n": 74,
+    "trades_day": 0.17,
+    "win": 25.7,
+    "meanR": -0.348,
+    "meanR_ci": [
+     -0.572,
+     -0.1
+    ],
+    "usd_per_trade": -90.9,
+    "randomR": -0.095,
+    "edgeR": -0.253,
+    "edge_ci": [
+     -0.522,
+     0.025
+    ]
+   },
+   "reject2.0_halves": [
+    -0.068,
+    -0.412
+   ],
+   "reclaim2.0": {
+    "n": 0
+   },
+   "reclaim2.0_halves": [
+    null,
+    null
+   ]
+  },
+  "OB nearest 2 each side, 1/3/5/15m ('best at 9:30') | overlapping a NYL zone": {
+   "zones_per_day": 10.0,
+   "level_t15": {
+    "lift": -0.022,
+    "ci": [
+     -0.051,
+     0.011
+    ],
+    "days": 346,
+    "entries_day": 45.3
+   },
+   "level_t30": {
+    "lift": -0.038,
+    "ci": [
+     -0.076,
+     0.0
+    ],
+    "days": 346,
+    "entries_day": 45.3
+   },
+   "reject2.0": {
+    "n": 1537,
+    "trades_day": 4.44,
+    "win": 32.3,
+    "meanR": -0.091,
+    "meanR_ci": [
+     -0.169,
+     -0.014
+    ],
+    "usd_per_trade": -10.4,
+    "randomR": -0.158,
+    "edgeR": 0.067,
+    "edge_ci": [
+     -0.019,
+     0.146
+    ]
+   },
+   "reject2.0_halves": [
+    0.049,
+    0.085
+   ],
+   "reclaim2.0": {
+    "n": 142,
+    "trades_day": 0.41,
+    "win": 28.2,
+    "meanR": -0.216,
+    "meanR_ci": [
+     -0.439,
+     0.003
+    ],
+    "usd_per_trade": -92.7,
+    "randomR": -0.019,
+    "edgeR": -0.197,
+    "edge_ci": [
+     -0.415,
+     0.019
+    ]
+   },
+   "reclaim2.0_halves": [
+    -0.178,
+    -0.229
+   ]
+  },
+  "OB nearest 2 each side, 1/3/5/15m ('best at 9:30') | not near NYL": {
+   "zones_per_day": 3.9,
+   "level_t15": {
+    "lift": -0.036,
+    "ci": [
+     -0.096,
+     0.023
+    ],
+    "days": 328,
+    "entries_day": 16.9
+   },
+   "level_t30": {
+    "lift": 0.003,
+    "ci": [
+     -0.09,
+     0.094
+    ],
+    "days": 328,
+    "entries_day": 16.9
+   },
+   "reject2.0": {
+    "n": 655,
+    "trades_day": 1.89,
+    "win": 29.9,
+    "meanR": -0.162,
+    "meanR_ci": [
+     -0.254,
+     -0.057
+    ],
+    "usd_per_trade": -31.3,
+    "randomR": -0.131,
+    "edgeR": -0.032,
+    "edge_ci": [
+     -0.14,
+     0.086
+    ]
+   },
+   "reject2.0_halves": [
+    0.053,
+    -0.105
+   ],
+   "reclaim2.0": {
+    "n": 108,
+    "trades_day": 0.31,
+    "win": 30.6,
+    "meanR": -0.16,
+    "meanR_ci": [
+     -0.367,
+     0.069
+    ],
+    "usd_per_trade": -51.7,
+    "randomR": -0.109,
+    "edgeR": -0.051,
+    "edge_ci": [
+     -0.31,
+     0.233
+    ]
+   },
+   "reclaim2.0_halves": [
+    -0.016,
+    -0.082
+   ]
+  },
+  "MSNR study default (1H + 4H) | overlapping a NYL zone": {
+   "zones_per_day": 3.5,
+   "level_t15": {
+    "lift": -0.001,
+    "ci": [
+     -0.088,
+     0.085
+    ],
+    "days": 334,
+    "entries_day": 9.2
+   },
+   "level_t30": {
+    "lift": -0.072,
+    "ci": [
+     -0.199,
+     0.084
+    ],
+    "days": 334,
+    "entries_day": 9.2
+   },
+   "reject2.0": {
+    "n": 420,
+    "trades_day": 1.21,
+    "win": 27.6,
+    "meanR": -0.242,
+    "meanR_ci": [
+     -0.355,
+     -0.134
+    ],
+    "usd_per_trade": -47.4,
+    "randomR": -0.15,
+    "edgeR": -0.092,
+    "edge_ci": [
+     -0.213,
+     0.017
+    ]
+   },
+   "reject2.0_halves": [
+    -0.059,
+    -0.129
+   ],
+   "reclaim2.0": {
+    "n": 163,
+    "trades_day": 0.47,
+    "win": 33.7,
+    "meanR": -0.109,
+    "meanR_ci": [
+     -0.307,
+     0.095
+    ],
+    "usd_per_trade": -30.7,
+    "randomR": -0.033,
+    "edgeR": -0.076,
+    "edge_ci": [
+     -0.273,
+     0.121
+    ]
+   },
+   "reclaim2.0_halves": [
+    -0.112,
+    -0.02
+   ]
+  },
+  "MSNR study default (1H + 4H) | not near NYL": {
+   "zones_per_day": 5.2,
+   "level_t15": {
+    "lift": 0.001,
+    "ci": [
+     -0.083,
+     0.08
+    ],
+    "days": 341,
+    "entries_day": 9.7
+   },
+   "level_t30": {
+    "lift": 0.03,
+    "ci": [
+     -0.094,
+     0.159
+    ],
+    "days": 341,
+    "entries_day": 9.7
+   },
+   "reject2.0": {
+    "n": 495,
+    "trades_day": 1.43,
+    "win": 30.3,
+    "meanR": -0.15,
+    "meanR_ci": [
+     -0.247,
+     -0.044
+    ],
+    "usd_per_trade": -29.8,
+    "randomR": -0.121,
+    "edgeR": -0.03,
+    "edge_ci": [
+     -0.142,
+     0.088
+    ]
+   },
+   "reject2.0_halves": [
+    -0.012,
+    -0.043
+   ],
+   "reclaim2.0": {
+    "n": 161,
+    "trades_day": 0.47,
+    "win": 31.7,
+    "meanR": -0.153,
+    "meanR_ci": [
+     -0.325,
+     0.018
+    ],
+    "usd_per_trade": -53.4,
+    "randomR": -0.043,
+    "edgeR": -0.11,
+    "edge_ci": [
+     -0.296,
+     0.076
+    ]
+   },
+   "reclaim2.0_halves": [
+    -0.127,
+    -0.089
+   ]
+  },
+  "MSNR 5-minute (A/V on 5m closes) | overlapping a NYL zone": {
+   "zones_per_day": 3.1,
+   "level_t15": {
+    "lift": 0.047,
+    "ci": [
+     -0.033,
+     0.127
+    ],
+    "days": 325,
+    "entries_day": 11.6
+   },
+   "level_t30": {
+    "lift": 0.061,
+    "ci": [
+     -0.075,
+     0.192
+    ],
+    "days": 325,
+    "entries_day": 11.6
+   },
+   "reject2.0": {
+    "n": 654,
+    "trades_day": 1.89,
+    "win": 31.5,
+    "meanR": -0.121,
+    "meanR_ci": [
+     -0.213,
+     -0.026
+    ],
+    "usd_per_trade": -6.6,
+    "randomR": -0.139,
+    "edgeR": 0.018,
+    "edge_ci": [
+     -0.08,
+     0.119
+    ]
+   },
+   "reject2.0_halves": [
+    0.055,
+    -0.018
+   ],
+   "reclaim2.0": {
+    "n": 233,
+    "trades_day": 0.67,
+    "win": 30.5,
+    "meanR": -0.16,
+    "meanR_ci": [
+     -0.303,
+     -0.02
+    ],
+    "usd_per_trade": -66.0,
+    "randomR": 0.024,
+    "edgeR": -0.184,
+    "edge_ci": [
+     -0.336,
+     -0.015
+    ]
+   },
+   "reclaim2.0_halves": [
+    -0.253,
+    -0.098
+   ]
+  },
+  "MSNR 5-minute (A/V on 5m closes) | not near NYL": {
+   "zones_per_day": 3.5,
+   "level_t15": {
+    "lift": 0.059,
+    "ci": [
+     -0.006,
+     0.13
+    ],
+    "days": 328,
+    "entries_day": 12.0
+   },
+   "level_t30": {
+    "lift": 0.062,
+    "ci": [
+     -0.048,
+     0.174
+    ],
+    "days": 328,
+    "entries_day": 12.0
+   },
+   "reject2.0": {
+    "n": 744,
+    "trades_day": 2.15,
+    "win": 32.0,
+    "meanR": -0.096,
+    "meanR_ci": [
+     -0.187,
+     -0.003
+    ],
+    "usd_per_trade": -13.9,
+    "randomR": -0.151,
+    "edgeR": 0.055,
+    "edge_ci": [
+     -0.037,
+     0.156
+    ]
+   },
+   "reject2.0_halves": [
+    0.041,
+    0.065
+   ],
+   "reclaim2.0": {
+    "n": 214,
+    "trades_day": 0.62,
+    "win": 38.8,
+    "meanR": 0.089,
+    "meanR_ci": [
+     -0.075,
+     0.262
+    ],
+    "usd_per_trade": 33.4,
+    "randomR": -0.071,
+    "edgeR": 0.16,
+    "edge_ci": [
+     -0.001,
+     0.337
+    ]
+   },
+   "reclaim2.0_halves": [
+    0.134,
+    0.191
+   ]
+  }
+ }
+}
