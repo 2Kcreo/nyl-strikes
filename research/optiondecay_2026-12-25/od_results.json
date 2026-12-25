@@ -1,0 +1,345 @@
+{
+ "T1 pinning 14:00-16:00": {
+  "all": {
+   "biggest OI strike": {
+    "days": 336,
+    "moved_toward": 45.8,
+    "control": 45.9,
+    "closed_within_10": 5.7,
+    "control_within_10": 4.8,
+    "avg_start_dist": 109.2
+   },
+   "biggest gamma strike": {
+    "days": 337,
+    "moved_toward": 45.1,
+    "control": 44.8,
+    "closed_within_10": 4.5,
+    "control_within_10": 4.4,
+    "avg_start_dist": 119.1
+   }
+  },
+  "2024-25": {
+   "biggest OI strike": {
+    "days": 222,
+    "moved_toward": 46.4,
+    "control": 45.6,
+    "closed_within_10": 6.8,
+    "control_within_10": 5.6,
+    "avg_start_dist": 100.0
+   },
+   "biggest gamma strike": {
+    "days": 220,
+    "moved_toward": 44.1,
+    "control": 44.1,
+    "closed_within_10": 4.5,
+    "control_within_10": 5.2,
+    "avg_start_dist": 105.0
+   }
+  },
+  "2026": {
+   "biggest OI strike": {
+    "days": 114,
+    "moved_toward": 44.7,
+    "control": 46.5,
+    "closed_within_10": 3.5,
+    "control_within_10": 3.3,
+    "avg_start_dist": 127.3
+   },
+   "biggest gamma strike": {
+    "days": 117,
+    "moved_toward": 47.0,
+    "control": 46.3,
+    "closed_within_10": 4.3,
+    "control_within_10": 2.8,
+    "avg_start_dist": 145.7
+   }
+  }
+ },
+ "T2 IB vs expected move": {
+  "all": {
+   "days": 336,
+   "median_IB_over_EM": 0.6,
+   "corr_IBoverEM_with_day_range_pts": 0.24,
+   "corr_IBoverMedianIB_with_day_range_pts": 0.51,
+   "corr_IBoverEM_with_extension_beyond_IB": -0.33,
+   "day_range_over_EM_by_third": {
+    "small IB": 0.8,
+    "mid IB": 0.96,
+    "big IB": 1.38
+   },
+   "extension_beyond_IB_as_pct_of_IB": {
+    "small IB": 93,
+    "mid IB": 52,
+    "big IB": 35
+   },
+   "share_days_range_over_1EM": {
+    "small IB": 28,
+    "mid IB": 42,
+    "big IB": 88
+   }
+  },
+  "2024-25": {
+   "days": 217,
+   "median_IB_over_EM": 0.59,
+   "corr_IBoverEM_with_day_range_pts": 0.23,
+   "corr_IBoverMedianIB_with_day_range_pts": 0.54,
+   "corr_IBoverEM_with_extension_beyond_IB": -0.33,
+   "day_range_over_EM_by_third": {
+    "small IB": 0.79,
+    "mid IB": 0.97,
+    "big IB": 1.54
+   },
+   "extension_beyond_IB_as_pct_of_IB": {
+    "small IB": 93,
+    "mid IB": 59,
+    "big IB": 37
+   },
+   "share_days_range_over_1EM": {
+    "small IB": 30,
+    "mid IB": 43,
+    "big IB": 86
+   }
+  },
+  "2026": {
+   "days": 119,
+   "median_IB_over_EM": 0.63,
+   "corr_IBoverEM_with_day_range_pts": 0.33,
+   "corr_IBoverMedianIB_with_day_range_pts": 0.52,
+   "corr_IBoverEM_with_extension_beyond_IB": -0.33,
+   "day_range_over_EM_by_third": {
+    "small IB": 0.85,
+    "mid IB": 0.93,
+    "big IB": 1.25
+   },
+   "extension_beyond_IB_as_pct_of_IB": {
+    "small IB": 79,
+    "mid IB": 46,
+    "big IB": 34
+   },
+   "share_days_range_over_1EM": {
+    "small IB": 20,
+    "mid IB": 44,
+    "big IB": 90
+   }
+  }
+ },
+ "T3 trade type by gamma regime (AMT levels)": {
+  "all": {
+   "above flip | reject": {
+    "n": 1125,
+    "real": -0.118,
+    "moved": -0.162,
+    "edge": 0.044
+   },
+   "above flip | breakgo": {
+    "n": 1144,
+    "real": -0.094,
+    "moved": -0.169,
+    "edge": 0.075
+   },
+   "below flip | reject": {
+    "n": 668,
+    "real": -0.12,
+    "moved": -0.138,
+    "edge": 0.018
+   },
+   "below flip | breakgo": {
+    "n": 689,
+    "real": -0.22,
+    "moved": -0.116,
+    "edge": -0.104
+   },
+   "positive GEX third | reject": {
+    "n": 509,
+    "real": -0.088,
+    "moved": -0.096,
+    "edge": 0.008
+   },
+   "positive GEX third | breakgo": {
+    "n": 503,
+    "real": -0.256,
+    "moved": -0.234,
+    "edge": -0.022
+   },
+   "negative GEX third | reject": {
+    "n": 648,
+    "real": -0.121,
+    "moved": -0.144,
+    "edge": 0.024
+   },
+   "negative GEX third | breakgo": {
+    "n": 679,
+    "real": -0.169,
+    "moved": -0.117,
+    "edge": -0.052
+   }
+  },
+  "2024-25": {
+   "above flip | reject": {
+    "n": 862,
+    "real": -0.117,
+    "moved": -0.162,
+    "edge": 0.045
+   },
+   "above flip | breakgo": {
+    "n": 853,
+    "real": -0.08,
+    "moved": -0.166,
+    "edge": 0.086
+   },
+   "below flip | reject": {
+    "n": 402,
+    "real": -0.163,
+    "moved": -0.18,
+    "edge": 0.018
+   },
+   "below flip | breakgo": {
+    "n": 423,
+    "real": -0.154,
+    "moved": -0.067,
+    "edge": -0.087
+   },
+   "positive GEX third | reject": {
+    "n": 365,
+    "real": -0.099,
+    "moved": -0.101,
+    "edge": 0.002
+   },
+   "positive GEX third | breakgo": {
+    "n": 347,
+    "real": -0.292,
+    "moved": -0.258,
+    "edge": -0.034
+   },
+   "negative GEX third | reject": {
+    "n": 396,
+    "real": -0.152,
+    "moved": -0.199,
+    "edge": 0.047
+   },
+   "negative GEX third | breakgo": {
+    "n": 424,
+    "real": -0.091,
+    "moved": -0.081,
+    "edge": -0.01
+   }
+  },
+  "2026": {
+   "above flip | reject": {
+    "n": 263,
+    "real": -0.12,
+    "moved": -0.162,
+    "edge": 0.043
+   },
+   "above flip | breakgo": {
+    "n": 291,
+    "real": -0.137,
+    "moved": -0.178,
+    "edge": 0.041
+   },
+   "below flip | reject": {
+    "n": 266,
+    "real": -0.055,
+    "moved": -0.074,
+    "edge": 0.019
+   },
+   "below flip | breakgo": {
+    "n": 266,
+    "real": -0.324,
+    "moved": -0.187,
+    "edge": -0.137
+   },
+   "positive GEX third | reject": {
+    "n": 144,
+    "real": -0.059,
+    "moved": -0.083,
+    "edge": 0.023
+   },
+   "positive GEX third | breakgo": {
+    "n": 156,
+    "real": -0.175,
+    "moved": -0.183,
+    "edge": 0.008
+   },
+   "negative GEX third | reject": {
+    "n": 252,
+    "real": -0.071,
+    "moved": -0.061,
+    "edge": -0.01
+   },
+   "negative GEX third | breakgo": {
+    "n": 255,
+    "real": -0.3,
+    "moved": -0.171,
+    "edge": -0.129
+   }
+  }
+ },
+ "T4a QQQ flow -> next NQ move": {
+  "all": {
+   "n": 9775,
+   "corr15": 0.003,
+   "corr30": -0.004,
+   "strong_buy_next30": -2.2,
+   "strong_sell_next30": -0.7,
+   "direction_right_30": 48.3,
+   "all_windows_next30": 0.2
+  },
+  "2024-25": {
+   "n": 6440,
+   "corr15": 0.005,
+   "corr30": -0.001,
+   "strong_buy_next30": 0.8,
+   "strong_sell_next30": 1.5,
+   "direction_right_30": 49.1,
+   "all_windows_next30": 0.3
+  },
+  "2026": {
+   "n": 3335,
+   "corr15": 0.0,
+   "corr30": -0.007,
+   "strong_buy_next30": -5.5,
+   "strong_sell_next30": -6.0,
+   "direction_right_30": 48.1,
+   "all_windows_next30": -0.1
+  }
+ },
+ "T4b new high / low: flow agrees vs diverges (positive = move continued)": {
+  "all": {
+   "agree": {
+    "n": 38,
+    "continue_next30_pts": -6.0,
+    "continue_next60_pts": -19.4,
+    "reversed_60": 57.9
+   },
+   "diverge": {
+    "n": 1185,
+    "continue_next30_pts": -0.5,
+    "continue_next60_pts": 1.1,
+    "reversed_60": 49.7
+   }
+  },
+  "2024-25": {
+   "agree": {
+    "n": 24,
+    "continue_next30_pts": -8.1,
+    "continue_next60_pts": -27.9,
+    "reversed_60": 62.5
+   },
+   "diverge": {
+    "n": 796,
+    "continue_next30_pts": 0.5,
+    "continue_next60_pts": 1.2,
+    "reversed_60": 51.8
+   }
+  },
+  "2026": {
+   "diverge": {
+    "n": 389,
+    "continue_next30_pts": -2.4,
+    "continue_next60_pts": 0.8,
+    "reversed_60": 45.5
+   }
+  }
+ }
+}

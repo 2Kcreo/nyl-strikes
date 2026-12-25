@@ -1,0 +1,44 @@
+{
+ "all": {
+  "flow weaker than usual for the move (divergence)": {
+   "n": 979,
+   "next30": -2.3,
+   "next60": -1.0,
+   "reversed_60": 49.4
+  },
+  "flow stronger than usual (agreement)": {
+   "n": 244,
+   "next30": 5.8,
+   "next60": 6.1,
+   "reversed_60": 52.0
+  }
+ },
+ "2024-25": {
+  "flow weaker than usual for the move (divergence)": {
+   "n": 641,
+   "next30": -2.3,
+   "next60": -3.5,
+   "reversed_60": 51.6
+  },
+  "flow stronger than usual (agreement)": {
+   "n": 179,
+   "next30": 9.3,
+   "next60": 14.2,
+   "reversed_60": 53.6
+  }
+ },
+ "2026": {
+  "flow weaker than usual for the move (divergence)": {
+   "n": 338,
+   "next30": -2.1,
+   "next60": 3.8,
+   "reversed_60": 45.3
+  },
+  "flow stronger than usual (agreement)": {
+   "n": 65,
+   "next30": -3.8,
+   "next60": -16.1,
+   "reversed_60": 47.7
+  }
+ }
+}
