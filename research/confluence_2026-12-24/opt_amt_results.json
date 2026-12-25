@@ -1,0 +1,638 @@
+{
+ "AMT | F0 every touch": {
+  "touches": 4999,
+  "real": {
+   "R": -0.135,
+   "turn15": 0.746,
+   "turn30": 0.492,
+   "tick": 0.111
+  },
+  "random": {
+   "R": -0.15,
+   "turn15": 0.745,
+   "turn30": 0.504,
+   "tick": 0.122
+  },
+  "ci_edge": {
+   "R": [
+    -0.029,
+    0.058
+   ],
+   "turn15": [
+    -0.011,
+    0.013
+   ],
+   "turn30": [
+    -0.027,
+    0.002
+   ],
+   "tick": [
+    -0.017,
+    -0.003
+   ]
+  },
+  "design_edge": {
+   "R": 0.027,
+   "turn15": -0.004,
+   "turn30": -0.025,
+   "tick": -0.013
+  },
+  "holdout_edge": {
+   "R": -0.012,
+   "turn15": 0.009,
+   "turn30": 0.015,
+   "tick": -0.006
+  },
+  "design_n": 3489,
+  "holdout_n": 1510,
+  "passed": {
+   "R": false,
+   "turn15": false,
+   "turn30": false,
+   "tick": false
+  }
+ },
+ "AMT | F1 stretched 50%+ EM": {
+  "touches": 763,
+  "real": {
+   "R": -0.15,
+   "turn15": 0.724,
+   "turn30": 0.473,
+   "tick": 0.206
+  },
+  "random": {
+   "R": -0.15,
+   "turn15": 0.733,
+   "turn30": 0.514,
+   "tick": 0.213
+  },
+  "ci_edge": {
+   "R": [
+    -0.113,
+    0.101
+   ],
+   "turn15": [
+    -0.04,
+    0.023
+   ],
+   "turn30": [
+    -0.077,
+    -0.002
+   ],
+   "tick": [
+    -0.025,
+    0.012
+   ]
+  },
+  "design_edge": {
+   "R": 0.016,
+   "turn15": -0.017,
+   "turn30": -0.044,
+   "tick": -0.015
+  },
+  "holdout_edge": {
+   "R": -0.043,
+   "turn15": 0.008,
+   "turn30": -0.035,
+   "tick": 0.01
+  },
+  "design_n": 555,
+  "holdout_n": 208,
+  "passed": {
+   "R": false,
+   "turn15": false,
+   "turn30": false,
+   "tick": false
+  }
+ },
+ "AMT | F2 stretched 75%+ EM": {
+  "touches": 347,
+  "real": {
+   "R": -0.187,
+   "turn15": 0.749,
+   "turn30": 0.487,
+   "tick": 0.251
+  },
+  "random": {
+   "R": -0.116,
+   "turn15": 0.758,
+   "turn30": 0.548,
+   "tick": 0.257
+  },
+  "ci_edge": {
+   "R": [
+    -0.196,
+    0.048
+   ],
+   "turn15": [
+    -0.054,
+    0.035
+   ],
+   "turn30": [
+    -0.11,
+    -0.009
+   ],
+   "tick": [
+    -0.043,
+    0.029
+   ]
+  },
+  "design_edge": {
+   "R": -0.124,
+   "turn15": -0.008,
+   "turn30": -0.076,
+   "tick": -0.025
+  },
+  "holdout_edge": {
+   "R": 0.079,
+   "turn15": -0.014,
+   "turn30": -0.025,
+   "tick": 0.046
+  },
+  "design_n": 257,
+  "holdout_n": 90,
+  "passed": {
+   "R": false,
+   "turn15": false,
+   "turn30": false,
+   "tick": false
+  }
+ },
+ "AMT | F3 near an EM band": {
+  "touches": 622,
+  "real": {
+   "R": -0.108,
+   "turn15": 0.729,
+   "turn30": 0.436,
+   "tick": 0.104
+  },
+  "random": {
+   "R": -0.133,
+   "turn15": 0.73,
+   "turn30": 0.477,
+   "tick": 0.122
+  },
+  "ci_edge": {
+   "R": [
+    -0.09,
+    0.126
+   ],
+   "turn15": [
+    -0.039,
+    0.037
+   ],
+   "turn30": [
+    -0.086,
+    0.002
+   ],
+   "tick": [
+    -0.042,
+    0.009
+   ]
+  },
+  "design_edge": {
+   "R": 0.022,
+   "turn15": 0.016,
+   "turn30": -0.043,
+   "tick": -0.011
+  },
+  "holdout_edge": {
+   "R": 0.046,
+   "turn15": -0.035,
+   "turn30": -0.003,
+   "tick": -0.033
+  },
+  "design_n": 493,
+  "holdout_n": 129,
+  "passed": {
+   "R": false,
+   "turn15": false,
+   "turn30": false,
+   "tick": false
+  }
+ },
+ "AMT | F4 above gamma flip": {
+  "touches": 2958,
+  "real": {
+   "R": -0.12,
+   "turn15": 0.715,
+   "turn30": 0.444,
+   "tick": 0.123
+  },
+  "random": {
+   "R": -0.148,
+   "turn15": 0.724,
+   "turn30": 0.47,
+   "tick": 0.134
+  },
+  "ci_edge": {
+   "R": [
+    -0.035,
+    0.096
+   ],
+   "turn15": [
+    -0.025,
+    0.008
+   ],
+   "turn30": [
+    -0.043,
+    -0.007
+   ],
+   "tick": [
+    -0.022,
+    -0.002
+   ]
+  },
+  "design_edge": {
+   "R": 0.051,
+   "turn15": -0.01,
+   "turn30": -0.038,
+   "tick": -0.014
+  },
+  "holdout_edge": {
+   "R": -0.045,
+   "turn15": -0.007,
+   "turn30": 0.009,
+   "tick": -0.005
+  },
+  "design_n": 2269,
+  "holdout_n": 689,
+  "passed": {
+   "R": false,
+   "turn15": false,
+   "turn30": false,
+   "tick": false
+  }
+ },
+ "AMT | F5 below gamma flip": {
+  "touches": 1998,
+  "real": {
+   "R": -0.159,
+   "turn15": 0.784,
+   "turn30": 0.547,
+   "tick": 0.097
+  },
+  "random": {
+   "R": -0.154,
+   "turn15": 0.774,
+   "turn30": 0.542,
+   "tick": 0.107
+  },
+  "ci_edge": {
+   "R": [
+    -0.084,
+    0.068
+   ],
+   "turn15": [
+    -0.005,
+    0.027
+   ],
+   "turn30": [
+    -0.018,
+    0.027
+   ],
+   "tick": [
+    -0.02,
+    0.001
+   ]
+  },
+  "design_edge": {
+   "R": -0.016,
+   "turn15": 0.001,
+   "turn30": -0.009,
+   "tick": -0.012
+  },
+  "holdout_edge": {
+   "R": 0.012,
+   "turn15": 0.022,
+   "turn30": 0.021,
+   "tick": -0.007
+  },
+  "design_n": 1185,
+  "holdout_n": 813,
+  "passed": {
+   "R": false,
+   "turn15": false,
+   "turn30": false,
+   "tick": false
+  }
+ },
+ "AMT | F6 positive-GEX day": {
+  "touches": 1407,
+  "real": {
+   "R": -0.111,
+   "turn15": 0.727,
+   "turn30": 0.446,
+   "tick": 0.134
+  },
+  "random": {
+   "R": -0.116,
+   "turn15": 0.744,
+   "turn30": 0.48,
+   "tick": 0.143
+  },
+  "ci_edge": {
+   "R": [
+    -0.071,
+    0.093
+   ],
+   "turn15": [
+    -0.041,
+    0.006
+   ],
+   "turn30": [
+    -0.065,
+    -0.004
+   ],
+   "tick": [
+    -0.025,
+    0.006
+   ]
+  },
+  "design_edge": {
+   "R": 0.015,
+   "turn15": -0.022,
+   "turn30": -0.051,
+   "tick": -0.015
+  },
+  "holdout_edge": {
+   "R": -0.014,
+   "turn15": -0.006,
+   "turn30": 0.004,
+   "tick": 0.003
+  },
+  "design_n": 1002,
+  "holdout_n": 405,
+  "passed": {
+   "R": false,
+   "turn15": false,
+   "turn30": false,
+   "tick": false
+  }
+ },
+ "AMT | F7 negative-GEX day": {
+  "touches": 1794,
+  "real": {
+   "R": -0.149,
+   "turn15": 0.766,
+   "turn30": 0.544,
+   "tick": 0.092
+  },
+  "random": {
+   "R": -0.158,
+   "turn15": 0.76,
+   "turn30": 0.529,
+   "tick": 0.106
+  },
+  "ci_edge": {
+   "R": [
+    -0.061,
+    0.077
+   ],
+   "turn15": [
+    -0.009,
+    0.024
+   ],
+   "turn30": [
+    -0.01,
+    0.038
+   ],
+   "tick": [
+    -0.024,
+    -0.003
+   ]
+  },
+  "design_edge": {
+   "R": 0.041,
+   "turn15": -0.003,
+   "turn30": 0.002,
+   "tick": -0.017
+  },
+  "holdout_edge": {
+   "R": -0.042,
+   "turn15": 0.02,
+   "turn30": 0.032,
+   "tick": -0.011
+  },
+  "design_n": 1075,
+  "holdout_n": 719,
+  "passed": {
+   "R": false,
+   "turn15": false,
+   "turn30": false,
+   "tick": false
+  }
+ },
+ "AMT | F8 no NYL zone on it (not fresh)": {
+  "touches": 2555,
+  "real": {
+   "R": -0.135,
+   "turn15": 0.741,
+   "turn30": 0.507,
+   "tick": 0.117
+  },
+  "random": {
+   "R": -0.144,
+   "turn15": 0.75,
+   "turn30": 0.519,
+   "tick": 0.116
+  },
+  "ci_edge": {
+   "R": [
+    -0.053,
+    0.075
+   ],
+   "turn15": [
+    -0.025,
+    0.006
+   ],
+   "turn30": [
+    -0.034,
+    0.008
+   ],
+   "tick": [
+    -0.011,
+    0.011
+   ]
+  },
+  "design_edge": {
+   "R": 0.004,
+   "turn15": -0.021,
+   "turn30": -0.047,
+   "tick": 0.001
+  },
+  "holdout_edge": {
+   "R": 0.019,
+   "turn15": 0.011,
+   "turn30": 0.045,
+   "tick": -0.001
+  },
+  "design_n": 1684,
+  "holdout_n": 871,
+  "passed": {
+   "R": false,
+   "turn15": false,
+   "turn30": false,
+   "tick": false
+  }
+ },
+ "AMT | F9 stretched + above flip": {
+  "touches": 395,
+  "real": {
+   "R": -0.15,
+   "turn15": 0.697,
+   "turn30": 0.452,
+   "tick": 0.193
+  },
+  "random": {
+   "R": -0.127,
+   "turn15": 0.7,
+   "turn30": 0.477,
+   "tick": 0.213
+  },
+  "ci_edge": {
+   "R": [
+    -0.15,
+    0.113
+   ],
+   "turn15": [
+    -0.045,
+    0.042
+   ],
+   "turn30": [
+    -0.073,
+    0.02
+   ],
+   "tick": [
+    -0.055,
+    0.009
+   ]
+  },
+  "design_edge": {
+   "R": 0.034,
+   "turn15": -0.018,
+   "turn30": -0.042,
+   "tick": -0.04
+  },
+  "holdout_edge": {
+   "R": -0.248,
+   "turn15": 0.035,
+   "turn30": 0.018,
+   "tick": 0.049
+  },
+  "design_n": 313,
+  "holdout_n": 82,
+  "passed": {
+   "R": false,
+   "turn15": false,
+   "turn30": false,
+   "tick": false
+  }
+ },
+ "AMT | F10 stretched + no NYL": {
+  "touches": 389,
+  "real": {
+   "R": -0.214,
+   "turn15": 0.741,
+   "turn30": 0.503,
+   "tick": 0.218
+  },
+  "random": {
+   "R": -0.13,
+   "turn15": 0.752,
+   "turn30": 0.541,
+   "tick": 0.213
+  },
+  "ci_edge": {
+   "R": [
+    -0.221,
+    0.055
+   ],
+   "turn15": [
+    -0.049,
+    0.023
+   ],
+   "turn30": [
+    -0.087,
+    0.01
+   ],
+   "tick": [
+    -0.022,
+    0.037
+   ]
+  },
+  "design_edge": {
+   "R": -0.07,
+   "turn15": -0.037,
+   "turn30": -0.073,
+   "tick": -0.004
+  },
+  "holdout_edge": {
+   "R": -0.122,
+   "turn15": 0.045,
+   "turn30": 0.035,
+   "tick": 0.024
+  },
+  "design_n": 276,
+  "holdout_n": 113,
+  "passed": {
+   "R": false,
+   "turn15": false,
+   "turn30": false,
+   "tick": false
+  }
+ },
+ "EM bands | F0 every touch": {
+  "touches": 963,
+  "real": {
+   "R": -0.296,
+   "turn15": 0.749,
+   "turn30": 0.491,
+   "tick": 0.127
+  },
+  "random": {
+   "R": -0.167,
+   "turn15": 0.739,
+   "turn30": 0.482,
+   "tick": 0.118
+  },
+  "ci_edge": {
+   "R": [
+    -0.218,
+    -0.037
+   ],
+   "turn15": [
+    -0.014,
+    0.034
+   ],
+   "turn30": [
+    -0.024,
+    0.04
+   ],
+   "tick": [
+    -0.01,
+    0.025
+   ]
+  },
+  "design_edge": {
+   "R": -0.116,
+   "turn15": 0.003,
+   "turn30": -0.002,
+   "tick": 0.008
+  },
+  "holdout_edge": {
+   "R": -0.156,
+   "turn15": 0.022,
+   "turn30": 0.026,
+   "tick": 0.01
+  },
+  "design_n": 655,
+  "holdout_n": 308,
+  "passed": {
+   "R": false,
+   "turn15": false,
+   "turn30": false,
+   "tick": false
+  }
+ }
+}
