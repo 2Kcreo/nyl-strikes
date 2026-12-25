@@ -105,7 +105,7 @@ public class StackedNq extends Study
       EM_ON = "emOn", EM_NEAR = "emNear", EM_LINES = "emLines", EM_MANUAL = "emManual",
       FOCUS = "focus", HIDE_IV1 = "hideIvSingles", ADD_Q5 = "addQ5";
   static final String FOCUS_ALL = "ALL", FOCUS_NDX = "NDX";
-  static final String PRESET = "preset", P_BEST = "BEST", P_FEW = "FEW", P_ALL = "ALL", P_CUSTOM = "CUSTOM", P_ONVP = "ONVP", P_MAIN = "MAIN", P_LVL = "LEVELS";
+  static final String PRESET = "preset", P_BEST = "BEST", P_FEW = "FEW", P_ALL = "ALL", P_CUSTOM = "CUSTOM", P_ONVP = "ONVP", P_MAIN = "MAIN", P_LVL = "LEVELS", P_AMT = "AMT";
   static final String LVL_COLOR = "lvlColor", ONVP_ADD = "onvpAdd", VP_COLOR = "vpColor", VP_ON = "vpOnHL", VP_3D = "vp3d", VP_7D = "vp7d";
   /** What each preset sets (keys not listed fall back to the Custom settings). */
   static final Map<String, Map<String, Object>> PRESETS = Map.of(
@@ -123,7 +123,12 @@ public class StackedNq extends Study
       P_MAIN, Map.ofEntries(Map.entry(FOCUS, FOCUS_NDX), Map.entry(ADD_Q5, true), Map.entry(HIDE_IV1, true), Map.entry(SINGLE_ON, true),
           Map.entry(NEAR_ON, false), Map.entry(NEAR_STACKS, 10), Map.entry(NEAR_SINGLES, 10), Map.entry(EM_ON, false), Map.entry(EM_NEAR, 50.0),
           Map.entry(NYL_LAYER, "12"), Map.entry(IV_LAYER, "12"), Map.entry(IV_MIN, 0), Map.entry(STACK_PTS, 5.0), Map.entry(MIN_STACK, 2),
-          Map.entry(ONVP_ADD, true), Map.entry(VP_ON, true), Map.entry(VP_3D, true), Map.entry(VP_7D, true)));
+          Map.entry(ONVP_ADD, true), Map.entry(VP_ON, true), Map.entry(VP_3D, true), Map.entry(VP_7D, true)),
+      // Dec 25: AMT levels that beat moved lines in the around-the-clock tests + the NYL options zones (same as Main, no VP nodes)
+      P_AMT, Map.ofEntries(Map.entry(FOCUS, FOCUS_NDX), Map.entry(ADD_Q5, true), Map.entry(HIDE_IV1, true), Map.entry(SINGLE_ON, true),
+          Map.entry(NEAR_ON, false), Map.entry(NEAR_STACKS, 10), Map.entry(NEAR_SINGLES, 10), Map.entry(EM_ON, false), Map.entry(EM_NEAR, 50.0),
+          Map.entry(NYL_LAYER, "12"), Map.entry(IV_LAYER, "12"), Map.entry(IV_MIN, 0), Map.entry(STACK_PTS, 5.0), Map.entry(MIN_STACK, 2),
+          Map.entry(ONVP_ADD, false)));
 
   /** Main preset only: 18:00-08:00 ET (by the chart's time, so replay works too) = Asia + London. Tested on NQ:
    *  options levels are random overnight, the overnight high/low is still forming, 7-day nodes add nothing;
@@ -268,6 +273,7 @@ public class StackedNq extends Study
     g.addRow(new DiscreteDescriptor(PRESET, "Levels to show", P_BEST, List.of(
         new NVP("Main: NDX strikes + QQQ layer 5, all zones, + Overnight + VP", P_MAIN),
         new NVP("Levels: liquidity (1-min swing highs / lows) + prior day RTH high / low", P_LVL),
+        new NVP("AMT + options: prior day / week high-low, POC, value area, overnight, VWAP bands + NYL option zones", P_AMT),
         new NVP("Best (tested): NDX strikes + QQQ layer 5, nearest 3, expected-move filter", P_BEST),
         new NVP("Fewest: NDX strikes only, nearest 2", P_FEW),
         new NVP("Everything: every NYL strike and IV wall, no filters", P_ALL),
@@ -1433,7 +1439,7 @@ public class StackedNq extends Study
   static String presetName(Settings s)
   {
     String p = s.getString(PRESET, P_BEST);
-    return P_LVL.equals(p) ? "Levels preset" : P_MAIN.equals(p) ? "Main preset" : P_ONVP.equals(p) ? "Overnight + VP preset" : P_FEW.equals(p) ? "Fewest preset" : P_ALL.equals(p) ? "Everything preset" : P_CUSTOM.equals(p) ? "Custom" : "Best preset";
+    return P_AMT.equals(p) ? "AMT + options preset" : P_LVL.equals(p) ? "Levels preset" : P_MAIN.equals(p) ? "Main preset" : P_ONVP.equals(p) ? "Overnight + VP preset" : P_FEW.equals(p) ? "Fewest preset" : P_ALL.equals(p) ? "Everything preset" : P_CUSTOM.equals(p) ? "Custom" : "Best preset";
   }
 
   private volatile double emPct = Double.NaN;      // from Box 1 ("EM 1.23%")
@@ -1582,6 +1588,204 @@ public class StackedNq extends Study
     vpStatus = "Overnight + VP: " + out.size() + " levels" + miss;
     vpKey = key; vpCache = out;
     return out;
+  }
+
+  // ---- AMT + options preset (Dec 25 around-the-clock tests, 432 days, vs the same levels moved 15-60 pts) ----
+  // Passed in both 2024-25 and 2026: prior day RTH high / low (reclaim), prior week high / low (rejection), VWAP from 18:00
+  // (rejection, London). Reaction spots: overnight high / low, prior day POC + value area, VWAP +/-2 sd, 10-day POC / LVN.
+  // All built from real 1-minute bars only; volume profile rows are 2 pts (8 ticks). Delta-profile rows are not drawn:
+  // the SDK bars carry no bid / ask volume, and an estimated delta is not what was tested.
+  private static final Map<String, Object[]> AMT_SHARED = new java.util.concurrent.ConcurrentHashMap<>();   // session -> {sessions loaded, levels, status}
+  private volatile String amtStatus = "", amtSession = "", amtKey = null;
+  private volatile List<Level> amtCache = new ArrayList<>();
+  private volatile long[] vwT = new long[0];
+  private volatile double[] vwV = new double[0], vwS = new double[0];
+  private volatile double amtOpen = Double.NaN, amtLast = Double.NaN;
+
+  private String amtStretch()
+  {
+    double em = emPts, o = amtOpen, l = amtLast;
+    if (Double.isNaN(em) || !(em > 0)) return "Stretch: needs the expected move from NYL Box 1";
+    if (Double.isNaN(o) || Double.isNaN(l)) return "Stretch: starts at the 9:30 open";
+    int pct = (int) Math.round(100.0 * Math.abs(l - o) / em);
+    return "Stretch: " + pct + "% of the expected move " + (l >= o ? "above" : "below") + " the 9:30 open"
+        + (pct >= 75 ? "  ·  stretched: a touch out here is more often the day's high / low" : pct >= 50 ? "  ·  extended" : "");
+  }
+
+  static double[] pocVa(Map<Integer, Double> m)
+  {
+    if (m == null || m.isEmpty()) return null;
+    int kmin = java.util.Collections.min(m.keySet()), kmax = java.util.Collections.max(m.keySet()), n = kmax - kmin + 1;
+    if (n > 20000) return null;
+    double[] v = new double[n]; double tot = 0;
+    for (Map.Entry<Integer, Double> e : m.entrySet()) { v[e.getKey() - kmin] = e.getValue(); tot += e.getValue(); }
+    int i0 = 0; for (int i = 1; i < n; i++) if (v[i] > v[i0]) i0 = i;
+    int lo = i0, hi = i0; double acc = v[i0];
+    while (acc < 0.7 * tot) {
+      double up = hi + 1 < n ? v[hi + 1] : -1, dn = lo > 0 ? v[lo - 1] : -1;
+      if (up < 0 && dn < 0) break;
+      if (up >= dn) { hi++; acc += up; } else { lo--; acc += dn; }
+    }
+    return new double[] {(kmin + i0) * 2.0 + 1.0, (kmin + hi) * 2.0 + 2.0, (kmin + lo) * 2.0};
+  }
+
+  private List<Level> amtLevels(DataContext ctx)
+  {
+    DataSeries ds = pairingSeries(ctx);
+    if (ds == null || ds.size() < 200) { amtStatus = "AMT: no 1-minute data yet"; return new ArrayList<>(); }
+    long asOf = chartTime(ctx);
+    if (!ctx.isReplayMode()) asOf = Math.min(asOf, System.currentTimeMillis());
+    boolean true1m = ds != ctx.getDataSeries() || isOneMinuteChart(ctx);
+    LocalDate cur = sessionOf(asOf - 1);
+    int end = barAt(ds, asOf);
+    ZonedDateTime zn = Instant.ofEpochMilli(asOf).atZone(ET);
+    int mNow = zn.getHour() * 60 + zn.getMinute();
+    amtSession = mNow >= 18 * 60 || mNow < 2 * 60 ? "Asia: breaks tend to keep going - break-and-go at prior day high / low; fades are weakest"
+        : mNow < 8 * 60 ? "London: best session for fades - reclaim at prior day high / low, rejection at prior week high / low and VWAP"
+        : mNow < 9 * 60 + 30 ? "NY pre-market: rejections tested worst here - wait for the open"
+        : mNow < 12 * 60 ? "NY morning: rejection at prior week high / low; reclaim at prior day high / low"
+        : mNow < 16 * 60 ? "NY afternoon: reclaim at prior day VAH / VAL; reactions at prior day POC and VWAP +/-2 sd"
+        : "After 4 pm: not tested";
+    String key = cur + "|" + end + "|" + ds.size() + "|" + true1m;
+    if (key.equals(amtKey)) return amtCache;
+    if (!true1m) {
+      Object[] sh = AMT_SHARED.get(cur.toString());
+      if (sh == null) { amtStatus = "AMT: waiting for 1-minute data (MotiveWave is still loading it, or open a 1-minute chart)"; return new ArrayList<>(); }
+      @SuppressWarnings("unchecked") List<Level> got = (List<Level>) sh[1];
+      amtStatus = (String) sh[2] + " · shared from the 1-minute chart"; amtKey = key; amtCache = got; return got;
+    }
+    long open930 = ZonedDateTime.of(cur, java.time.LocalTime.of(9, 30), ET).toInstant().toEpochMilli();
+    TreeMap<LocalDate, Map<Integer, Double>> rthProf = new TreeMap<>(), fullProf = new TreeMap<>();
+    TreeMap<LocalDate, double[]> hl = new TreeMap<>();       // {rthHi, rthLo, fullHi, fullLo, onHi, onLo}
+    TreeMap<LocalDate, Long> firstBar = new TreeMap<>();
+    List<double[]> vw = new ArrayList<>();                   // {t, tp, vol} of the current session, newest first
+    double onH = -1e18, onL = 1e18, o930 = Double.NaN, lastC = Double.NaN;
+    for (int i = Math.max(0, end); i >= 0; i--) {
+      long t = ds.getStartTime(i);
+      if (t >= asOf) continue;
+      LocalDate sd = sessionOf(t);
+      double h = ds.getHigh(i), l = ds.getLow(i), c = ds.getClose(i), v = ds.getVolume(i);
+      if (!(h >= l)) continue;
+      if (sd.equals(cur)) {
+        if (Double.isNaN(lastC)) lastC = c;
+        vw.add(new double[] {t, (h + l + c) / 3.0, v > 0 ? v : 1});
+        long te = ds.getEndTime(i) > 0 ? ds.getEndTime(i) : t + 60_000L;
+        if (te <= open930) { onH = Math.max(onH, h); onL = Math.min(onL, l); }
+        if (t >= open930) o930 = ds.getOpen(i);              // walking backwards: ends on the first bar at / after 9:30
+        continue;
+      }
+      if (!hl.containsKey(sd) && hl.size() >= 13) break;
+      firstBar.put(sd, t);
+      double[] x = hl.computeIfAbsent(sd, k -> new double[] {-1e18, 1e18, -1e18, 1e18, -1e18, 1e18});
+      x[2] = Math.max(x[2], h); x[3] = Math.min(x[3], l);
+      ZonedDateTime z = Instant.ofEpochMilli(t).atZone(ET); int m = z.getHour() * 60 + z.getMinute();
+      boolean rth = m >= 9 * 60 + 30 && m < 16 * 60 && z.toLocalDate().equals(sd);
+      if (rth) { x[0] = Math.max(x[0], h); x[1] = Math.min(x[1], l); }
+      else if (!z.toLocalDate().equals(sd) || m < 9 * 60 + 30) { x[4] = Math.max(x[4], h); x[5] = Math.min(x[5], l); }
+      if (!(v > 0)) continue;
+      int k0 = (int) Math.floor(l / 2.0), k1 = (int) Math.floor(h / 2.0); double share = v / (k1 - k0 + 1);
+      Map<Integer, Double> fm_ = fullProf.computeIfAbsent(sd, k -> new HashMap<>());
+      for (int k = k0; k <= k1; k++) fm_.merge(k, share, Double::sum);
+      if (rth) { Map<Integer, Double> rm = rthProf.computeIfAbsent(sd, k -> new HashMap<>()); for (int k = k0; k <= k1; k++) rm.merge(k, share, Double::sum); }
+    }
+    // VWAP from the 18:00 open of this session, with volume-weighted standard deviation
+    int nv = vw.size(); long[] T = new long[nv]; double[] V1 = new double[nv], S1 = new double[nv];
+    double cw = 0, cp = 0, cpp = 0;
+    for (int j = 0; j < nv; j++) {
+      double[] e = vw.get(nv - 1 - j); cw += e[2]; cp += e[2] * e[1]; cpp += e[2] * e[1] * e[1];
+      T[j] = (long) e[0]; V1[j] = cp / cw; S1[j] = Math.sqrt(Math.max(0, cpp / cw - V1[j] * V1[j]));
+    }
+    vwT = T; vwV = V1; vwS = S1; amtOpen = asOf >= open930 ? o930 : Double.NaN; amtLast = lastC;
+    // a half-loaded oldest session is dropped (its profile / high-low would depend on how much history loaded)
+    if (!hl.isEmpty()) {
+      LocalDate old = hl.firstKey();
+      long start = ZonedDateTime.of(old.minusDays(1), java.time.LocalTime.of(18, 0), ET).toInstant().toEpochMilli();
+      if (old.getDayOfWeek() == java.time.DayOfWeek.MONDAY) start = ZonedDateTime.of(old.minusDays(1), java.time.LocalTime.of(18, 0), ET).toInstant().toEpochMilli();
+      if (firstBar.get(old) - start > 30 * 60_000L) { hl.remove(old); rthProf.remove(old); fullProf.remove(old); }
+    }
+    List<double[]> pts = new ArrayList<>(); List<String> names = new ArrayList<>();
+    String miss = "";
+    LocalDate pd = null;
+    for (LocalDate d2 : hl.descendingKeySet()) if (hl.get(d2)[0] > -1e17) { pd = d2; break; }
+    if (pd != null) {
+      double[] x = hl.get(pd);
+      pts.add(new double[] {x[0]}); names.add("PDH"); pts.add(new double[] {x[1]}); names.add("PDL");
+      double[] pv = pocVa(rthProf.get(pd));
+      if (pv != null) { pts.add(new double[] {pv[0]}); names.add("pd POC"); pts.add(new double[] {pv[1]}); names.add("pd VAH"); pts.add(new double[] {pv[2]}); names.add("pd VAL"); }
+    } else miss += " · no prior day yet";
+    // overnight high / low: today's from 9:30; before 9:30 yesterday's (today's is still forming)
+    if (asOf >= open930 && onH > -1e17) { pts.add(new double[] {onH}); names.add("ON high"); pts.add(new double[] {onL}); names.add("ON low"); }
+    else if (asOf < open930 && pd != null && hl.get(pd)[4] > -1e17) { pts.add(new double[] {hl.get(pd)[4]}); names.add("yest ON high"); pts.add(new double[] {hl.get(pd)[5]}); names.add("yest ON low"); }
+    // prior week high / low (full sessions of the calendar week before this one); needs that whole week loaded
+    java.time.temporal.WeekFields wf = java.time.temporal.WeekFields.ISO;
+    LocalDate pwDay = cur.minusDays(7); int wk = pwDay.get(wf.weekOfWeekBasedYear()), wy = pwDay.get(wf.weekBasedYear());
+    LocalDate pwMon = pwDay.with(java.time.DayOfWeek.MONDAY);
+    double wH = -1e18, wL = 1e18; int wn = 0;
+    for (Map.Entry<LocalDate, double[]> e : hl.entrySet()) {
+      LocalDate d2 = e.getKey();
+      if (d2.get(wf.weekOfWeekBasedYear()) == wk && d2.get(wf.weekBasedYear()) == wy) { wH = Math.max(wH, e.getValue()[2]); wL = Math.min(wL, e.getValue()[3]); wn++; }
+    }
+    boolean wkFull = wn > 0 && !hl.isEmpty() && !hl.firstKey().isAfter(pwMon.plusDays(1));
+    if (wkFull) { pts.add(new double[] {wH}); names.add("PWH"); pts.add(new double[] {wL}); names.add("PWL"); }
+    else miss += " · prior week high / low needs more 1-min history (" + hl.size() + " days loaded)";
+    // 10-day composite (full sessions): POC + low-volume nodes
+    List<Map<Integer, Double>> days = new ArrayList<>();
+    for (LocalDate d2 : fullProf.descendingKeySet()) if (hl.containsKey(d2)) days.add(fullProf.get(d2));
+    if (days.size() >= 10) {
+      Map<Integer, Double> comp = sum(days.subList(0, 10));
+      double[] pv = pocVa(comp);
+      if (pv != null) { pts.add(new double[] {pv[0]}); names.add("10D POC"); }
+      List<double[]> np = new ArrayList<>(); List<String> nn = new ArrayList<>();
+      addNodes(comp, "10D", np, nn);
+      for (int i = 0; i < np.size(); i++) if (nn.get(i).contains("LVN")) { pts.add(np.get(i)); names.add(nn.get(i)); }
+    } else miss += " · 10-day POC / LVN needs 10 full days (" + days.size() + " loaded)";
+    Integer[] idx = new Integer[pts.size()];
+    for (int i = 0; i < idx.length; i++) idx[i] = i;
+    java.util.Arrays.sort(idx, (a, b2) -> Double.compare(pts.get(a)[0], pts.get(b2)[0]));
+    List<Level> out = new ArrayList<>();
+    for (int i = 0; i < idx.length; i++) {
+      double pr = pts.get(idx[i])[0]; String nm = names.get(idx[i]);
+      Level prev = out.isEmpty() ? null : out.get(out.size() - 1);
+      if (prev != null && pr - prev.price <= 1.0) { out.set(out.size() - 1, new Level(prev.price, 10, 1, prev.text + " + " + nm, false)); continue; }
+      out.add(new Level(pr, 10, 1, nm, false));
+    }
+    amtStatus = "AMT: " + out.size() + " levels" + (pd != null ? " (prior day " + pd + ")" : "") + " + VWAP from 18:00" + miss;
+    Object[] sh = AMT_SHARED.get(cur.toString());
+    if (sh == null || (int) sh[0] <= hl.size()) AMT_SHARED.put(cur.toString(), new Object[] {hl.size(), out, amtStatus});
+    else { @SuppressWarnings("unchecked") List<Level> got = (List<Level>) sh[1]; out = got; amtStatus = (String) sh[2] + " · shared from the chart with the most 1-min data"; }
+    amtKey = key; amtCache = out;
+    return out;
+  }
+
+  /** VWAP from the 18:00 open (solid) with +/-1 sd (faint) and +/-2 sd (dashed) bands. */
+  private void drawVwap(Graphics2D g, DrawContext dc, Settings s)
+  {
+    long[] T = vwT; double[] V1 = vwV, S1 = vwS;
+    if (T.length < 2 || V1.length != T.length || S1.length != T.length) return;
+    Rectangle b = dc.getBounds();
+    Color c = s.getColor(LVL_COLOR) != null ? s.getColor(LVL_COLOR) : new Color(232, 176, 75);
+    Stroke old = g.getStroke(); java.awt.Shape clip = g.getClip();
+    g.setClip(b);
+    double[] ks = {0, 1, -1, 2, -2};
+    for (double k : ks) {
+      java.awt.geom.Path2D.Double path = new java.awt.geom.Path2D.Double(); boolean started = false;
+      for (int j = (k == 0 ? 0 : Math.min(60, T.length - 1)); j < T.length; j++) {
+        int x = dc.translateTime(T[j]);
+        if (x < b.x - 50 || x > b.x + b.width + 50) { continue; }
+        int y = dc.translateValue(V1[j] + k * S1[j]);
+        if (!started) { path.moveTo(x, y); started = true; } else path.lineTo(x, y);
+      }
+      if (!started) continue;
+      g.setColor(withFade(c, k == 0 ? 0 : Math.abs(k) == 1 ? 55 : 25));
+      g.setStroke(k == 0 ? new BasicStroke(1.6f) : Math.abs(k) == 2 ? new BasicStroke(1.1f, BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER, 10f, new float[] {5f, 4f}, 0f) : new BasicStroke(1f));
+      g.draw(path);
+    }
+    FontMetrics fm = g.getFontMetrics(); int j = T.length - 1; int x = Math.min(b.x + b.width - 60, dc.translateTime(T[j]) + 4);
+    g.setColor(c);
+    g.drawString("VWAP", x, dc.translateValue(V1[j]) - 2);
+    g.drawString("+2 sd", x, dc.translateValue(V1[j] + 2 * S1[j]) - 2);
+    g.drawString("-2 sd", x, dc.translateValue(V1[j] - 2 * S1[j]) + fm.getAscent());
+    g.setStroke(old); g.setClip(clip);
   }
 
   // ---- Levels preset (Dec 24 tests on NQ: the only level types that beat random lines) ----
@@ -1932,6 +2136,9 @@ public class StackedNq extends Study
       boolean lvlMode = P_LVL.equals(s.getString(PRESET, P_BEST));
       boolean onvp = P_ONVP.equals(s.getString(PRESET, P_BEST)) || night || lvlMode;
       List<Level> lvls = onvp ? new ArrayList<>() : new ArrayList<>(nearest(emFilter(levels(ins, s), last, s), last, s));
+      boolean amtMode = P_AMT.equals(s.getString(PRESET, P_BEST));
+      if (amtMode && Double.isNaN(r)) lvls.clear();
+      if (amtMode) lvls.addAll(amtLevels(ctx));
       if (lvlMode) lvls.addAll(liqLevels(ctx));
       else if (onvp || pB(s, ONVP_ADD, false)) lvls.addAll(vpLevels(ctx, s));
       if (s.getBoolean(SHOW_INFO, true)) {
@@ -1952,7 +2159,14 @@ public class StackedNq extends Study
           y0 += fm.getHeight();
           g.drawString(ns, b.x + b.width - fm.stringWidth(ns) - 8, y0);
         }
-        if (lvlMode && !lvlStatus.isEmpty()) {
+        if (amtMode) {
+          for (String ln : new String[] {amtStatus, amtStretch(), amtSession}) {
+            if (ln == null || ln.isEmpty()) continue;
+            y0 += fm.getHeight();
+            g.drawString(ln, b.x + b.width - fm.stringWidth(ln) - 8, y0);
+          }
+        }
+        else if (lvlMode && !lvlStatus.isEmpty()) {
           y0 += fm.getHeight();
           g.drawString(lvlStatus, b.x + b.width - fm.stringWidth(lvlStatus) - 8, y0);
         }
@@ -1962,7 +2176,8 @@ public class StackedNq extends Study
         }
       }
       if (hasData && false) drawFlowMarks(g, dc, ds, fm);
-      if (!hasData || (Double.isNaN(r) && !onvp)) return;
+      if (!hasData || (Double.isNaN(r) && !onvp && !amtMode)) return;
+      if (amtMode) drawVwap(g, dc, s);
 
       boolean ladder = s.getBoolean(LADDER, true) && !Double.isNaN(r);
       double step = Math.max(0.5, 1.0);
