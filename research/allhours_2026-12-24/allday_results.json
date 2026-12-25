@@ -1,0 +1,420 @@
+{
+ "days": 451,
+ "period": [
+  "2024-11-01",
+  "2026-07-31"
+ ],
+ "results": {
+  "Liquidity reclaim": {
+   "all hours": {
+    "trades": 5552,
+    "per_day": 12.31,
+    "win": 37.3,
+    "meanR": -0.069,
+    "randomR": -0.092,
+    "edge": 0.023,
+    "ci": [
+     -0.006,
+     0.055
+    ],
+    "usd_trade": -21.5,
+    "usd_day": -264.6,
+    "max_dd": 126200.0
+   },
+   "design (2024-25)": {
+    "trades": 3590,
+    "per_day": 7.96,
+    "win": 38.1,
+    "meanR": -0.072,
+    "randomR": -0.088,
+    "edge": 0.017,
+    "ci": [
+     -0.019,
+     0.056
+    ],
+    "usd_trade": -22.6,
+    "usd_day": -179.7,
+    "max_dd": 92185.0
+   },
+   "holdout (2026)": {
+    "trades": 1962,
+    "per_day": 4.35,
+    "win": 35.7,
+    "meanR": -0.064,
+    "randomR": -0.099,
+    "edge": 0.035,
+    "ci": [
+     -0.021,
+     0.091
+    ],
+    "usd_trade": -19.5,
+    "usd_day": -84.9,
+    "max_dd": 44950.0
+   },
+   "Asia 18:00-02:00": {
+    "trades": 1511,
+    "per_day": 3.35,
+    "win": 38.6,
+    "meanR": -0.065,
+    "randomR": -0.112,
+    "edge": 0.047,
+    "ci": [
+     -0.006,
+     0.095
+    ],
+    "usd_trade": -19.1,
+    "usd_day": -64.0,
+    "max_dd": 35225.0
+   },
+   "London 02:00-08:00": {
+    "trades": 1834,
+    "per_day": 4.07,
+    "win": 36.5,
+    "meanR": -0.121,
+    "randomR": -0.112,
+    "edge": -0.009,
+    "ci": [
+     -0.059,
+     0.039
+    ],
+    "usd_trade": -38.2,
+    "usd_day": -155.3,
+    "max_dd": 71545.0
+   },
+   "Pre-NY 08:00-09:30": {
+    "trades": 467,
+    "per_day": 1.04,
+    "win": 32.3,
+    "meanR": -0.172,
+    "randomR": -0.157,
+    "edge": -0.016,
+    "ci": [
+     -0.131,
+     0.096
+    ],
+    "usd_trade": -59.6,
+    "usd_day": -61.7,
+    "max_dd": 30730.0
+   },
+   "NY AM 09:30-12:00": {
+    "trades": 678,
+    "per_day": 1.5,
+    "win": 35.3,
+    "meanR": -0.045,
+    "randomR": -0.075,
+    "edge": 0.03,
+    "ci": [
+     -0.088,
+     0.14
+    ],
+    "usd_trade": -19.6,
+    "usd_day": -29.5,
+    "max_dd": 27205.0
+   },
+   "NY PM 12:00-16:00": {
+    "trades": 961,
+    "per_day": 2.13,
+    "win": 40.5,
+    "meanR": 0.06,
+    "randomR": -0.009,
+    "edge": 0.069,
+    "ci": [
+     -0.015,
+     0.151
+    ],
+    "usd_trade": 27.0,
+    "usd_day": 57.5,
+    "max_dd": 9630.0
+   },
+   "After 16:00-17:00": {
+    "trades": 101,
+    "per_day": 0.22,
+    "win": 36.6,
+    "meanR": -0.1,
+    "randomR": -0.113,
+    "edge": 0.013,
+    "ci": [
+     -0.139,
+     0.172
+    ],
+    "usd_trade": -52.2,
+    "usd_day": -11.7,
+    "max_dd": 8540.0
+   }
+  },
+  "Prior RTH high/low": {
+   "all hours": {
+    "trades": 427,
+    "per_day": 0.95,
+    "win": 32.6,
+    "meanR": -0.149,
+    "randomR": -0.229,
+    "edge": 0.08,
+    "ci": [
+     -0.04,
+     0.193
+    ],
+    "usd_trade": -33.9,
+    "usd_day": -32.1,
+    "max_dd": 15405.0
+   },
+   "design (2024-25)": {
+    "trades": 276,
+    "per_day": 0.61,
+    "win": 36.6,
+    "meanR": -0.057,
+    "randomR": -0.242,
+    "edge": 0.184,
+    "ci": [
+     0.041,
+     0.344
+    ],
+    "usd_trade": -21.0,
+    "usd_day": -12.8,
+    "max_dd": 7370.0
+   },
+   "holdout (2026)": {
+    "trades": 151,
+    "per_day": 0.33,
+    "win": 25.2,
+    "meanR": -0.315,
+    "randomR": -0.205,
+    "edge": -0.111,
+    "ci": [
+     -0.279,
+     0.113
+    ],
+    "usd_trade": -57.6,
+    "usd_day": -19.3,
+    "max_dd": 10455.0
+   },
+   "Asia 18:00-02:00": {
+    "trades": 147,
+    "per_day": 0.33,
+    "win": 29.3,
+    "meanR": -0.294,
+    "randomR": -0.233,
+    "edge": -0.061,
+    "ci": [
+     -0.262,
+     0.127
+    ],
+    "usd_trade": -37.2,
+    "usd_day": -12.1,
+    "max_dd": 6945.0
+   },
+   "London 02:00-08:00": {
+    "trades": 69,
+    "per_day": 0.15,
+    "win": 36.2,
+    "meanR": 0.018,
+    "randomR": -0.283,
+    "edge": 0.301,
+    "ci": [
+     0.007,
+     0.594
+    ],
+    "usd_trade": -13.2,
+    "usd_day": -2.0,
+    "max_dd": 3140.0
+   },
+   "Pre-NY 08:00-09:30": {
+    "trades": 36,
+    "per_day": 0.08,
+    "win": 33.3,
+    "meanR": -0.179,
+    "randomR": -0.431,
+    "edge": 0.253,
+    "ci": [
+     -0.121,
+     0.603
+    ],
+    "usd_trade": -36.8,
+    "usd_day": -2.9,
+    "max_dd": 2890.0
+   },
+   "NY AM 09:30-12:00": {
+    "trades": 77,
+    "per_day": 0.17,
+    "win": 39.0,
+    "meanR": 0.076,
+    "randomR": -0.229,
+    "edge": 0.306,
+    "ci": [
+     0.02,
+     0.609
+    ],
+    "usd_trade": 6.2,
+    "usd_day": 1.1,
+    "max_dd": 2545.0
+   },
+   "NY PM 12:00-16:00": {
+    "trades": 31,
+    "per_day": 0.07,
+    "win": 32.3,
+    "meanR": -0.14,
+    "randomR": -0.202,
+    "edge": 0.061,
+    "ci": [
+     -0.366,
+     0.484
+    ],
+    "usd_trade": -32.7,
+    "usd_day": -2.3,
+    "max_dd": 2040.0
+   },
+   "After 16:00-17:00": {
+    "trades": 67,
+    "per_day": 0.15,
+    "win": 28.4,
+    "meanR": -0.248,
+    "randomR": -0.124,
+    "edge": -0.123,
+    "ci": [
+     -0.422,
+     0.163
+    ],
+    "usd_trade": -93.2,
+    "usd_day": -13.8,
+    "max_dd": 6805.0
+   }
+  },
+  "BOTH": {
+   "all hours": {
+    "trades": 5979,
+    "per_day": 13.26,
+    "win": 36.9,
+    "meanR": -0.075,
+    "randomR": -0.102,
+    "edge": 0.028,
+    "ci": [
+     -0.009,
+     0.054
+    ],
+    "usd_trade": -22.4,
+    "usd_day": -296.7,
+    "max_dd": 140600.0
+   },
+   "design (2024-25)": {
+    "trades": 3866,
+    "per_day": 8.57,
+    "win": 38.0,
+    "meanR": -0.071,
+    "randomR": -0.1,
+    "edge": 0.029,
+    "ci": [
+     -0.007,
+     0.07
+    ],
+    "usd_trade": -22.5,
+    "usd_day": -192.5,
+    "max_dd": 96605.0
+   },
+   "holdout (2026)": {
+    "trades": 2113,
+    "per_day": 4.69,
+    "win": 35.0,
+    "meanR": -0.082,
+    "randomR": -0.107,
+    "edge": 0.025,
+    "ci": [
+     -0.026,
+     0.075
+    ],
+    "usd_trade": -22.2,
+    "usd_day": -104.2,
+    "max_dd": 53460.0
+   },
+   "Asia 18:00-02:00": {
+    "trades": 1658,
+    "per_day": 3.68,
+    "win": 37.8,
+    "meanR": -0.085,
+    "randomR": -0.126,
+    "edge": 0.04,
+    "ci": [
+     -0.005,
+     0.095
+    ],
+    "usd_trade": -20.7,
+    "usd_day": -76.1,
+    "max_dd": 40575.0
+   },
+   "London 02:00-08:00": {
+    "trades": 1903,
+    "per_day": 4.22,
+    "win": 36.5,
+    "meanR": -0.116,
+    "randomR": -0.118,
+    "edge": 0.002,
+    "ci": [
+     -0.049,
+     0.054
+    ],
+    "usd_trade": -37.3,
+    "usd_day": -157.3,
+    "max_dd": 72455.0
+   },
+   "Pre-NY 08:00-09:30": {
+    "trades": 503,
+    "per_day": 1.12,
+    "win": 32.4,
+    "meanR": -0.173,
+    "randomR": -0.17,
+    "edge": -0.003,
+    "ci": [
+     -0.111,
+     0.111
+    ],
+    "usd_trade": -58.0,
+    "usd_day": -64.6,
+    "max_dd": 32055.0
+   },
+   "NY AM 09:30-12:00": {
+    "trades": 755,
+    "per_day": 1.67,
+    "win": 35.6,
+    "meanR": -0.032,
+    "randomR": -0.088,
+    "edge": 0.055,
+    "ci": [
+     -0.056,
+     0.156
+    ],
+    "usd_trade": -17.0,
+    "usd_day": -28.4,
+    "max_dd": 24690.0
+   },
+   "NY PM 12:00-16:00": {
+    "trades": 992,
+    "per_day": 2.2,
+    "win": 40.2,
+    "meanR": 0.054,
+    "randomR": -0.016,
+    "edge": 0.069,
+    "ci": [
+     -0.009,
+     0.148
+    ],
+    "usd_trade": 25.1,
+    "usd_day": 55.3,
+    "max_dd": 9430.0
+   },
+   "After 16:00-17:00": {
+    "trades": 168,
+    "per_day": 0.37,
+    "win": 33.3,
+    "meanR": -0.159,
+    "randomR": -0.118,
+    "edge": -0.041,
+    "ci": [
+     -0.194,
+     0.105
+    ],
+    "usd_trade": -68.6,
+    "usd_day": -25.5,
+    "max_dd": 13795.0
+   }
+  }
+ }
+}
