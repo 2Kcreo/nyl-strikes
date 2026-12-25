@@ -1,0 +1,176 @@
+{
+ "reject | alone (0 other types)": {
+  "all": [
+   -0.104,
+   1393,
+   32.2
+  ],
+  "design": [
+   -0.12,
+   978,
+   31.9
+  ],
+  "holdout": [
+   -0.067,
+   415,
+   33.0
+  ]
+ },
+ "reject | 1 other type": {
+  "all": [
+   -0.121,
+   378,
+   32.0
+  ],
+  "design": [
+   -0.121,
+   272,
+   32.4
+  ],
+  "holdout": [
+   -0.118,
+   106,
+   31.1
+  ]
+ },
+ "reject | 2+ other types": {
+  "all": [
+   -0.592,
+   36,
+   16.7
+  ],
+  "design": [
+   -0.622,
+   25,
+   16.0
+  ],
+  "holdout": [
+   -0.525,
+   11,
+   18.2
+  ]
+ },
+ "reject | confluence minus alone": {
+  "diff": -0.057,
+  "ci": [
+   -0.227,
+   0.107
+  ]
+ },
+ "reclaim | alone (0 other types)": {
+  "all": [
+   -0.089,
+   418,
+   33.5
+  ],
+  "design": [
+   -0.101,
+   339,
+   33.6
+  ],
+  "holdout": [
+   -0.04,
+   79,
+   32.9
+  ]
+ },
+ "reclaim | 1 other type": {
+  "all": [
+   -0.049,
+   110,
+   34.5
+  ],
+  "design": [
+   0.069,
+   91,
+   37.4
+  ],
+  "holdout": [
+   -0.618,
+   19,
+   21.1
+  ]
+ },
+ "reclaim | 2+ other types": {
+  "all": [
+   0.625,
+   10,
+   50.0
+  ],
+  "design": [
+   1.984,
+   4,
+   100.0
+  ],
+  "holdout": [
+   -0.281,
+   6,
+   16.7
+  ]
+ },
+ "reclaim | confluence minus alone": {
+  "diff": 0.096,
+  "ci": [
+   -0.207,
+   0.37
+  ]
+ },
+ "breakgo | alone (0 other types)": {
+  "all": [
+   -0.17,
+   1451,
+   29.6
+  ],
+  "design": [
+   -0.141,
+   1015,
+   30.6
+  ],
+  "holdout": [
+   -0.238,
+   436,
+   27.3
+  ]
+ },
+ "breakgo | 1 other type": {
+  "all": [
+   -0.026,
+   370,
+   34.3
+  ],
+  "design": [
+   0.033,
+   256,
+   36.3
+  ],
+  "holdout": [
+   -0.157,
+   114,
+   29.8
+  ]
+ },
+ "breakgo | 2+ other types": {
+  "all": [
+   -0.14,
+   37,
+   35.1
+  ],
+  "design": [
+   -0.101,
+   26,
+   38.5
+  ],
+  "holdout": [
+   -0.234,
+   11,
+   27.3
+  ]
+ },
+ "breakgo | confluence minus alone": {
+  "diff": 0.134,
+  "ci": [
+   -0.051,
+   0.326
+  ]
+ }
+}
