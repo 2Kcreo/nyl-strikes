@@ -180,6 +180,11 @@ public class StackedNq extends Study
   private double vexRatio = Double.NaN;
   private long vexStamp = -1;
 
+  // Working values: only updateRatios touches these (under its lock). The chart and the levels read the four
+  // published fields below, which are set once at the end - so a redraw can never catch the rough web ratio
+  // that is worked out first and then replaced by the 9:30 lock (that was the "levels twitch" bug, fixed in v24).
+  private double wRatio = Double.NaN, wNdxRatio = Double.NaN;
+  private String wRatioInfo = "", wNdxInfo = "";
   private volatile double ratio = Double.NaN;        // NQ / QQQ
   private volatile String ratioInfo = "";
   private volatile double ndxRatio = Double.NaN;     // NQ / NDX (NaN = via QQQ or manual basis)
@@ -864,8 +869,9 @@ public class StackedNq extends Study
     updateNdxRatio(ctx, asOf);
     openLock(ctx, asOf);
     if (ctx.isReplayMode()) {
-      ratioInfo = "replay · " + ratioInfo;
+      wRatioInfo = "replay · " + wRatioInfo;
     }
+    ratio = wRatio; ndxRatio = wNdxRatio; ratioInfo = wRatioInfo; ndxInfo = wNdxInfo;
   }
 
 
@@ -912,10 +918,10 @@ public class StackedNq extends Study
       if (v0.size() >= 10) {
         java.util.Collections.sort(v0);
         int n = v0.size(); double r0 = n % 2 == 1 ? v0.get(n / 2) : (v0.get(n / 2 - 1) + v0.get(n / 2)) / 2.0;
-        ratio = r0; goodRatio = r0; ratioInfo = "pre-market (running, locks at 9:30)";
+        wRatio = r0; goodRatio = r0; wRatioInfo = "pre-market (running, locks at 9:30)";
         long key0 = ZonedDateTime.of(d, java.time.LocalTime.of(16, 0), ET).toInstant().toEpochMilli();
         Map.Entry<Long, Double> qy = qc.lowerEntry(key0), xy = xc.lowerEntry(key0);
-        if (qy != null && xy != null && xy.getValue() > 0 && key0 - xy.getKey() < 6L * 86_400_000L) { ndxRatio = r0 * qy.getValue() / xy.getValue(); ndxInfo = ratioInfo; }
+        if (qy != null && xy != null && xy.getValue() > 0 && key0 - xy.getKey() < 6L * 86_400_000L) { wNdxRatio = r0 * qy.getValue() / xy.getValue(); wNdxInfo = wRatioInfo; }
         return;
       }
     }
@@ -964,9 +970,9 @@ public class StackedNq extends Study
       int q = Double.isNaN(r) ? -1 : ("locked pre-market".equals(how) ? 2 : (chartIsLinear(ctx) ? 1 : 0));
       if (q >= 0 && (st == null || q > st.q || (q == st.q && Double.isNaN(st.nr) && !Double.isNaN(nr)))) { st = new Lock(r, nr, q, how); saveLock(lk, st); }
       if (st == null) continue;
-      ratio = st.r; goodRatio = st.r;
-      ratioInfo = st.how + (back > 0 ? " (" + DATE_FMT.format(Instant.ofEpochMilli(key)) + ")" : "");
-      if (!Double.isNaN(st.nr)) { ndxRatio = st.nr; ndxInfo = st.how; }
+      wRatio = st.r; goodRatio = st.r;
+      wRatioInfo = st.how + (back > 0 ? " (" + DATE_FMT.format(Instant.ofEpochMilli(key)) + ")" : "");
+      if (!Double.isNaN(st.nr)) { wNdxRatio = st.nr; wNdxInfo = st.how; }
       return;
     }
   }
@@ -1038,7 +1044,7 @@ public class StackedNq extends Study
     String src = SRC_AUTO;
     double manual = 41.30;
 
-    if (SRC_MANUAL.equals(src)) { ratio = manual; ratioInfo = "manual"; return; }
+    if (SRC_MANUAL.equals(src)) { wRatio = manual; wRatioInfo = "manual"; return; }
 
     // VEX / NYL app file: today's live ratio, so only use it on a live chart near "now"
     boolean live = !ctx.isReplayMode() && Math.abs(System.currentTimeMillis() - asOf) < VEX_FRESH_MS;
@@ -1046,18 +1052,18 @@ public class StackedNq extends Study
       readVex();
       boolean fresh = !Double.isNaN(vexRatio) && System.currentTimeMillis() - vexStamp < VEX_FRESH_MS;
       if (SRC_VEX.equals(src)) {
-        if (!Double.isNaN(vexRatio)) { ratio = vexRatio; ratioInfo = fresh ? "VEX app" : "VEX app (old file)"; }
-        else { ratio = manual; ratioInfo = "manual (no VEX file)"; }
+        if (!Double.isNaN(vexRatio)) { wRatio = vexRatio; wRatioInfo = fresh ? "VEX app" : "VEX app (old file)"; }
+        else { wRatio = manual; wRatioInfo = "manual (no VEX file)"; }
         return;
       }
-      if (fresh && live) { ratio = vexRatio; goodRatio = vexRatio; ratioInfo = "VEX app"; return; }
+      if (fresh && live) { wRatio = vexRatio; goodRatio = vexRatio; wRatioInfo = "VEX app"; return; }
     }
 
     Rat r = feedRatio(ctx, etfFeed, Conf.of(s), asOf);
-    if (r != null) { ratio = r.value; goodRatio = r.value; ratioInfo = r.info; return; }
-    if (!Double.isNaN(goodRatio)) { ratio = goodRatio; ratioInfo = "last good ratio (" + etfFeed.status + ")"; return; }
-    ratio = manual;
-    ratioInfo = "manual (" + etfFeed.status + ")";
+    if (r != null) { wRatio = r.value; goodRatio = r.value; wRatioInfo = r.info; return; }
+    if (!Double.isNaN(goodRatio)) { wRatio = goodRatio; wRatioInfo = "last good ratio (" + etfFeed.status + ")"; return; }
+    wRatio = manual;
+    wRatioInfo = "manual (" + etfFeed.status + ")";
   }
 
   private void updateNdxRatio(DataContext ctx, long asOf)
@@ -1066,12 +1072,12 @@ public class StackedNq extends Study
     String src = NSRC_AUTO;
     if (NSRC_WEB.equals(src) || NSRC_AUTO.equals(src)) {
       Rat r = feedRatio(ctx, ndxFeed, Conf.of(s), asOf);
-      if (r != null) { ndxRatio = r.value; ndxInfo = r.info; return; }
-      if (NSRC_WEB.equals(src)) { ndxRatio = Double.NaN; ndxInfo = "manual basis (" + ndxFeed.status + ")"; return; }
+      if (r != null) { wNdxRatio = r.value; wNdxInfo = r.info; return; }
+      if (NSRC_WEB.equals(src)) { wNdxRatio = Double.NaN; wNdxInfo = "manual basis (" + ndxFeed.status + ")"; return; }
     }
-    ndxRatio = Double.NaN;
-    if (NSRC_MANUAL.equals(src)) { ndxInfo = "manual basis"; return; }
-    ndxInfo = NSRC_AUTO.equals(src) ? "no live NDX (" + ndxFeed.status + ")" : "set to via QQQ";
+    wNdxRatio = Double.NaN;
+    if (NSRC_MANUAL.equals(src)) { wNdxInfo = "manual basis"; return; }
+    wNdxInfo = NSRC_AUTO.equals(src) ? "no live NDX (" + ndxFeed.status + ")" : "set to via QQQ";
   }
 
   private void readVex()

@@ -1,0 +1,30 @@
+import java.lang.reflect.*; import java.nio.file.*; import java.util.*; import java.time.*;
+import com.motivewave.platform.sdk.common.*;
+public class T {
+  static long[] T0; static double[] O, C; static int N; static int BAR;
+  static Object def(Class<?> r){ if(r==boolean.class)return false; if(r==int.class)return 0; if(r==long.class)return 0L; if(r==double.class)return 0d; if(r==float.class)return 0f; return null; }
+  static Field fd(Class<?> c,String n) throws Exception { Field f=c.getDeclaredField(n); f.setAccessible(true); return f; }
+  @SuppressWarnings("unchecked") public static void main(String[] a) throws Exception {
+    BAR=Integer.parseInt(a[0]); String cut=a[1]; boolean m1=a.length>2&&a[2].equals("m1");
+    List<double[]> b=new ArrayList<>(); long end=ZonedDateTime.of(LocalDateTime.parse(cut),ZoneId.of("America/New_York")).toInstant().toEpochMilli();
+    long cur=-1; double[] k=null;
+    for(String l:Files.readAllLines(Path.of("/tmp/tw/nq.txt"))){ String[] p=l.split(" "); long t=Long.parseLong(p[0]); if(t>=end)break; long bk=t/(BAR*60000L)*(BAR*60000L); if(bk!=cur){k=new double[]{bk,Double.parseDouble(p[1]),0};b.add(k);cur=bk;} k[2]=Double.parseDouble(p[2]); }
+    N=b.size(); T0=new long[N];O=new double[N];C=new double[N]; for(int i=0;i<N;i++){T0[i]=(long)b.get(i)[0];O[i]=b.get(i)[1];C[i]=b.get(i)[2];}
+    InvocationHandler dh=(p,m,x)->{ switch(m.getName()){ case "size":return N; case "getStartTime": return x==null?0L:T0[(int)x[0]]; case "getEndTime": return x==null?0L:T0[(int)x[0]]+BAR*60000L; case "getOpen": return x!=null&&x[0] instanceof Integer?(Object)(float)O[(int)x[0]]:def(m.getReturnType()); case "getClose": if(x!=null&&x[0] instanceof Integer)return (Object)(float)C[(int)x[0]]; return def(m.getReturnType()); case "hashCode":return 1; case "equals":return p==x[0]; case "toString":return "ds";} return def(m.getReturnType()); };
+    DataSeries ds=(DataSeries)Proxy.newProxyInstance(T.class.getClassLoader(),new Class[]{DataSeries.class},dh);
+    InvocationHandler ch=(p,m,x)->{ switch(m.getName()){ case "getDataSeries": return x==null||x.length==0?ds:null; case "isReplayMode": return true; case "hashCode":return 2; case "equals":return p==x[0]; case "toString":return "ctx";} return def(m.getReturnType()); };
+    DataContext ctx=(DataContext)Proxy.newProxyInstance(T.class.getClassLoader(),new Class[]{DataContext.class},ch);
+    Class<?> sc=Class.forName("com.creo.studies.StackedNq"); Object st=sc.getDeclaredConstructor().newInstance();
+    Field uf=sun.misc.Unsafe.class.getDeclaredField("theUnsafe"); uf.setAccessible(true); Object blank=((sun.misc.Unsafe)uf.get(null)).allocateInstance(Settings.class);
+    for(Class<?> c=sc;c!=null;c=c.getSuperclass()) for(Field f:c.getDeclaredFields()) if(f.getType()==Settings.class&&!Modifier.isStatic(f.getModifiers())){f.setAccessible(true);f.set(st,blank);}
+    for(String[] z:new String[][]{{"etfFeed","q"},{"ndxFeed","x"}}){ Object f=fd(sc,z[0]).get(st); Class<?> fc=f.getClass(); TreeMap<Long,Double> cl=(TreeMap<Long,Double>)fd(fc,"closes").get(f), pr=(TreeMap<Long,Double>)fd(fc,"pre").get(f), da=(TreeMap<Long,Double>)fd(fc,"daily").get(f);
+      for(String l:Files.readAllLines(Path.of("/tmp/tw/"+z[1]+".txt"))){String[] p=l.split(" ");long t=Long.parseLong(p[0]);int hm=Integer.parseInt(p[1]);double v=Double.parseDouble(p[2]); if(hm>570&&hm<=960)cl.put(t,v); else if(hm>540&&hm<=570)pr.put(t,v); if(hm<=960&&hm>570){ long key=ZonedDateTime.ofInstant(Instant.ofEpochMilli(t),ZoneId.of("America/New_York")).withHour(16).withMinute(0).withSecond(0).toInstant().toEpochMilli(); da.put(key,v);} }
+      Field ve=fd(fc,"version"); ve.setInt(f,1); }
+    Method up=sc.getDeclaredMethod("updateRatios",DataContext.class); up.setAccessible(true); Field fr=fd(sc,"ratio"), fn=fd(sc,"ndxRatio"), fi=fd(sc,"ratioInfo");
+    up.invoke(st,ctx); { Object f=fd(sc,"etfFeed").get(st); System.out.println("bars "+N+" closes "+((TreeMap)fd(f.getClass(),"closes").get(f)).size()+" samples "+((TreeMap)fd(f.getClass(),"samples").get(f)).size()+" note "+fd(sc,"pairNote").get(null)); }
+    System.out.println("settled NQ/QQQ "+fr.getDouble(st)+" NQ/NDX "+fn.getDouble(st)+" "+fi.get(st));
+    volatileStop=false; Thread w=new Thread(()->{ try{ while(!volatileStop) up.invoke(st,ctx);}catch(Exception e){e.printStackTrace();} }); w.start();
+    double r0=fr.getDouble(st),n0=fn.getDouble(st); long bad=0,badN=0,tot=0; double mq=0,mn=0; long t1=System.currentTimeMillis()+4000;
+    while(System.currentTimeMillis()<t1){ double r=fr.getDouble(st),nn=fn.getDouble(st); tot++; if(r!=r0){bad++;mq=Math.max(mq,Math.abs(r-r0)*680);} if(nn!=n0&&!(Double.isNaN(nn)&&Double.isNaN(n0))){badN++; if(!Double.isNaN(nn)) mn=Math.max(mn,Math.abs(nn-n0)*28000);} }
+    volatileStop=true; w.join(); System.out.printf("reads %d | QQQ ratio wrong %.2f%% worst %.1f NQ pts | NDX ratio wrong %.2f%% worst %.1f NQ pts%n",tot,100.0*bad/tot,mq,100.0*badN/tot,mn); System.exit(0);
+  } static volatile boolean volatileStop; }
