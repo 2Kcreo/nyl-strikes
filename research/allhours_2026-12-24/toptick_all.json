@@ -1,0 +1,450 @@
+{
+ "VWAP": {
+  "days": 432,
+  "swings15": {
+   "lift": -11.4,
+   "ci": [
+    -18.9,
+    -3.7
+   ],
+   "design": -9.7,
+   "holdout": -13.6
+  },
+  "swings30": {
+   "lift": -16.3,
+   "ci": [
+    -29.1,
+    -3.4
+   ],
+   "design": -21.5,
+   "holdout": -5.0
+  },
+  "day_high_low_hit": {
+   "real": 0.0,
+   "random": 1.9,
+   "diff": -1.9,
+   "design": -2.2,
+   "holdout": -1.3
+  }
+ },
+ "VWAP +/-1 sd": {
+  "days": 432,
+  "swings15": {
+   "lift": -11.3,
+   "ci": [
+    -17.1,
+    -5.6
+   ],
+   "design": -14.6,
+   "holdout": -2.0
+  },
+  "swings30": {
+   "lift": -26.0,
+   "ci": [
+    -33.7,
+    -18.7
+   ],
+   "design": -28.4,
+   "holdout": -18.1
+  },
+  "day_high_low_hit": {
+   "real": 0.0,
+   "random": 4.9,
+   "diff": -4.9,
+   "design": -5.2,
+   "holdout": -4.2
+  }
+ },
+ "VWAP +/-2 sd": {
+  "days": 432,
+  "swings15": {
+   "lift": -2.5,
+   "ci": [
+    -9.0,
+    5.0
+   ],
+   "design": -3.9,
+   "holdout": 0.6
+  },
+  "swings30": {
+   "lift": 24.5,
+   "ci": [
+    10.2,
+    41.7
+   ],
+   "design": 25.1,
+   "holdout": 24.1
+  },
+  "day_high_low_hit": {
+   "real": 13.0,
+   "random": 4.7,
+   "diff": 8.3,
+   "design": 7.7,
+   "holdout": 9.5
+  }
+ },
+ "Initial balance high/low (from 10:30)": {
+  "days": 432,
+  "swings15": {
+   "lift": -4.1,
+   "ci": [
+    -12.8,
+    4.1
+   ],
+   "design": -8.9,
+   "holdout": 6.8
+  },
+  "swings30": {
+   "lift": -8.4,
+   "ci": [
+    -21.9,
+    8.4
+   ],
+   "design": -23.2,
+   "holdout": 21.4
+  },
+  "day_high_low_hit": {
+   "real": 1.6,
+   "random": 1.8,
+   "diff": -0.2,
+   "design": -0.3,
+   "holdout": 0.1
+  }
+ },
+ "Opening range 15 min high/low (from 9:45)": {
+  "days": 432,
+  "swings15": {
+   "lift": 1.7,
+   "ci": [
+    -5.9,
+    8.9
+   ],
+   "design": 1.1,
+   "holdout": 4.4
+  },
+  "swings30": {
+   "lift": 3.0,
+   "ci": [
+    -9.0,
+    17.0
+   ],
+   "design": -0.6,
+   "holdout": 11.1
+  },
+  "day_high_low_hit": {
+   "real": 1.4,
+   "random": 1.6,
+   "diff": -0.3,
+   "design": -0.6,
+   "holdout": 0.5
+  }
+ },
+ "Asia high/low": {
+  "days": 432,
+  "swings15": {
+   "lift": 3.4,
+   "ci": [
+    -4.7,
+    12.7
+   ],
+   "design": -2.1,
+   "holdout": 15.7
+  },
+  "swings30": {
+   "lift": -3.5,
+   "ci": [
+    -16.0,
+    12.9
+   ],
+   "design": -5.0,
+   "holdout": -0.6
+  },
+  "day_high_low_hit": {
+   "real": 2.1,
+   "random": 2.5,
+   "diff": -0.4,
+   "design": -0.5,
+   "holdout": -0.3
+  }
+ },
+ "London high/low": {
+  "days": 431,
+  "swings15": {
+   "lift": 9.7,
+   "ci": [
+    1.1,
+    18.9
+   ],
+   "design": 9.8,
+   "holdout": 8.0
+  },
+  "swings30": {
+   "lift": 0.8,
+   "ci": [
+    -11.5,
+    15.3
+   ],
+   "design": -0.8,
+   "holdout": 1.7
+  },
+  "day_high_low_hit": {
+   "real": 1.4,
+   "random": 2.4,
+   "diff": -1.0,
+   "design": -1.2,
+   "holdout": -0.6
+  }
+ },
+ "Overnight high/low": {
+  "days": 432,
+  "swings15": {
+   "lift": 17.9,
+   "ci": [
+    7.5,
+    29.6
+   ],
+   "design": 16.4,
+   "holdout": 17.6
+  },
+  "swings30": {
+   "lift": 11.7,
+   "ci": [
+    -3.9,
+    27.7
+   ],
+   "design": 13.5,
+   "holdout": 5.9
+  },
+  "day_high_low_hit": {
+   "real": 1.2,
+   "random": 2.0,
+   "diff": -0.9,
+   "design": -1.9,
+   "holdout": 1.1
+  }
+ },
+ "Prior RTH high/low": {
+  "days": 432,
+  "swings15": {
+   "lift": -5.7,
+   "ci": [
+    -17.1,
+    7.2
+   ],
+   "design": -3.7,
+   "holdout": -8.9
+  },
+  "swings30": {
+   "lift": -7.9,
+   "ci": [
+    -23.8,
+    11.5
+   ],
+   "design": -19.7,
+   "holdout": 14.1
+  },
+  "day_high_low_hit": {
+   "real": 1.4,
+   "random": 1.9,
+   "diff": -0.6,
+   "design": -0.3,
+   "holdout": -1.0
+  }
+ },
+ "Prior RTH close (gap level)": {
+  "days": 432,
+  "swings15": {
+   "lift": -12.5,
+   "ci": [
+    -25.3,
+    0.8
+   ],
+   "design": -13.7,
+   "holdout": -9.4
+  },
+  "swings30": {
+   "lift": -6.2,
+   "ci": [
+    -22.6,
+    15.1
+   ],
+   "design": -8.1,
+   "holdout": -1.8
+  },
+  "day_high_low_hit": {
+   "real": 1.2,
+   "random": 1.3,
+   "diff": -0.2,
+   "design": -0.1,
+   "holdout": -0.2
+  }
+ },
+ "Today's RTH open": {
+  "days": 432,
+  "swings15": {
+   "lift": 3.1,
+   "ci": [
+    -6.0,
+    16.8
+   ],
+   "design": 7.5,
+   "holdout": -5.5
+  },
+  "swings30": {
+   "lift": -3.0,
+   "ci": [
+    -17.2,
+    15.1
+   ],
+   "design": 3.8,
+   "holdout": -13.9
+  },
+  "day_high_low_hit": {
+   "real": 0.0,
+   "random": 1.5,
+   "diff": -1.5,
+   "design": -1.9,
+   "holdout": -0.7
+  }
+ },
+ "Prior day POC": {
+  "days": 432,
+  "swings15": {
+   "lift": 6.2,
+   "ci": [
+    -8.9,
+    24.3
+   ],
+   "design": 6.5,
+   "holdout": 8.5
+  },
+  "swings30": {
+   "lift": 34.1,
+   "ci": [
+    5.2,
+    67.4
+   ],
+   "design": 29.0,
+   "holdout": 49.0
+  },
+  "day_high_low_hit": {
+   "real": 1.9,
+   "random": 1.2,
+   "diff": 0.7,
+   "design": 0.8,
+   "holdout": 0.3
+  }
+ },
+ "Prior day VAH/VAL": {
+  "days": 432,
+  "swings15": {
+   "lift": 5.8,
+   "ci": [
+    -4.0,
+    16.5
+   ],
+   "design": 8.2,
+   "holdout": 3.2
+  },
+  "swings30": {
+   "lift": -2.2,
+   "ci": [
+    -19.0,
+    17.7
+   ],
+   "design": 2.3,
+   "holdout": -6.8
+  },
+  "day_high_low_hit": {
+   "real": 3.7,
+   "random": 2.1,
+   "diff": 1.6,
+   "design": 0.6,
+   "holdout": 3.5
+  }
+ },
+ "Prior week high/low": {
+  "days": 432,
+  "swings15": {
+   "lift": -5.8,
+   "ci": [
+    -22.2,
+    16.4
+   ],
+   "design": -7.8,
+   "holdout": 1.7
+  },
+  "swings30": {
+   "lift": 4.6,
+   "ci": [
+    -24.1,
+    33.0
+   ],
+   "design": -4.3,
+   "holdout": 30.0
+  },
+  "day_high_low_hit": {
+   "real": 0.9,
+   "random": 1.0,
+   "diff": -0.1,
+   "design": -0.6,
+   "holdout": 0.9
+  }
+ },
+ "NYL Main (options)": {
+  "days": 346,
+  "swings15": {
+   "lift": -1.5,
+   "ci": [
+    -4.5,
+    1.7
+   ],
+   "design": -2.6,
+   "holdout": -0.1
+  },
+  "swings30": {
+   "lift": -3.2,
+   "ci": [
+    -7.1,
+    1.2
+   ],
+   "design": -4.4,
+   "holdout": -2.0
+  },
+  "day_high_low_hit": {
+   "real": 30.6,
+   "random": 27.5,
+   "diff": 3.1,
+   "design": 4.4,
+   "holdout": 0.5
+  }
+ },
+ "VP 3D + 7D nodes": {
+  "days": 346,
+  "swings15": {
+   "lift": 6.2,
+   "ci": [
+    -0.6,
+    12.0
+   ],
+   "design": 1.8,
+   "holdout": 12.8
+  },
+  "swings30": {
+   "lift": 10.6,
+   "ci": [
+    -0.3,
+    22.6
+   ],
+   "design": -4.2,
+   "holdout": 32.9
+  },
+  "day_high_low_hit": {
+   "real": 6.4,
+   "random": 6.5,
+   "diff": -0.1,
+   "design": -0.3,
+   "holdout": 0.3
+  }
+ }
+}
