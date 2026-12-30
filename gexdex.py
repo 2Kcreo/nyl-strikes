@@ -139,6 +139,13 @@ def main():
         if now.weekday() >= 5 or now.time() < dt.time(6, 30): print("nothing to do yet"); return
         f = OUT / f"{now.date()}.json"
         if f.exists() and json.loads(f.read_text()).get("final"): print("already final"); return
-        print(now.date(), build(now.date(), Px("1m", "5d"), False))
+        import time
+        for i, (iv, rng) in enumerate((("5m", "60d"), ("5m", "60d"), ("5m", "1mo"), ("1m", "5d"))):      # 5m first: the same bars the history was built and checked with
+            try:
+                px = Px(iv, rng); r = build(now.date(), px, False)
+                print(now.date(), iv, rng, "bars", {k: len(v) for k, v in px.b.items()}, "newest", {k: str(max(v))[5:16] if v else None for k, v in px.b.items()}, "->", r, flush=True)
+            except Exception as e: r = "error"; print(now.date(), iv, rng, "FAILED", type(e).__name__, str(e)[:200], flush=True)
+            if r.startswith(("ok", "already", "today's open interest")): break
+            time.sleep(15)
     (OUT / "index.json").write_text(json.dumps(sorted((p.stem for p in OUT.glob("20*.json")), reverse=True)))
 if __name__ == "__main__": main()
