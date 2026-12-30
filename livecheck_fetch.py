@@ -21,8 +21,13 @@ for sym in ("NQ=F", "QQQ", "^NDX"):
     for back in range(0, 29, 7):
         p2 = now - back * 86400; p1 = p2 - 7 * 86400
         for r in get(sym, "1m", p1, p2): rows[r[0]] = r
+    old = OUT / f"{sym.replace('=', '').replace('^', '')}_1m.json"      # keep the older minutes Yahoo no longer serves
+    if old.exists():
+        for r in json.loads(old.read_text()): rows.setdefault(r[0], r)
     one = sorted(rows.values())
     two = get(sym, "2m", rng="60d")
     name = sym.replace("=", "").replace("^", "")
     (OUT / f"{name}_1m.json").write_text(json.dumps(one)); (OUT / f"{name}_2m.json").write_text(json.dumps(two))
-    print(sym, "1m", len(one), dt.datetime.utcfromtimestamp(one[0][0]) if one else None, "2m", len(two), dt.datetime.utcfromtimestamp(two[0][0]) if two else None)
+    five = get(sym, "5m", rng="60d")
+    if five: (OUT / f"{name}_5m.json").write_text(json.dumps(five))
+    print(sym, "5m", len(five)); print(sym, "1m", len(one), dt.datetime.utcfromtimestamp(one[0][0]) if one else None, "2m", len(two), dt.datetime.utcfromtimestamp(two[0][0]) if two else None)
