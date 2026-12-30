@@ -1,21 +1,21 @@
 {
  "day": "2026-12-30",
- "built": "2026-12-30 06:40 ET",
+ "built": "2026-12-30 08:00 ET",
  "oi": "2026-12-30",
- "spot": 677.03,
- "spot_src": "pre-market 06:38 (updates at the open)",
+ "spot": 678.57,
+ "spot_src": "pre-market 08:00 (updates at the open)",
  "nq": {
-  "price": 28111.5,
-  "ratio": 41.5215,
-  "at": "06:30"
+  "price": 28187.5,
+  "ratio": 41.5396,
+  "at": "07:50"
  },
- "em": 7.09,
+ "em": 7.1,
  "flip": [
   672.8
  ],
  "regime": {
   "state": "long",
-  "net_gex": 2371.5,
+  "net_gex": 3095.7,
   "flip": 672.8
  },
  "strikes": [
@@ -40,10 +40,11 @@
   {
    "k": 695.0,
    "tags": [
+    "CHX",
     "VEX"
    ],
    "dens": 12,
-   "star": false
+   "star": true
   },
   {
    "k": 694.0,
@@ -60,7 +61,16 @@
     "NDX",
     "VEX"
    ],
-   "dens": 12,
+   "dens": 8,
+   "star": true
+  },
+  {
+   "k": 691.0,
+   "tags": [
+    "NDX",
+    "VEX"
+   ],
+   "dens": 20,
    "star": true
   },
   {
@@ -98,6 +108,23 @@
    "star": true
   },
   {
+   "k": 687.0,
+   "tags": [
+    "VEX"
+   ],
+   "dens": 20,
+   "star": false
+  },
+  {
+   "k": 686,
+   "tags": [
+    "EM",
+    "NDX"
+   ],
+   "dens": 5,
+   "star": false
+  },
+  {
    "k": 685.0,
    "tags": [
     "CHX",
@@ -110,16 +137,16 @@
    "star": true
   },
   {
-   "k": 684,
+   "k": 684.0,
    "tags": [
     "CHX",
-    "EM",
+    "GEX",
     "NDX",
     "NEW",
     "VEX",
     "VOL"
    ],
-   "dens": 5,
+   "dens": 12,
    "star": true
   },
   {
@@ -131,7 +158,7 @@
     "VEX",
     "VOL"
    ],
-   "dens": 12,
+   "dens": 8,
    "star": true
   },
   {
@@ -181,7 +208,6 @@
     "GEX",
     "NDX",
     "NEW",
-    "VEX",
     "VOL"
    ],
    "dens": 5,
@@ -193,7 +219,6 @@
     "CHX",
     "GEX",
     "NEW",
-    "VEX",
     "VOL"
    ],
    "dens": 5,
@@ -202,9 +227,11 @@
   {
    "k": 677.0,
    "tags": [
+    "CHX",
     "GEX",
     "NDX",
     "NEW",
+    "VEX",
     "VOL"
    ],
    "dens": 5,
@@ -271,21 +298,20 @@
    "star": true
   },
   {
-   "k": 671.0,
+   "k": 671,
    "tags": [
     "CHX",
-    "GEX",
+    "EM",
     "NDX",
     "VOL"
    ],
-   "dens": 20,
+   "dens": 5,
    "star": true
   },
   {
    "k": 670.0,
    "tags": [
     "CHX",
-    "EM",
     "GEX",
     "NEW",
     "OI",
@@ -339,18 +365,8 @@
    "star": false
   },
   {
-   "k": 661.0,
-   "tags": [
-    "CHX",
-    "VEX"
-   ],
-   "dens": 20,
-   "star": true
-  },
-  {
    "k": 660.0,
    "tags": [
-    "CHX",
     "GEX",
     "NEW",
     "OI",
