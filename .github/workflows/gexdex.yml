@@ -1,0 +1,36 @@
+name: Build GEX + DEX levels
+# Runs right after each "Build NYL strikes" run (so the two never use ThetaData at the same time). Writes today's file once.
+# Edit gexdex.txt ("start end") to rebuild history.
+on:
+  workflow_run:
+    workflows: ["Build NYL strikes"]
+    types: [completed]
+  push:
+    branches: [main]
+    paths: ["gexdex.txt"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: gexdex
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -q -r requirements.txt
+      - env:
+          THETADATA_API_KEY: ${{ secrets.THETADATA_API_KEY }}
+          RANGE: ${{ github.event_name == 'push' && 'yes' || '' }}
+        run: if [ -n "$RANGE" ]; then python gexdex.py $(cat gexdex.txt); else python gexdex.py; fi
+      - if: always()
+        run: |
+          git config user.name "nyl-bot"; git config user.email "nyl-bot@users.noreply.github.com"
+          git add docs/data/gexdex; git diff --cached --quiet && exit 0
+          git commit -qm "gex+dex $(date -u +%F)"
+          for i in 1 2 3 4 5 6; do git pull --rebase -q && git push -q && break; sleep $((RANDOM % 10 + 3)); done
