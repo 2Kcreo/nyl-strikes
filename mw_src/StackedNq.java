@@ -91,69 +91,38 @@ public class StackedNq extends Study
       LOCK_ON = "lockOn", LOCK_H = "lockH", LOCK_M = "lockM", ROUND = "roundTick";
   static final String NDX_SRC = "ndxSrc", NDX_BASIS = "ndxBasis", NDX_QQQ = "ndxQqq";
   // levels
-  static final String NYL_BOX = "nylBox", IV_BOX = "ivBox", NYL_LAYER = "nylLayer", IV_LAYER = "ivLayer",
-      IV_MIN = "ivMin", STACK_PTS = "stackPts", MIN_STACK = "minStack";
+  static final String NYL_BOX = "nylBox", IV_BOX = "ivBox", NYL_LAYER = "nylLayer25", IV_LAYER = "ivLayer25",
+      IV_MIN = "ivMin25", STACK_PTS = "stackPts25", MIN_STACK = "minStack25";
   // look
   static final String DRAW_AS = "drawAs", ZONE = "zone", STACK_LINE = "stackLine", SUP_COLOR = "supColor",
       RES_COLOR = "resColor", MIX_COLOR = "mixColor", PAIR_COLOR = "pairColor", SHOW_WHAT = "showWhat", STACK_LBL = "stackLbl", BORDER_ON = "borderOn", MID_ON = "midOn", MID_LINE = "midLine", MID_ZCOL = "midZoneCol", MID_FADE = "midFade", BRD_ZCOL = "brdZoneCol", BRD_FADE = "brdFade",
       LENGTH = "length", LOOKBACK = "lookback", SHOW_PRICE = "showPrice";
-  static final String SINGLE_ON = "singleOn", SINGLE_DRAW = "singleDraw", SINGLE_ZONE = "singleZone",
+  static final String SINGLE_ON = "singleOn25", SINGLE_DRAW = "singleDraw", SINGLE_ZONE = "singleZone",
       SINGLE_LINE = "singleLine", SINGLE_FADE = "singleFade", SINGLE_LBL = "singleLbl", SINGLE_NYL = "singleNyl";
   static final String LADDER = "ladder", STEP = "step", COUNT = "count", LADDER_COLOR = "ladderColor",
       FONT = "font", SHOW_INFO = "showInfo", FLOW_SKIP = "flowSkip", FLOW_DIV = "flowDiv",
-      NEAR_ON = "nearOn", NEAR_STACKS = "nearStacks", NEAR_SINGLES = "nearSingles",
-      EM_ON = "emOn", EM_NEAR = "emNear", EM_LINES = "emLines", EM_MANUAL = "emManual",
-      FOCUS = "focus", HIDE_IV1 = "hideIvSingles", ADD_Q5 = "addQ5";
+      NEAR_ON = "nearOn25", NEAR_STACKS = "nearStacks25", NEAR_SINGLES = "nearSingles25",
+      EM_ON = "emOn25", EM_NEAR = "emNear25", EM_LINES = "emLines", EM_MANUAL = "emManual",
+      FOCUS = "focus25", HIDE_IV1 = "hideIvSingles25", ADD_Q5 = "addQ525";
   static final String FOCUS_ALL = "ALL", FOCUS_NDX = "NDX";
   static final String PRESET = "preset", P_BEST = "BEST", P_FEW = "FEW", P_ALL = "ALL", P_CUSTOM = "CUSTOM", P_ONVP = "ONVP", P_MAIN = "MAIN", P_LVL = "LEVELS", P_AMT = "AMT", P_OPT = "OPTIONS";
-  static final String LVL_COLOR = "lvlColor", ONVP_ADD = "onvpAdd", VP_COLOR = "vpColor", VP_ON = "vpOnHL", VP_3D = "vp3d", VP_7D = "vp7d";
-  /** What each preset sets (keys not listed fall back to the Custom settings). */
-  static final Map<String, Map<String, Object>> PRESETS = Map.of(
-      P_BEST, Map.ofEntries(Map.entry(FOCUS, FOCUS_NDX), Map.entry(ADD_Q5, true), Map.entry(HIDE_IV1, true), Map.entry(SINGLE_ON, true),
-          Map.entry(NEAR_ON, true), Map.entry(NEAR_STACKS, 3), Map.entry(NEAR_SINGLES, 3), Map.entry(EM_ON, true), Map.entry(EM_NEAR, 50.0),
-          Map.entry(NYL_LAYER, "12"), Map.entry(IV_LAYER, "12"), Map.entry(IV_MIN, 0), Map.entry(STACK_PTS, 5.0), Map.entry(MIN_STACK, 2)),
-      P_FEW, Map.ofEntries(Map.entry(FOCUS, FOCUS_NDX), Map.entry(ADD_Q5, false), Map.entry(HIDE_IV1, true), Map.entry(SINGLE_ON, true),
-          Map.entry(NEAR_ON, true), Map.entry(NEAR_STACKS, 2), Map.entry(NEAR_SINGLES, 2), Map.entry(EM_ON, true), Map.entry(EM_NEAR, 50.0),
-          Map.entry(NYL_LAYER, "12"), Map.entry(IV_LAYER, "12"), Map.entry(IV_MIN, 0), Map.entry(STACK_PTS, 5.0), Map.entry(MIN_STACK, 2)),
-      P_ALL, Map.ofEntries(Map.entry(FOCUS, FOCUS_ALL), Map.entry(ADD_Q5, true), Map.entry(HIDE_IV1, false), Map.entry(SINGLE_ON, true),
-          Map.entry(NEAR_ON, false), Map.entry(EM_ON, false), Map.entry(NYL_LAYER, "20"), Map.entry(IV_LAYER, "20"), Map.entry(IV_MIN, 0),
-          Map.entry(STACK_PTS, 5.0), Map.entry(MIN_STACK, 2)),
-      // Creo's own setup (Dec 22): NDX-led + QQQ layer 5, every zone (no nearest / EM filter), plus Overnight + VP.
-      // 6 pm - 8 am ET it switches itself to night mode: 3-day nodes only (see isNight / vpLevels / draw)
-      P_MAIN, Map.ofEntries(Map.entry(FOCUS, FOCUS_NDX), Map.entry(ADD_Q5, true), Map.entry(HIDE_IV1, true), Map.entry(SINGLE_ON, true),
-          Map.entry(NEAR_ON, false), Map.entry(NEAR_STACKS, 10), Map.entry(NEAR_SINGLES, 10), Map.entry(EM_ON, false), Map.entry(EM_NEAR, 50.0),
-          Map.entry(NYL_LAYER, "12"), Map.entry(IV_LAYER, "12"), Map.entry(IV_MIN, 0), Map.entry(STACK_PTS, 5.0), Map.entry(MIN_STACK, 2),
-          Map.entry(ONVP_ADD, true), Map.entry(VP_ON, true), Map.entry(VP_3D, true), Map.entry(VP_7D, true)),
-      // Dec 25: AMT levels that beat moved lines in the around-the-clock tests + the NYL options zones (same as Main, no VP nodes)
-      P_AMT, Map.ofEntries(Map.entry(FOCUS, FOCUS_NDX), Map.entry(ADD_Q5, true), Map.entry(HIDE_IV1, true), Map.entry(SINGLE_ON, true),
-          Map.entry(NEAR_ON, false), Map.entry(NEAR_STACKS, 10), Map.entry(NEAR_SINGLES, 10), Map.entry(EM_ON, false), Map.entry(EM_NEAR, 50.0),
-          Map.entry(NYL_LAYER, "12"), Map.entry(IV_LAYER, "12"), Map.entry(IV_MIN, 0), Map.entry(STACK_PTS, 5.0), Map.entry(MIN_STACK, 2),
-          Map.entry(ONVP_ADD, false)),
-      // Dec 25: options levels only - every NDX strike zone + QQQ layer 5, nothing else on the chart
-      P_OPT, Map.ofEntries(Map.entry(FOCUS, FOCUS_NDX), Map.entry(ADD_Q5, true), Map.entry(HIDE_IV1, true), Map.entry(SINGLE_ON, true),
-          Map.entry(NEAR_ON, false), Map.entry(NEAR_STACKS, 10), Map.entry(NEAR_SINGLES, 10), Map.entry(EM_ON, false), Map.entry(EM_NEAR, 50.0),
-          Map.entry(NYL_LAYER, "12"), Map.entry(IV_LAYER, "12"), Map.entry(IV_MIN, 0), Map.entry(STACK_PTS, 5.0), Map.entry(MIN_STACK, 2),
-          Map.entry(ONVP_ADD, false)));
-
+  static final String LVL_COLOR = "lvlColor", ONVP_ADD = "onvpAdd25", VP_COLOR = "vpColor", VP_ON = "vpOnHL", VP_3D = "vp3d", VP_7D = "vp7d";
   /** Main preset only: 18:00-08:00 ET (by the chart's time, so replay works too) = Asia + London. Tested on NQ:
    *  options levels are random overnight, the overnight high/low is still forming, 7-day nodes add nothing;
    *  3-day nodes were the best overnight level. So at night Main shows only the 3-day nodes. */
   static boolean isNight(DataContext ctx, Settings s)
   {
     if (true) return false;      // Dec 24: Asia / London night mode removed at Creo's request (Main = same levels all day)
-    if (!P_MAIN.equals(s.getString(PRESET, P_BEST))) return false;
+    if (!P_MAIN.equals(mode(s))) return false;
     long t = chartTime(ctx);
     if (!ctx.isReplayMode()) t = Math.min(t, System.currentTimeMillis());
     ZonedDateTime z = Instant.ofEpochMilli(t).atZone(ET);
     int m = z.getHour() * 60 + z.getMinute();
     return m >= 18 * 60 || m < 8 * 60;
   }
-  static Object preset(Settings s, String key)
-  {
-    String p = s.getString(PRESET, P_BEST);
-    Map<String, Object> m = PRESETS.get(p == null ? P_BEST : p);
-    return m == null ? null : m.get(key);
-  }
+  /** v25: presets removed. Always the options levels; every choice is a normal setting. */
+  static String mode(Settings s) { return P_OPT; }
+  static Object preset(Settings s, String key) { return null; }
   static boolean pB(Settings s, String k, boolean d) { Object v = preset(s, k); return v instanceof Boolean ? (Boolean) v : s.getBoolean(k, d); }
   static int pI(Settings s, String k, int d) { Object v = preset(s, k); return v instanceof Integer ? (Integer) v : s.getInteger(k, d); }
   static double pD(Settings s, String k, double d) { Object v = preset(s, k); return v instanceof Double ? (Double) v : s.getDouble(k, d); }
@@ -279,36 +248,21 @@ public class StackedNq extends Study
     setSettingsDescriptor(sd);
 
     SettingTab tab = sd.addTab("Levels");
-    SettingGroup g = tab.addGroup("Preset");
-    g.addRow(new DiscreteDescriptor(PRESET, "Levels to show", P_BEST, List.of(
-        new NVP("Options only: NDX strikes + QQQ layer 5, all zones, nothing else", P_OPT),
-        new NVP("Main: NDX strikes + QQQ layer 5, all zones, + Overnight + VP", P_MAIN),
-        new NVP("Levels: liquidity (1-min swing highs / lows) + prior day RTH high / low", P_LVL),
-        new NVP("AMT + options: prior day / week high-low, POC, value area, overnight, VWAP bands + NYL option zones", P_AMT),
-        new NVP("Best (tested): NDX strikes + QQQ layer 5, nearest 3, expected-move filter", P_BEST),
-        new NVP("Fewest: NDX strikes only, nearest 2", P_FEW),
-        new NVP("Everything: every NYL strike and IV wall, no filters", P_ALL),
-        new NVP("Overnight + VP (tested best on NQ): overnight high/low + 3 & 7-day HVN edges / LVNs", P_ONVP),
-        new NVP("Custom: use the settings below", P_CUSTOM))));
-    g.addRow(new BooleanDescriptor(ONVP_ADD, "Also draw the Overnight + VP levels with the other presets", false));
-    g.addRow(new BooleanDescriptor(VP_ON, "Overnight high / low", true),
-             new BooleanDescriptor(VP_3D, "3-day nodes", true),
-             new BooleanDescriptor(VP_7D, "7-day nodes", true));
-    g = tab.addGroup("Today's levels (filled automatically)");
+    SettingGroup g = tab.addGroup("Today's levels (filled automatically)");
     g.addRow(new BooleanDescriptor(AUTO_NYL, "Live: load today's levels automatically", true));
     g.addRow(new BooleanDescriptor(REPLAY_AUTO, "Replay: load that day's 9:30 levels automatically", true));
     g.addRow(new MultiLineDescriptor(NYL_BOX, "Box 1: NYL strikes (QQQ + NDX)", ""));
     g.addRow(new MultiLineDescriptor(IV_BOX, "Box 2: IV walls (QQQ + NDX)", ""));
-    g = tab.addGroup("Custom (only used when the preset is Custom)");
+    g = tab.addGroup("Which levels to show");
     g.addRow(new DiscreteDescriptor(FOCUS, "Which levels", FOCUS_NDX, List.of(
         new NVP("Only levels with a NYL NDX strike", FOCUS_NDX), new NVP("All levels", FOCUS_ALL))));
     g.addRow(new BooleanDescriptor(ADD_Q5, "Also NYL QQQ layer-5 strikes", true));
     g.addRow(new BooleanDescriptor(HIDE_IV1, "Hide IV-wall singles and IV-wall-only stacks", true));
     g.addRow(new BooleanDescriptor(SINGLE_ON, "Show single levels (not stacked)", true));
-    g.addRow(new BooleanDescriptor(NEAR_ON, "Only the nearest zones above and below price", true));
-    g.addRow(new IntegerDescriptor(NEAR_STACKS, "Stacks above / below", 3, 1, 50, 1),
-             new IntegerDescriptor(NEAR_SINGLES, "Singles above / below", 3, 0, 50, 1));
-    g.addRow(new BooleanDescriptor(EM_ON, "Hide zones beyond 1 expected move from the 9:30 open", true));
+    g.addRow(new BooleanDescriptor(NEAR_ON, "Only the nearest zones above and below price", false));
+    g.addRow(new IntegerDescriptor(NEAR_STACKS, "Stacks above / below", 10, 1, 50, 1),
+             new IntegerDescriptor(NEAR_SINGLES, "Singles above / below", 10, 0, 50, 1));
+    g.addRow(new BooleanDescriptor(EM_ON, "Hide zones beyond 1 expected move from the 9:30 open", false));
     g.addRow(new DoubleDescriptor(EM_NEAR, "...but keep zones within (NQ pts) of price", 50.0, 0, 1000, 5));
     g.addRow(new DiscreteDescriptor(NYL_LAYER, "NYL strikes per layer", "12", List.of(
         new NVP("5", "5"), new NVP("8", "8"), new NVP("12", "12"), new NVP("20", "20"))),
@@ -343,8 +297,6 @@ public class StackedNq extends Study
              new ColorDescriptor(RES_COLOR, "Resistance", new Color(239, 68, 68)));
     g.addRow(new ColorDescriptor(MIX_COLOR, "Mixed", new Color(128, 128, 128)),
              new ColorDescriptor(PAIR_COLOR, "No IV wall", Color.BLACK));
-    g.addRow(new ColorDescriptor(VP_COLOR, "Overnight + VP levels", new Color(143, 211, 230)));
-    g.addRow(new ColorDescriptor(LVL_COLOR, "Levels preset (liquidity + prior day high / low)", new Color(232, 176, 75)));
     g.addRow(new ColorDescriptor(SINGLE_NYL, "Singles", Color.GRAY),
              new IntegerDescriptor(SINGLE_FADE, "Singles fade", 55, 0, 90, 5));
     g = tab.addGroup("Text");
@@ -1450,7 +1402,7 @@ public class StackedNq extends Study
 
   static String presetName(Settings s)
   {
-    String p = s.getString(PRESET, P_BEST);
+    String p = mode(s);
     return P_OPT.equals(p) ? "Options only preset" : P_AMT.equals(p) ? "AMT + options preset" : P_LVL.equals(p) ? "Levels preset" : P_MAIN.equals(p) ? "Main preset" : P_ONVP.equals(p) ? "Overnight + VP preset" : P_FEW.equals(p) ? "Fewest preset" : P_ALL.equals(p) ? "Everything preset" : P_CUSTOM.equals(p) ? "Custom" : "Best preset";
   }
 
@@ -1489,7 +1441,7 @@ public class StackedNq extends Study
       for (Level lv : all) if ((!focus || lv.ndx || (q5 && lv.q5)) && (!hideIv || !lv.ivOnly)) f.add(lv);
       all = f;
     }
-    if (!pB(s, EM_ON, true) || Double.isNaN(emPts) || Double.isNaN(emCentre)) return all;
+    if (!pB(s, EM_ON, false) || Double.isNaN(emPts) || Double.isNaN(emCentre)) return all;
     double near = pD(s, EM_NEAR, 50.0);
     List<Level> out = new ArrayList<>();
     for (Level lv : all)
@@ -1937,8 +1889,8 @@ public class StackedNq extends Study
   /** "Less noise": keep only the N stacks and M singles nearest to price, above and below. */
   private static List<Level> nearest(List<Level> all, double price, Settings s)
   {
-    if (!pB(s, NEAR_ON, true) || Double.isNaN(price)) return all;
-    int ns = pI(s, NEAR_STACKS, 3), ng = pI(s, NEAR_SINGLES, 3);
+    if (!pB(s, NEAR_ON, false) || Double.isNaN(price)) return all;
+    int ns = pI(s, NEAR_STACKS, 10), ng = pI(s, NEAR_SINGLES, 10);
     List<Level> out = new ArrayList<>();
     for (boolean stack : new boolean[] {true, false}) {
       int n = stack ? ns : ng;
@@ -2145,10 +2097,10 @@ public class StackedNq extends Study
 
       updateEm(ctx, last);
       boolean night = isNight(ctx, s);
-      boolean lvlMode = P_LVL.equals(s.getString(PRESET, P_BEST));
-      boolean onvp = P_ONVP.equals(s.getString(PRESET, P_BEST)) || night || lvlMode;
+      boolean lvlMode = P_LVL.equals(mode(s));
+      boolean onvp = P_ONVP.equals(mode(s)) || night || lvlMode;
       List<Level> lvls = onvp ? new ArrayList<>() : new ArrayList<>(nearest(emFilter(levels(ins, s), last, s), last, s));
-      boolean amtMode = P_AMT.equals(s.getString(PRESET, P_BEST));
+      boolean amtMode = P_AMT.equals(mode(s));
       if (amtMode && Double.isNaN(r)) lvls.clear();
       if (amtMode) lvls.addAll(amtLevels(ctx));
       if (lvlMode) lvls.addAll(liqLevels(ctx));
@@ -2158,9 +2110,9 @@ public class StackedNq extends Study
         String info = Double.isNaN(r) ? "Stacked->NQ: no ratio yet"
             : "Stacked  ·  NQ/" + etfName + " " + String.format("%.3f", r) + "  ·  " + ratioInfo
               + "  ·  " + stacks + " stacks from " + nyl.size() + " NYL + " + ivw.size() + " IV walls"
-              + "  ·  " + presetName(s) + (night ? " · night (6pm-8am): 3-day nodes only" : "")
-              + (Double.isNaN(emPts) ? (pB(s, EM_ON, true) ? "  ·  no EM in Box 1" : "")
-                 : "  ·  EM ±" + Math.round(emPts) + (emPre ? " (pre-market)" : "") + (pB(s, EM_ON, true) ? "" : " (filter off)"));
+              + (night ? " · night (6pm-8am): 3-day nodes only" : "")
+              + (Double.isNaN(emPts) ? (pB(s, EM_ON, false) ? "  ·  no EM in Box 1" : "")
+                 : "  ·  EM ±" + Math.round(emPts) + (emPre ? " (pre-market)" : "") + (pB(s, EM_ON, false) ? "" : " (filter off)"));
         g.setColor(numColor);
         int y0 = b.y + fm.getAscent() + 6;
         g.drawString(info, b.x + b.width - fm.stringWidth(info) - 8, y0);
