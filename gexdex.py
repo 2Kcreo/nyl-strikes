@@ -101,10 +101,11 @@ def build(day, px, hist):
     P, rq0, rn0, qC, nC = lc; q, n = px.between("QQQ", day, dt.time(6, 0), dt.time(6, 25)), px.between("NQ=F", day, dt.time(6, 0), dt.time(6, 25))
     ts = sorted(t for t in q if t in n); days = (day - P).days; carry = 1 - CARRY * days / 365
     if len(ts) >= 3:
-        rq = st.median(n[t] / q[t] for t in ts); ch = rq / rq0; exdiv = ch > 1.0008; rn = rn0 * (carry if exdiv else ch); nq0 = n[ts[-1]]; how = "6:00-6:25 lock" + (" (QQQ ex-dividend)" if exdiv else "")
+        rq = st.median(n[t] / q[t] for t in ts); ch = rq / rq0; exdiv = 1.0008 < ch < 1.004   # bigger = Yahoo switched NQ contract overnight
+        rn = rn0 * (carry if exdiv else ch); nq0 = n[ts[-1]]; how = "6:00-6:25 lock" + (" (QQQ ex-dividend)" if exdiv else "")
     else:
-        m = [v for t, v in px.b["NQ=F"].items() if t.date() == day and t.time() <= dt.time(6, 25)]
-        if not m: return "no morning NQ price"
+        z = dt.datetime.combine(day, dt.time(6, 25)); m = [v for t, v in sorted(px.b["NQ=F"].items()) if z - dt.timedelta(days=4) < t <= z]
+        if not m: return "no NQ price"
         rq, rn, nq0, how = rq0 * carry, rn0 * carry, m[-1], "yesterday's close + carry"
     out = {"day": str(day), "built": dt.datetime.now(ET).strftime("%Y-%m-%d %H:%M ET"), "prior_day": str(P), "ratio_from": how, "nq_ref": round(nq0, 2),
            "nqf": [[int(t.replace(tzinfo=ET).timestamp()), round(v, 2)] for t, v in sorted(n.items()) if t.minute % 5 == 0], "final": True}
