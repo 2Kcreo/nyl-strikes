@@ -1,0 +1,28 @@
+
+6:30-16:00, 25 pts back before 25 pts through
+  GEX top5               days 48 touches  372  rejects  55.9%  moved lines  54.1%  diff  +1.8  (90% range -2.6 to +5.8)
+  DEX top5               days 48 touches  277  rejects  54.2%  moved lines  53.6%  diff  +0.5  (90% range -3.7 to +4.7)
+  GEX+DEX same strike    days 48 touches  210  rejects  54.3%  moved lines  55.3%  diff  -1.0  (90% range -5.9 to +3.9)
+  Round 100s (all)       days 48 touches  574  rejects  55.2%  moved lines  53.4%  diff  +1.9  (90% range -2.0 to +5.8)
+  Round 500s + 1000s     days 48 touches  116  rejects  54.3%  moved lines  52.0%  diff  +2.3  (90% range -3.1 to +7.9)
+
+6:30-16:00, 50 pts back before 50 pts through
+  GEX top5               days 48 touches  407  rejects  54.3%  moved lines  53.8%  diff  +0.5  (90% range -3.9 to +5.0)
+  DEX top5               days 48 touches  308  rejects  53.2%  moved lines  53.4%  diff  -0.2  (90% range -4.7 to +4.0)
+  GEX+DEX same strike    days 48 touches  231  rejects  54.1%  moved lines  54.9%  diff  -0.8  (90% range -6.2 to +4.6)
+  Round 100s (all)       days 48 touches  641  rejects  54.6%  moved lines  52.7%  diff  +1.9  (90% range -1.9 to +5.9)
+  Round 500s + 1000s     days 48 touches  125  rejects  50.4%  moved lines  54.3%  diff  -3.9  (90% range -9.8 to +2.2)
+
+9:30-16:00, 25 pts back before 25 pts through
+  GEX top5               days 48 touches  291  rejects  55.0%  moved lines  54.5%  diff  +0.4  (90% range -4.0 to +4.6)
+  DEX top5               days 48 touches  217  rejects  55.8%  moved lines  54.5%  diff  +1.2  (90% range -3.3 to +5.9)
+  GEX+DEX same strike    days 48 touches  161  rejects  55.9%  moved lines  56.8%  diff  -0.9  (90% range -6.0 to +4.1)
+  Round 100s (all)       days 48 touches  457  rejects  54.0%  moved lines  53.6%  diff  +0.4  (90% range -4.2 to +5.0)
+  Round 500s + 1000s     days 48 touches   95  rejects  57.9%  moved lines  53.5%  diff  +4.4  (90% range -1.4 to +10.7)
+
+9:30-16:00, 50 pts back before 50 pts through
+  GEX top5               days 48 touches  322  rejects  53.7%  moved lines  52.6%  diff  +1.1  (90% range -4.4 to +6.4)
+  DEX top5               days 48 touches  247  rejects  55.1%  moved lines  53.6%  diff  +1.5  (90% range -4.1 to +6.7)
+  GEX+DEX same strike    days 48 touches  181  rejects  56.4%  moved lines  55.1%  diff  +1.3  (90% range -5.7 to +7.8)
+  Round 100s (all)       days 48 touches  527  rejects  53.1%  moved lines  52.4%  diff  +0.7  (90% range -3.4 to +4.7)
+  Round 500s + 1000s     days 48 touches  105  rejects  52.4%  moved lines  54.4%  diff  -2.0  (90% range -7.9 to +4.2)

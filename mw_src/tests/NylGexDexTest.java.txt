@@ -1,0 +1,46 @@
+package com.creo.studies;
+import java.awt.*;import java.awt.image.*;import java.util.*;import java.util.List;import java.nio.file.*;import java.time.*;
+import com.motivewave.platform.sdk.common.*;
+public class T {
+  static class Ser implements DataSeries { List<double[]> b; long ms; int n; Ser(List<double[]> b,long ms){this.b=b;this.ms=ms;n=b.size();}
+    public int findIndex(long t){return 0;} public float getOpen(int i){return (float)b.get(i)[1];} public float getHigh(int i){return (float)b.get(i)[2];} public float getLow(int i){return (float)b.get(i)[3];} public float getClose(int i){return (float)b.get(i)[4];}
+    public long getStartTime(int i){return (long)b.get(i)[0]*1000;} public long getEndTime(int i){return getStartTime(i)+ms;} public long getVolume(int i){return 0;} public int size(){return n;} }
+  static List<double[]> load(String f,double k)throws Exception{List<double[]> o=new ArrayList<>();for(String l:Files.readAllLines(Path.of(f))){String[] p=l.split(",");o.add(new double[]{Double.parseDouble(p[0]),k*Double.parseDouble(p[1]),k*Double.parseDouble(p[2]),k*Double.parseDouble(p[3]),k*Double.parseDouble(p[4])});}return o;}
+  static List<double[]> agg(List<double[]> b,int sec){List<double[]> o=new ArrayList<>();for(double[] x:b){double t=Math.floor(x[0]/sec)*sec;if(o.isEmpty()||o.get(o.size()-1)[0]!=t)o.add(new double[]{t,x[1],x[2],x[3],x[4]});else{double[] y=o.get(o.size()-1);y[2]=Math.max(y[2],x[2]);y[3]=Math.min(y[3],x[3]);y[4]=x[4];}}return o;}
+  static long et(String s){return LocalDateTime.parse(s).atZone(ZoneId.of("America/New_York")).toInstant().toEpochMilli();}
+  static class Ctx implements DataContext{Ser s;boolean rep;String sym="@NQ.H27";public BarSize getChartBarSize(){return null;}public DataSeries getDataSeries(){return s;}public DataSeries getDataSeries(BarSize b){return s;}public boolean isLoadingData(){return false;}public boolean isReplayMode(){return rep;}
+    public Instrument getInstrument(){return new Instrument(){public String format(double d){return ""+d;}public String getSymbol(){return sym;}public double round(double d){return d;}};}}
+  static NylGexDex study(){NylGexDex s=new NylGexDex();s.initialize(null);s.defaults();return s;}
+  static BufferedImage img(NylGexDex st,Ctx c,String from,String to,double pad,Color bg,int W,int H){
+    long a=et(from),z=et(to);double lo=1e9,hi=0;for(int i=0;i<c.s.size();i++){long t=c.s.getStartTime(i);if(t>=a&&t<=z){lo=Math.min(lo,c.s.getLow(i));hi=Math.max(hi,c.s.getHigh(i));}}
+    final double L=lo-pad,U=hi+pad;final double px=(W-90.0)/(z-a);Rectangle b=new Rectangle(0,0,W,H);
+    DrawContext dc=new DrawContext(){public Rectangle getBounds(){return b;}public DataContext getDataContext(){return c;}public Defaults getDefaults(){return ()->bg;}public int translateTime(long t){return (int)((t-a)*px);}public int translateValue(double v){return (int)Math.round((U-v)/(U-L)*H);}};
+    BufferedImage im=new BufferedImage(W,H,BufferedImage.TYPE_INT_RGB);Graphics2D g=im.createGraphics();g.setColor(bg);g.fillRect(0,0,W,H);
+    double w=Math.max(1,(c.s.ms*px)*0.65);
+    for(int i=0;i<c.s.size();i++){long t=c.s.getStartTime(i);if(t<a||t>z)continue;int x=dc.translateTime(t);boolean up=c.s.getClose(i)>=c.s.getOpen(i);g.setColor(NylGexDex.lum(bg)>0.5?(up?new Color(150,150,150):new Color(30,30,30)):(up?new Color(200,200,200):new Color(110,110,110)));
+      g.drawLine(x,dc.translateValue(c.s.getHigh(i)),x,dc.translateValue(c.s.getLow(i)));int y1=dc.translateValue(Math.max(c.s.getOpen(i),c.s.getClose(i))),y2=dc.translateValue(Math.min(c.s.getOpen(i),c.s.getClose(i)));g.fillRect((int)(x-w/2),y1,(int)Math.max(1,w),Math.max(1,y2-y1));}
+    for(var f:st.figs)f.draw(g,dc);g.dispose();return im;}
+  static void save(BufferedImage i,String n)throws Exception{javax.imageio.ImageIO.write(i,"png",new java.io.File("img/"+n+".png"));}
+  static Ser cut(List<double[]> b,int min,String until){long u=et(until)/1000;List<double[]> o=new ArrayList<>();for(double[] x:b)if(x[0]<=u)o.add(x);return new Ser(o,min*60000L);}
+  static String zs(NylGexDex s,Ctx c){var ds=NylGexDex.daysFor(NylGexDex.asOf(c),0);var d=NylGexDex.DAYS.get(ds.get(0));StringBuilder o=new StringBuilder(d.day+" ");for(var z:NylGexDex.zones(d,s.getSettings(),NylGexDex.factor(c.s,c.sym,d)))o.append(z.lo+"-"+z.hi+"|");return o.toString();}
+  public static void main(String[] x)throws Exception{
+    var b5=load("bars5.csv",1);var b1=load("bars1.csv",1);
+    Ctx c=new Ctx();c.s=new Ser(b5,300000);NylGexDex s=study();s.calc(c);
+    System.out.println("live, clock now: "+zs(s,c)+"  net error: '"+NylGexDex.netError+"'");
+    for(var z:NylGexDex.zones(NylGexDex.DAYS.get(NylGexDex.daysFor(System.currentTimeMillis(),0).get(0)),s.getSettings(),1))System.out.printf("   %.2f - %.2f %s%s%n",z.lo,z.hi,z.big?"BIG ":"",z.label);
+    save(img(s,c,"2026-12-29T04:00:00","2026-12-29T17:00:00",60,Color.WHITE,1500,850),"1_white");
+    save(img(s,c,"2026-12-29T04:00:00","2026-12-29T17:00:00",60,new Color(18,18,20),1500,850),"2_dark");
+    save(img(s,c,"2026-12-21T04:00:00","2026-12-29T17:00:00",300,Color.WHITE,1500,850),"3_zoomed_out");
+    // replay: same moments on 1m, 5m, 15m
+    for(String t:new String[]{"2026-12-29T06:25:00","2026-12-29T06:30:00","2026-12-29T09:30:00","2026-12-29T15:55:00","2026-12-18T10:00:00","2026-12-15T10:00:00"}){
+      String prev=null;boolean same=true;for(int m:new int[]{1,5,15,30}){Ctx r=new Ctx();r.rep=true;r.s=cut(m==1?b1:m==5?b5:agg(b5,m*60),m,t);NylGexDex q=study();q.calc(r);String v=zs(q,r);if(prev!=null&&!prev.equals(v))same=false;prev=v;}
+      System.out.println("replay "+t+" -> levels of "+prev.substring(0,10)+", 1/5/15/30 min identical: "+same);}
+    // roll week: chart on the other contract (+1%)
+    Ctx r=new Ctx();r.rep=true;r.sym="NQZ26x";r.s=new Ser(load("bars5.csv",0.99),300000);NylGexDex q=study();q.calc(r);
+    System.out.println("chart 1% lower contract -> factor "+NylGexDex.factor(r.s,r.sym,NylGexDex.DAYS.get(LocalDate.parse("2026-12-29"))));
+    q=study();q.getSettings().m.put(NylGexDex.PAST,4);r=new Ctx();r.rep=true;r.s=cut(b5,5,"2026-12-29T16:00:00");q.calc(r);save(img(q,r,"2026-12-22T04:00:00","2026-12-29T17:00:00",60,Color.WHITE,1500,850),"4_past");
+    Ctx es=new Ctx();es.sym="ESH27";es.s=c.s;save(img(s,es,"2026-12-29T04:00:00","2026-12-29T17:00:00",60,Color.WHITE,900,300),"5_es");
+    long t0=System.nanoTime();for(int i=0;i<50;i++)img(s,c,"2026-12-29T04:00:00","2026-12-29T17:00:00",60,Color.WHITE,1500,850);System.out.println("draw+candles ms: "+(System.nanoTime()-t0)/5e7);
+    java.lang.reflect.Field le=NylGexDex.class.getDeclaredField("lastError");le.setAccessible(true);System.out.println("errors: '"+le.get(s)+"' '"+le.get(q)+"'");
+    System.exit(0);
+  }}
