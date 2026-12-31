@@ -20,6 +20,7 @@ jobs:
         with: {path: data, key: "nas1m-${{ github.run_id }}", restore-keys: "nas1m-"}
       - run: pip install -q numpy pandas numba
       - run: python research/longtest/fetch.py
+        env: {FETCH_MIN: "6"}
       - if: always()
         uses: actions/cache/save@v4
         with: {path: data, key: "nas1m-${{ github.run_id }}"}

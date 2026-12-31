@@ -2,7 +2,7 @@ import glob, json, sys, datetime as dt, numpy as np
 from zoneinfo import ZoneInfo
 from numba import njit
 ET = ZoneInfo("America/New_York"); UTC = dt.timezone.utc
-A = np.concatenate([np.load(f)["a"] for f in sorted(glob.glob("data/bars_*.npz"))]); A = A[np.argsort(A[:, 0])]
+A = np.concatenate([np.load(f)["a"] for f in sorted(glob.glob("data/m_*.npz"))]); A = A[np.argsort(A[:, 0])]
 t = A[:, 0].astype(np.int64)
 # seconds east of UTC per bar (looked up per UTC day-hour block; DST changes happen on Sundays 07:00 UTC)
 hrs = t // 3600; uh, inv = np.unique(hrs, return_inverse=True)
