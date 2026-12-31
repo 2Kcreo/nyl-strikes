@@ -23,3 +23,10 @@ The CFD site throttles (about 10 hours for 10 years), so the exam moves to data 
 2. 25+ YEARS OF DAILY BARS (QQQ, SPY, IWM, DIA and big stocks): does the day's high or low land within 2% of the average daily range of the prior day / prior week / prior month high or low,
    more often than the same levels slid by 4.5%-18% of that range?
 PASS = edge above zero with the 90% range above zero (resampling market-weeks / weeks). Everything is run on random-walk prices first; a measure that shows an edge there is void.
+
+## Result of exam 1 (54 stocks/ETFs, Dec 17-29) and rules for the repeat, written before running it
+Passed: 10-day LVN reaction (+6.1 pts, n 146) and prior day high/low reclaim (+0.33R, n 144). Failed: 10-day POC, 10-day HVN edges, prior week rejection. Overnight: not testable (futures came back empty).
+Weak spot: 8 dates, and stocks move together, so the stated ranges are too narrow.
+REPEAT: only those two questions. ~100 stocks/ETFs, 2-minute bars, as far back as Yahoo goes (~60 days). Resampling whole DATES (all stocks of a date together).
+Dates before Dec 17 are fresh; Dec 17-29 is shown apart. PASS = edge > 0 on the fresh dates with the 90% range above zero.
+Bars are 2 minutes, so time windows are halved in bars (reclaim within 5 bars, 15-bar hold, 30-bar reaction). Ambiguous bars count against the level (stop first), for real and moved alike.
