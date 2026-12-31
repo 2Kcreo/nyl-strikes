@@ -14,3 +14,12 @@ On pure random-walk prices (4 made-up years) the "catches turns" and "day high/l
 (+27% on 30-pt turns, 4 of 4 years), because a moving band sits where a random walk tends to turn while a slid copy does not. So those two measures are void for
 VWAP, here and in the earlier 2024-26 result (+24.5%). VWAP +/-2 sd is judged only on the reaction measure, which was fair on random prices.
 The other families came out near zero on random prices.
+
+## Change of data, still before any real result was seen
+The CFD site throttles (about 10 hours for 10 years), so the exam moves to data that is just as unseen and quick to get:
+1. OTHER MARKETS, 1-minute bars, last ~30 days (Yahoo): index/metal/bitcoin futures (Globex day) and ~45 big stocks / ETFs (regular hours, profile from regular hours).
+   Same reaction test, same scaling. A market is skipped when a 2-pt-equivalent row is under 1.5 ticks. NQ itself (Nov 27 on, after the selection period) is shown apart.
+   Questions: reaction at 10-day POC, 10-day LVNs, 10-day HVN edges; prior day high/low reclaim; prior week high/low rejection; overnight high/low 15-pt turns (futures only).
+2. 25+ YEARS OF DAILY BARS (QQQ, SPY, IWM, DIA and big stocks): does the day's high or low land within 2% of the average daily range of the prior day / prior week / prior month high or low,
+   more often than the same levels slid by 4.5%-18% of that range?
+PASS = edge above zero with the 90% range above zero (resampling market-weeks / weeks). Everything is run on random-walk prices first; a measure that shows an edge there is void.
