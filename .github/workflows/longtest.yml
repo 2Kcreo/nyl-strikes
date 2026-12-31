@@ -1,0 +1,31 @@
+name: Long level test (research)
+# Tests level types on ~10 years of Nasdaq 1-minute bars. Prices stay in the Actions cache; only the summary is committed.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["research/longtest/*.py", ".github/workflows/longtest.yml"]
+permissions:
+  contents: write
+concurrency: {group: longtest, cancel-in-progress: true}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/cache/restore@v4
+        with: {path: data, key: "nas1m-${{ github.run_id }}", restore-keys: "nas1m-"}
+      - run: pip install -q numpy pandas numba
+      - run: python research/longtest/fetch.py
+      - if: always()
+        uses: actions/cache/save@v4
+        with: {path: data, key: "nas1m-${{ github.run_id }}"}
+      - run: python research/longtest/longtest.py
+      - run: |
+          git config user.name "nyl-bot"; git config user.email "nyl-bot@users.noreply.github.com"
+          git add research/longtest/*.json; git diff --cached --quiet && exit 0
+          git commit -qm "long level test results"
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep 5; done
