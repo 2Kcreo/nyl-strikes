@@ -30,3 +30,9 @@ Weak spot: 8 dates, and stocks move together, so the stated ranges are too narro
 REPEAT: only those two questions. ~100 stocks/ETFs, 2-minute bars, as far back as Yahoo goes (~60 days). Resampling whole DATES (all stocks of a date together).
 Dates before Dec 17 are fresh; Dec 17-29 is shown apart. PASS = edge > 0 on the fresh dates with the 90% range above zero.
 Bars are 2 minutes, so time windows are halved in bars (reclaim within 5 bars, 15-bar hold, 30-bar reaction). Ambiguous bars count against the level (stop first), for real and moved alike.
+
+## Result of the repeat (126 stocks/ETFs, Dec 2-29, 18 dates, whole dates resampled)
+10-day LVN bounce: 72.4% vs 70.8% moved, +1.6 pts [-0.3, +3.4]; fresh dates only +1.4 [-0.8, +3.4]. Beat all 20 slid copies. NOT a pass: the range touches zero.
+Prior day high/low reclaim: +0.044R vs -0.006R, +0.05R [-0.04, +0.14]; fresh dates +0.04 [-0.09, +0.18]. NOT a pass.
+Daily bars since 1998: highs/lows did cluster at the prior day high/low in stocks before 2019 (+0.4 to +0.8 pts), nothing since 2019 and nothing in QQQ/SPY/DIA/IWM.
+NylTestedLevels draws only these two and re-runs the same exam on the user's own 1-minute history.
