@@ -8,3 +8,9 @@ Control = the same levels slid by 20 fixed offsets of 15s..60s. 90% ranges come 
 Main questions (7): reaction at 10-day POC / 10-day LVNs / 10-day HVN edges; VWAP +/-2 sd catching the day's RTH high or low and 30-pt turns;
 overnight high/low catching 15-pt turns; prior day RTH high/low reclaim (R, no costs); prior week high/low rejection (R, no costs).
 PASS = edge > 0 in UNSEEN with the 90% range above zero. Then only passes go in the indicator. Anything else reported is extra, not a pass.
+
+## Amendment, still before any real result was seen
+On pure random-walk prices (4 made-up years) the "catches turns" and "day high/low" measures showed a false edge for the 9:30 VWAP +/-2 sd bands
+(+27% on 30-pt turns, 4 of 4 years), because a moving band sits where a random walk tends to turn while a slid copy does not. So those two measures are void for
+VWAP, here and in the earlier 2024-26 result (+24.5%). VWAP +/-2 sd is judged only on the reaction measure, which was fair on random prices.
+The other families came out near zero on random prices.
