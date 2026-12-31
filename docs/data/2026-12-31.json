@@ -1,17 +1,17 @@
 {
  "day": "2026-12-31",
- "built": "2026-12-31 09:10 ET",
+ "built": "2026-12-31 09:26 ET",
  "oi": "2026-12-31",
- "spot": 667.54,
- "spot_src": "pre-market 09:10 (updates at the open)",
+ "spot": 667.66,
+ "spot_src": "pre-market 09:26 (updates at the open)",
  "nq": null,
- "em": 8.61,
+ "em": 8.62,
  "flip": [
   670.6
  ],
  "regime": {
   "state": "short",
-  "net_gex": -1219.5,
+  "net_gex": -1178.9,
   "flip": 670.6
  },
  "strikes": [
