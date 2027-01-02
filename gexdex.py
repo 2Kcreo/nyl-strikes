@@ -86,6 +86,8 @@ def product(name, o, S, ratio):
     for col, key in (("g", "gex"), ("d", "dex")):
         r = b[col].abs().sort_values(ascending=False)[:TOP]
         for i, k in enumerate(r.index): add(k, **{key + "_rank": i + 1})
+    for side in (b.g[b.g > 0].nlargest(TOP), b.g[b.g < 0].nsmallest(TOP)):    # also the biggest + and the biggest - GEX strikes (no rank, so older studies ignore them)
+        for k in side.index: add(k)
     walls = {"call_wall": b.gc.idxmax(), "put_wall": b.gp.idxmin(), "call_dex": b.dc.idxmax(), "put_dex": b.dp.idxmin()}
     for w, k in walls.items(): add(k); lv[float(k)].setdefault("walls", []).append(w)
     levels = [dict(src=name, k=k, nq=round(k * ratio * 4) / 4, gex=round(float(b.g[k]) / 1e6, 1), dex=round(float(b.d[k]) / 1e6, 1), **v) for k, v in sorted(lv.items(), reverse=True)]
